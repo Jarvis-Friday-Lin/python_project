@@ -1,37 +1,63 @@
-"""PDF 第 8 页：series_assign_values。正文案例与批注补充，可独立运行。"""
+"""
+问题（PDF第08页，案例目标）：
+Assigning Series Values: update an existing label and compare label insertion with positional assignment.
+
+翻译：
+通过标签或位置更新已有项，并观察新标签赋值会新增项。
+
+解答上述问题应该掌握的知识：
+1、loc[已有标签]=value原地更新；loc[新标签]=value可扩展Series；iloc只定位已有位置，不能在越界位置自动新增。
+2、赋值改变数据，查询不会。
+
+答案：
+first与位置0均为10；second更新为50；补充中iloc[1]仍设50，随后new标签新增99。
+"""
 
 import pandas as pd
 
-# 当前验证环境未安装 tabulate，直接使用 Pandas 表格输出；兼顾中文对齐。
+# 直接使用Pandas表格输出，并保留中文宽度设置。
 pd.set_option("display.unicode.east_asian_width", True)
 pd.set_option("display.unicode.ambiguous_as_wide", True)
 pd.set_option("display.width", 160)
 pd.set_option("display.max_columns", None)
 
-# 以下为课件正文代码；仅调整打印分隔符、中文解释及 CSV 路径。
-import pandas as pd
-# Create a series with specific index
-# Series(data, index=标签, name=列名)：建立一维带标签数据；未传 index 时使用默认整数标签。
-s = pd.Series([10, 20, 30], index=['first', 'second', 'third'])
-print("\n===== s.loc['first']) =====")
-# loc[行标签或条件, 列标签] 按标签选择；只写一个选择器时用于行；标签切片包含两端。
-print(s.loc['first'])# Access with explicit index
-print("\n===== s.iloc[0]) =====")
-# iloc[行位置, 列位置] 按从 0 开始的位置选择；位置切片不包含右端。
-print(s.iloc[0])# Access with implicit index
-# loc[行标签或条件, 列标签] 按标签选择；只写一个选择器时用于行；标签切片包含两端。
-s.loc['second'] = 50# Assign a new value
-print("\n===== s =====")
-print(s)
+def main():
+    # Create a series with specific index
+    s = pd.Series([10, 20, 30], index=['first', 'second', 'third'])
+    print("\n===== s.loc['first']) =====")
+    print(s.loc['first'])# Access with explicit index
+    print("\n===== s.iloc[0]) =====")
+    print(s.iloc[0])# Access with implicit index
+    s.loc['second'] = 50# Assign a new value
+    print("\n===== s =====")
+    print(s)
 
-# 以下为本页中文批注中的补充 / 验证；不是替换正文案例。
-# 批注补充：iloc[1] 定位第二项；已有标签赋值会修改，新的标签赋值会新增。
-# iloc[行位置, 列位置] 按从 0 开始的位置选择；位置切片不包含右端。
-s.iloc[1] = 50
-print("\n===== s =====")
-print(s)
-# loc[行标签或条件, 列标签] 按标签选择；只写一个选择器时用于行；标签切片包含两端。
-s.loc["new"] = 99
-print("\n===== s =====")
-print(s)
 
+def demo01():
+    s = pd.Series([10, 20, 30], index=['first', 'second', 'third'])
+    s.loc['second'] = 50
+
+    # 批注补充：iloc[1] 定位第二项；已有标签赋值会修改，新的标签赋值会新增。
+    s.iloc[1] = 50
+    print("\n===== s =====")
+    print(s)
+    s.loc["new"] = 99
+    print("\n===== s =====")
+    print(s)
+
+    limited = pd.Series([1, 2], index=["a", "b"])
+    # iloc不能通过越界位置扩容；预期错误捕获后继续演示。
+    try:
+        limited.iloc[2] = 3
+    except IndexError as error:
+        print("\n===== type(error).__name__ =====")
+        print(type(error).__name__)
+    limited.loc["c"] = 3
+    print("\n===== limited =====")
+    print(limited)
+
+
+if __name__ == "__main__":
+    main()
+    print("-" * 30)
+    demo01()

@@ -1,43 +1,65 @@
-"""PDF 第 7 页：series_access_values_index。正文案例与批注补充，可独立运行。"""
+"""
+问题（PDF第07页，案例目标）：
+Accessing Series Values and Index: inspect values, index and nullable-array behavior.
+
+翻译：
+查看数据与标签属性，并验证可空整数数据及标签交并集。
+
+解答上述问题应该掌握的知识：
+1、values返回底层数组类对象，不带标签；普通数值通常为ndarray，可空Int64则可能是IntegerArray。
+2、to_numpy()明确返回NumPy数组。
+3、index返回Index；intersection/union求标签交集/并集，均返回新Index。
+
+答案：
+s.values是[10,20,30,40]；s.index含first至fourth。nullable.values为IntegerArray，含1与<NA>；交集乙，并集甲乙丙（显示顺序以Index规则为准）。
+"""
 
 import pandas as pd
 
-# 当前验证环境未安装 tabulate，直接使用 Pandas 表格输出；兼顾中文对齐。
+# 直接使用Pandas表格输出，并保留中文宽度设置。
 pd.set_option("display.unicode.east_asian_width", True)
 pd.set_option("display.unicode.ambiguous_as_wide", True)
 pd.set_option("display.width", 160)
 pd.set_option("display.max_columns", None)
 
-# 以下为课件正文代码；仅调整打印分隔符、中文解释及 CSV 路径。
-import pandas as pd
-# Create a series with specific index
-# Series(data, index=标签, name=列名)：建立一维带标签数据；未传 index 时使用默认整数标签。
-s = pd.Series([10, 20, 30, 40], index=['first', 'second', 'third', 'fourth'])
-print("\n===== s.values) =====")
-# values 是属性，取出不带行列标签的数据；明确需要 NumPy 数组时也可用 to_numpy()。
-print(s.values)# Return a NumPy array
-print("\n===== s.index) =====")
-# index 是行标签属性，不是普通数据列；Series 的每个值对应一个标签。
-print(s.index)# Return an Index object
+def main():
+    # Create a series with specific index
+    s = pd.Series([10, 20, 30, 40], index=['first', 'second', 'third', 'fourth'])
+    print("\n===== s.values) =====")
+    print(s.values)# Return a NumPy array
+    print("\n===== s.index) =====")
+    print(s.index)# Return an Index object
 
-# 以下为本页中文批注中的补充 / 验证；不是替换正文案例。
-# 批注补充：可空整数的 values 不一定是 NumPy ndarray。
-# Series(data, index=标签, name=列名)：建立一维带标签数据；未传 index 时使用默认整数标签。
-nullable = pd.Series([1, None], dtype="Int64")
-print("\n===== nullable.values =====")
-# values 是属性，取出不带行列标签的数据；明确需要 NumPy 数组时也可用 to_numpy()。
-print(nullable.values)
-print("\n===== type(nullable.values).__name__ =====")
-# values 是属性，取出不带行列标签的数据；明确需要 NumPy 数组时也可用 to_numpy()。
-print(type(nullable.values).__name__)
-# to_numpy() 明确要求转换为 NumPy 数组。
-print("\n===== nullable.to_numpy() =====")
-print(nullable.to_numpy())
-# PDF 标记的扩展：intersection 求标签交集，union 求标签并集，不计算数据值。
-left = pd.Index(["甲", "乙"])
-right = pd.Index(["乙", "丙"])
-print("\n===== left.intersection(right) =====")
-print(left.intersection(right))
-print("\n===== left.union(right) =====")
-print(left.union(right))
 
+def demo01():
+    s = pd.Series([10, 20, 30, 40], index=['first', 'second', 'third', 'fourth'])
+
+    # 批注补充：可空整数的 values 不一定是 NumPy ndarray。
+    nullable = pd.Series([1, None], dtype="Int64")
+    print("\n===== nullable.values =====")
+    print(nullable.values)
+    print("\n===== type(nullable.values).__name__ =====")
+    print(type(nullable.values).__name__)
+    # to_numpy() 明确要求转换为 NumPy 数组。
+    print("\n===== nullable.to_numpy() =====")
+    print(nullable.to_numpy())
+    # PDF 标记的扩展：intersection 求标签交集，union 求标签并集，不计算数据值。
+    left = pd.Index(["甲", "乙"])
+    right = pd.Index(["乙", "丙"])
+    print("\n===== left.intersection(right) =====")
+    print(left.intersection(right))
+    print("\n===== left.union(right) =====")
+    print(left.union(right))
+
+    index = pd.Index(["乙", "甲"])
+    # tolist转换容器，不会把标签当成Series数据。
+    print("\n===== index.tolist() =====")
+    print(index.tolist())
+    print("\n===== index.difference(pd.Index(["乙"])) =====")
+    print(index.difference(pd.Index(["乙"])))
+
+
+if __name__ == "__main__":
+    main()
+    print("-" * 30)
+    demo01()

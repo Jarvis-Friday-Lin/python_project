@@ -1,41 +1,62 @@
-"""PDF 第 9 页：series_slicing。正文案例与批注补充，可独立运行。"""
+"""
+问题（PDF第09页，案例目标）：
+Slicing a Series: compare inclusive label slices and stop-exclusive positional slices.
+
+翻译：
+比较标签切片与位置切片的边界，并用copy验证独立修改。
+
+解答上述问题应该掌握的知识：
+1、loc[start:stop]在本例有序唯一标签中包含两端；iloc[start:stop]右端不包含。
+2、copy()明确取得独立对象；要改原对象，直接在原Series.loc上赋值，避免依赖切片传播。
+
+答案：
+两种切片都取third30、fourth40、fifth50。independent第一项改999不影响s；直接s.loc[third:fifth]=0才把原三项改0。
+"""
 
 import pandas as pd
 
-# 当前验证环境未安装 tabulate，直接使用 Pandas 表格输出；兼顾中文对齐。
+# 直接使用Pandas表格输出，并保留中文宽度设置。
 pd.set_option("display.unicode.east_asian_width", True)
 pd.set_option("display.unicode.ambiguous_as_wide", True)
 pd.set_option("display.width", 160)
 pd.set_option("display.max_columns", None)
 
-# 以下为课件正文代码；仅调整打印分隔符、中文解释及 CSV 路径。
-import pandas as pd
-# Series(data, index=标签, name=列名)：建立一维带标签数据；未传 index 时使用默认整数标签。
-s = pd.Series([10, 20, 30, 40, 50, 60],
-index=['first', 'second', 'third', 'fourth', 'fifth', 'sixth'])
-# Slicing with explicit index (both included)
-print("\n===== s.loc['third':'fifth'] =====")
-# loc[行标签或条件, 列标签] 按标签选择；只写一个选择器时用于行；标签切片包含两端。
-print(s.loc['third':'fifth'])
-# Slicing with implicit index
-# (start included and stop excluded)
-print("\n===== s.iloc[2:5] =====")
-# iloc[行位置, 列位置] 按从 0 开始的位置选择；位置切片不包含右端。
-print(s.iloc[2:5])
+def main():
+    s = pd.Series([10, 20, 30, 40, 50, 60],
+    index=['first', 'second', 'third', 'fourth', 'fifth', 'sixth'])
+    # Slicing with explicit index (both included)
+    print("\n===== s.loc['third':'fifth'] =====")
+    print(s.loc['third':'fifth'])
+    # Slicing with implicit index
+    # (start included and stop excluded)
+    print("\n===== s.iloc[2:5] =====")
+    print(s.iloc[2:5])
 
-# 以下为本页中文批注中的补充 / 验证；不是替换正文案例。
-# 批注勘误：不要依赖修改切片来修改原对象；直接在原 Series 上定位。
-# copy() 明确建立独立对象，后续修改不会影响 s。
-# loc[行标签或条件, 列标签] 按标签选择；只写一个选择器时用于行；标签切片包含两端。
-independent = s.loc["third":"fifth"].copy()
-# iloc[行位置, 列位置] 按从 0 开始的位置选择；位置切片不包含右端。
-independent.iloc[0] = 999
-print("\n===== independent =====")
-print(independent)
-print("\n===== s =====")
-print(s)
-# loc[行标签或条件, 列标签] 按标签选择；只写一个选择器时用于行；标签切片包含两端。
-s.loc["third":"fifth"] = 0
-print("\n===== s =====")
-print(s)
 
+def demo01():
+    s = pd.Series([10, 20, 30, 40, 50, 60],
+    index=['first', 'second', 'third', 'fourth', 'fifth', 'sixth'])
+
+    # 批注勘误：不要依赖修改切片来修改原对象；直接在原 Series 上定位。
+    # copy() 明确建立独立对象，后续修改不会影响 s。
+    independent = s.loc["third":"fifth"].copy()
+    independent.iloc[0] = 999
+    print("\n===== independent =====")
+    print(independent)
+    print("\n===== s =====")
+    print(s)
+    s.loc["third":"fifth"] = 0
+    print("\n===== s =====")
+    print(s)
+
+    edge = pd.Series([7, 8, 9], index=["a", "b", "c"])
+    print("\n===== edge.loc["b":"b"] =====")
+    print(edge.loc["b":"b"])
+    print("\n===== edge.iloc[1:1] =====")
+    print(edge.iloc[1:1]) # 位置起止相同表示空区间
+
+
+if __name__ == "__main__":
+    main()
+    print("-" * 30)
+    demo01()

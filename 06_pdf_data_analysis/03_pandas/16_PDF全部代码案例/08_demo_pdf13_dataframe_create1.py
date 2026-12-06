@@ -1,29 +1,55 @@
-"""PDF 第 13 页：dataframe_create1。正文案例与批注补充，可独立运行。"""
+"""
+问题（PDF第13页，案例目标）：
+Creating a DataFrame from Series: combine sales, cost and units using product labels.
+
+翻译：
+把销售额、成本、销量三列Series按产品标签合成表，并计算销售额减成本。
+
+解答上述问题应该掌握的知识：
+1、DataFrame({列名:Series})建立二维表，每个Series按行标签对齐。
+2、df[列名]返回Series；同标签两列相减按标签配对。
+3、计算应遵循单位，金额减金额有意义。
+
+答案：
+Product A行100/80/20，B行150/90/30，C行200/120/15；Sales-Cost分别20、60、80，shape为(3,3)。
+"""
 
 import pandas as pd
 
-# 当前验证环境未安装 tabulate，直接使用 Pandas 表格输出；兼顾中文对齐。
+# 直接使用Pandas表格输出，并保留中文宽度设置。
 pd.set_option("display.unicode.east_asian_width", True)
 pd.set_option("display.unicode.ambiguous_as_wide", True)
 pd.set_option("display.width", 160)
 pd.set_option("display.max_columns", None)
 
-# 以下为课件正文代码；仅调整打印分隔符、中文解释及 CSV 路径。
-import pandas as pd
-# Series(data, index=标签, name=列名)：建立一维带标签数据；未传 index 时使用默认整数标签。
-sales = pd.Series([100, 150, 200], index=['Product A', 'Product B', 'Product C'])
-# Series(data, index=标签, name=列名)：建立一维带标签数据；未传 index 时使用默认整数标签。
-cost = pd.Series([80, 90, 120], index=['Product A', 'Product B', 'Product C'])
-# Series(data, index=标签, name=列名)：建立一维带标签数据；未传 index 时使用默认整数标签。
-units_sold = pd.Series([20, 30, 15], index=['Product A', 'Product B', 'Product C'])
-# DataFrame(data, index=行标签, columns=列名)：建立二维表；Series 输入按标签对齐，列表输入按位置对应。
-df = pd.DataFrame({'Sales': sales, 'Cost': cost, 'Units Sold': units_sold})
-print("\n===== df =====")
-print(df)
+def main():
+    sales = pd.Series([100, 150, 200], index=['Product A', 'Product B', 'Product C'])
+    cost = pd.Series([80, 90, 120], index=['Product A', 'Product B', 'Product C'])
+    units_sold = pd.Series([20, 30, 15], index=['Product A', 'Product B', 'Product C'])
+    df = pd.DataFrame({'Sales': sales, 'Cost': cost, 'Units Sold': units_sold})
+    print("\n===== df =====")
+    print(df)
 
-# 以下为本页中文批注中的补充 / 验证；不是替换正文案例。
-# PDF 标记的扩展：两列按同一产品标签逐项相减，销售额不能和件数相减。
-print("\n===== df[\"Sales\"] - df[\"Cost\"] =====")
-print(df["Sales"] - df["Cost"])
-assert df.shape == (3, 3)
 
+def demo01():
+    sales = pd.Series([100, 150, 200], index=['Product A', 'Product B', 'Product C'])
+    cost = pd.Series([80, 90, 120], index=['Product A', 'Product B', 'Product C'])
+    units_sold = pd.Series([20, 30, 15], index=['Product A', 'Product B', 'Product C'])
+    df = pd.DataFrame({'Sales': sales, 'Cost': cost, 'Units Sold': units_sold})
+
+    # PDF 标记的扩展：两列按同一产品标签逐项相减，销售额不能和件数相减。
+    print("\n===== df[\"Sales\"] - df[\"Cost\"] =====")
+    print(df["Sales"] - df["Cost"])
+    assert df.shape == (3, 3)
+
+    revenue = pd.Series([100, 200], index=["A", "B"])
+    expense = pd.Series([120, 70], index=["B", "A"])
+    # 顺序不同仍按标签匹配，避免把A销售额错减B成本。
+    print("\n===== revenue - expense =====")
+    print(revenue - expense)
+
+
+if __name__ == "__main__":
+    main()
+    print("-" * 30)
+    demo01()
