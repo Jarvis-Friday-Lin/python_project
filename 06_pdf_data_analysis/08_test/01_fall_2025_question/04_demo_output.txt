@@ -1,0 +1,18 @@
+=== Q4(a)(i) ===
+(-101, 101)
+(55, 0)
+(-37, -73)
+(30624770, 30624700)
+=== Q4(a)(ii) ===
+(101, -101) (-101, 101)
+(0, 55) ZeroDivisionError integer division or modulo by zero
+(-73, -37) (-37, -73)
+(30624700, 30624770) (30624770, 30624700)
+(5, 0) ZeroDivisionError integer division or modulo by zero
+=== Q4(a)(iii) ===
+(0.2, 0.10000000000000003)
+=== Q4(b) ===
+The sum of even numbers in [1, 2, [3, 4, [5]], 6] is: 12
+The sum of even numbers in [10, [20, 30], [[40], 50]] is: 150
+The sum of even numbers in [1, 3, [5, 7]] is: 0
+The sum of even numbers in [] is: 0

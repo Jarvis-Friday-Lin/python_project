@@ -1,0 +1,19 @@
+=== Q3(a)(i) ===
+Subset: [20, 40, 60]
+Popped: 70
+Final Data: [50, 60, 80]
+=== Q3(a)(ii) ===
+TypeError unhashable type: 'list'
+{(22, 114): 'Home'}
+=== Q3(b)(i) ===
+[88.0, 95.0]
+90.0
+False
+89.0
+=== Q3(b)(ii): 实际浮点输出 ===
+[101.2, 96.80000000000001, 104.50000000000001]
+Unknown Student
+=== Q3(b)(iii) ===
+pass_count: 2
+student_tuple: (202501, 'Alice Smith', [58, 90, 75, 88])
+score_dict: {202501: [58, 90, 75, 88]}

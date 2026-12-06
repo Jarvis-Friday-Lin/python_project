@@ -1,0 +1,878 @@
+[
+  {
+    "title": "考试封面与规则",
+    "translations": [
+      [
+        "COMP 1023 Midterm Exam - Fall 2025 - HKUST",
+        "香港科技大学 COMP 1023，2025年秋季期中考试。"
+      ],
+      [
+        "Question Book",
+        "试题册。"
+      ],
+      [
+        "Date: October 25, 2025 (Saturday)",
+        "日期：2025年10月25日，星期六。"
+      ],
+      [
+        "Time Allowed: 2 hours, 1:00–3:00 pm",
+        "考试时长2小时，下午1:00至3:00。"
+      ],
+      [
+        "This is a closed-book, closed-notes examination.",
+        "本考试闭卷，不得查阅笔记。"
+      ],
+      [
+        "There are 6 questions on 20 pages (including this cover page, appendix and 4 blank pages at the end).",
+        "全卷共20页、6道大题，包含本封面、附录及末尾4页空白页。"
+      ],
+      [
+        "Write your answers in the space provided in the answer book in black/blue ink. NO pencils please, otherwise you are not allowed to appeal for any grading disagreements.",
+        "用黑色或蓝色墨水在答题册指定位置作答；不得使用铅笔，否则对评分有异议时不得申诉。"
+      ],
+      [
+        "All programming codes in your answers must be written in the Python version as taught in the class.",
+        "答案中所有程序代码必须使用课堂教授版本的Python。"
+      ],
+      [
+        "For programming questions, unless otherwise stated, you are NOT allowed to define additional classes, helper functions (including inner functions) and use global variables, nor any library functions not mentioned in the questions.",
+        "编程题除非另有说明，不得定义额外类、辅助函数（含内部函数），不得使用全局变量，亦不得调用题目未提及的库函数。"
+      ],
+      [
+        "Type hinting does not need to be included in your code.",
+        "代码无需包含类型注解。"
+      ],
+      [
+        "No electronic devices are allowed, except for an HKEAA approved calculator.",
+        "除香港考评局认可的计算器外，不得使用电子设备。"
+      ],
+      [
+        "Student Name / Student ID / Venue / Seat Number",
+        "学生姓名／学号／考场／座位号。"
+      ]
+    ],
+    "notes": [
+      [
+        "使用说明",
+        "所有答案独立推导；封面规则逐条翻译。原PDF上的手写批注并非官方答案。"
+      ]
+    ]
+  },
+  {
+    "title": "判断题",
+    "translations": [
+      [
+        "Problem 1 [10 points] True/False Questions",
+        "第1题，10分，判断题。"
+      ],
+      [
+        "Indicate whether the following statements are true or false by putting T or F in the given table in the answer book. You get 1 point for each correct answer.",
+        "在答题册给定表格填写T或F以判断以下陈述，每答对一项得1分。"
+      ],
+      [
+        "(a) int and float objects are mutable, meaning their contents can be updated.",
+        "(a) int与float对象是可变对象，即它们的内容能够被更新。"
+      ],
+      [
+        "(b) The output of the following program is 1023.",
+        "(b) 以下程序输出1023。"
+      ],
+      [
+        "(c) This code reports an error.",
+        "(c) 以下代码会报错。"
+      ],
+      [
+        "(d) The output of the following program is haha.",
+        "(d) 以下程序输出haha。"
+      ]
+    ],
+    "notes": [
+      [
+        "第1题详解",
+        "答案为 F、F、F、T、F、T、T、F、T、T，以下均为独立推导。\n\n|小题|判断|逐步原因与实际结果|\n|---|---|---|\n|(a)|F|int和float不可变。a += 1会计算新值并重新绑定变量，不是修改原整数对象。|\n|(b)|F|先计算右侧(b,a)=(23,10)，再同时绑定，所以a=23,b=10。print的sep=\"\"去掉参数间空格，输出2310而非1023。|\n|(c)|F|x=0为假。and左侧为假时不计算右侧10/x，因此无除零异常，进入else输出No。|\n|(d)|T|my_var既等于None，也就是None对象，两次if都执行。每次print只有一个参数，sep='a'没有分隔对象可用；end='a'使每次输出ha且不换行。最后print()补换行，完整一行为haha。|\n|(e)|F|counter依次变为1、2、3，在3时break。while的else只在没有break的正常结束时执行，因此此程序完全没有输出。|\n|(f)|T|字母因isdigit为False不调用int；数字1和3取余2均为1，为真；0和2为假。end=''把字符连接为13，最后print()换行。|\n|(g)|T|range的切片仍是range，不是list；两种type比较为False，条件表达式选择F。|\n|(h)|F|切片会截断越界边界；长度5的x[10:]得到[]。这与单索引x[10]抛IndexError不同。|\n|(i)|T|执行到函数末尾或return后不写表达式，均返回None。|\n|(j)|T|copy.copy只复制最外层列表；两份列表的第0个元素仍指向同一内层列表。把其[0]改为99，原列表也显示[[99,2,3],[4,5,6]]。|\n\n代码中的print(\"题号\",\"判断\",sep=\" | \")使用sep自定义参数间分隔符，便于读表；它不属于原卷输出。demo逐项断言实际行为，测试辅助函数不属于考场答案。"
+      ]
+    ]
+  },
+  {
+    "title": "判断题",
+    "translations": [
+      [
+        "(e) The output of the following program is Success.",
+        "(e) 以下程序输出Success。"
+      ],
+      [
+        "(f) The output of the following program is 13.",
+        "(f) 以下程序输出13。"
+      ],
+      [
+        "(g) The output of the following program is F.",
+        "(g) 以下程序输出F。"
+      ],
+      [
+        "(h) If x is a list with 5 elements, the slice operation x[10:] will raise an error and cannot be executed.",
+        "(h) 如果x是含5个元素的列表，切片x[10:]会引发错误，无法执行。"
+      ],
+      [
+        "(i) If a Python function does not explicitly return a value, it returns None by default.",
+        "(i) Python函数若未显式返回值，默认返回None。"
+      ],
+      [
+        "(j) The output of the following program is [[99, 2, 3], [4, 5, 6]].",
+        "(j) 以下程序输出[[99, 2, 3], [4, 5, 6]]。"
+      ]
+    ],
+    "notes": [
+      [
+        "第1题详解",
+        "答案为 F、F、F、T、F、T、T、F、T、T，以下均为独立推导。\n\n|小题|判断|逐步原因与实际结果|\n|---|---|---|\n|(a)|F|int和float不可变。a += 1会计算新值并重新绑定变量，不是修改原整数对象。|\n|(b)|F|先计算右侧(b,a)=(23,10)，再同时绑定，所以a=23,b=10。print的sep=\"\"去掉参数间空格，输出2310而非1023。|\n|(c)|F|x=0为假。and左侧为假时不计算右侧10/x，因此无除零异常，进入else输出No。|\n|(d)|T|my_var既等于None，也就是None对象，两次if都执行。每次print只有一个参数，sep='a'没有分隔对象可用；end='a'使每次输出ha且不换行。最后print()补换行，完整一行为haha。|\n|(e)|F|counter依次变为1、2、3，在3时break。while的else只在没有break的正常结束时执行，因此此程序完全没有输出。|\n|(f)|T|字母因isdigit为False不调用int；数字1和3取余2均为1，为真；0和2为假。end=''把字符连接为13，最后print()换行。|\n|(g)|T|range的切片仍是range，不是list；两种type比较为False，条件表达式选择F。|\n|(h)|F|切片会截断越界边界；长度5的x[10:]得到[]。这与单索引x[10]抛IndexError不同。|\n|(i)|T|执行到函数末尾或return后不写表达式，均返回None。|\n|(j)|T|copy.copy只复制最外层列表；两份列表的第0个元素仍指向同一内层列表。把其[0]改为99，原列表也显示[[99,2,3],[4,5,6]]。|\n\n代码中的print(\"题号\",\"判断\",sep=\" | \")使用sep自定义参数间分隔符，便于读表；它不属于原卷输出。demo逐项断言实际行为，测试辅助函数不属于考场答案。"
+      ]
+    ]
+  },
+  {
+    "title": "分支与循环",
+    "translations": [
+      [
+        "Problem 2 [10 points] Branching and Looping Statements",
+        "第2题，10分，分支与循环语句。"
+      ],
+      [
+        "Analyze the function provided below, which incorporates the use of for loop, continue, break, and multiple if statements.",
+        "分析下面的函数，其中使用for循环、continue、break以及多个if语句。"
+      ],
+      [
+        "(a) [7 points] Given the list data = [1, None, 3, 1, -7, -4, 5], when we call the function branch_and_loop(data), please estimate the value of total after processing each element in the list by completing the given table in the answer book.",
+        "(a) 7分。给定data=[1,None,3,1,-7,-4,5]，调用branch_and_loop(data)时，在答题册表格填写每个元素处理后的total。"
+      ],
+      [
+        "“After processing each element” means the value of total is updated based on the current element in the list, and the new value of total is recorded before moving on to the next element. Continue this until the loop terminates. If an element is not processed, please put “/” in the table cell.",
+        "“处理每个元素后”指根据当前元素更新total，并在转向下一元素前记录新值；持续至循环终止。若某元素未处理，对应格填“/”。"
+      ],
+      [
+        "(b) [3 points] Consider the list data2 = [None, 6, 9]. When we execute the function branch_and_loop(data2), please write down the return value of the function.",
+        "(b) 3分。对于data2=[None,6,9]，写出branch_and_loop(data2)的返回值。"
+      ],
+      [
+        "Also, explain the reason for the termination of the loop within the function: will it stop because of a break statement, will it run out of items naturally, or is there another reason?",
+        "还需解释循环终止原因：执行break、自然遍历完所有元素，还是其他原因？"
+      ]
+    ],
+    "notes": [
+      [
+        "第2题详解",
+        "(a) total初始为1。严格按原代码缩进：break只属于偶数elif分支，不是所有非None数都break。\n\n|元素|命中的分支|计算|处理后total|\n|---|---|---|---|\n|1|非3倍数、非偶数|1−1|0|\n|None|is None|0+2，continue跳过本轮余下代码|2|\n|3|value % 3 == 0|2×3|6|\n|1|else|6−1|5|\n|−7|else，负奇数仍不是2或3的倍数|5−(−7)|12|\n|−4|elif偶数|12+(−4)，随后break|8|\n|5|循环已终止，未访问|不计算|/|\n\n因此函数返回8。“/”表示未处理，不是total变成字符串。\n\n(b) total从1开始，None使其变3；6首先满足3的倍数，得到3×6=18；虽然6也是偶数，但if/elif最多只选一个分支，绝不会落入elif；9也走第一个数值分支，18×9=162。元素全部遍历，循环自然耗尽，没有break。返回162。demo另测空列表、立刻break和0（0是3的倍数）的边界。"
+      ]
+    ]
+  },
+  {
+    "title": "函数与列表",
+    "translations": [
+      [
+        "Problem 3 [18 points] Functions and Lists",
+        "第3题，18分，函数与列表。"
+      ],
+      [
+        "(a) [11 points] A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself. Please solve the following problems related to determining prime numbers.",
+        "(a) 11分。质数是大于1且除1和自身外无其他正因子的自然数；完成以下素数判定问题。"
+      ],
+      [
+        "(i) [1 point] Implement a Python function is_divisible(n, k) that checks whether n is divisible by k. Both n and k are positive integers. You can assume n is always larger than k.",
+        "(i) 1分。实现is_divisible(n,k)检查n能否被k整除；n、k都是正整数，可假设n始终大于k。"
+      ],
+      [
+        "Examples: is_divisible(10, 5) should return True; is_divisible(10, 3) should return False.",
+        "示例：is_divisible(10,5)返回True；is_divisible(10,3)返回False。"
+      ],
+      [
+        "(ii) [4 points] Implement a Python function is_prime(n) that checks whether n is a prime number using a for-loop. You should break the loop as early as possible to optimize efficiency. You can assume that n is a natural number greater than 1. You must reuse the is_divisible function from part (a)(i) to simplify your code.",
+        "(ii) 4分。用for循环实现is_prime(n)判质数；应尽早终止循环以提高效率。假设n为大于1的自然数，必须复用(a)(i)的is_divisible函数。"
+      ],
+      [
+        "Examples: is_prime(7) should return True; is_prime(9) should return False.",
+        "示例：is_prime(7)返回True；is_prime(9)返回False。"
+      ],
+      [
+        "(iii) [6 points] Implement a Python function get_primes(n) using a for-loop that returns two outputs: the number of prime numbers in the range [2, n] (i.e., greater than or equal to 2 and less than or equal to n), and a list of those prime numbers.",
+        "(iii) 6分。用for循环实现get_primes(n)，返回两个结果：[2,n]闭区间（大于等于2且小于等于n）内质数的数量及这些质数构成的列表。"
+      ],
+      [
+        "You should break the loop as early as possible to optimize efficiency. You can assume that n is a natural number greater than 2. You must reuse the is_prime function from part (a)(ii) to simplify your code.",
+        "应尽早终止循环以优化效率。假设n为大于2的自然数，必须复用(a)(ii)的is_prime函数。"
+      ],
+      [
+        "Example: get_primes(10) should return (4, [2, 3, 5, 7]).",
+        "示例：get_primes(10)返回(4,[2,3,5,7])。"
+      ],
+      [
+        "(b) [7 points] You are given a square 2D list of size n × n (n ≥ 1), which is represented as a list of lists, with each inner list representing a row.",
+        "(b) 7分。给定n×n的二维方形列表，n≥1；它由列表嵌套表示，每个内层列表表示一行。"
+      ],
+      [
+        "For example, the 3 × 3 square 2D list [[1, 2, 3], [4, 5, 6], [7, 8, 9]] can be visualized as follows:",
+        "例如3×3列表[[1,2,3],[4,5,6],[7,8,9]]可按题中矩阵逐行展示。"
+      ],
+      [
+        "Implement a function rotate_clockwise(lst) that takes a square 2D list as input and returns a new 2D list representing the original list rotated 90 degrees clockwise. You must use a new 2D list to store the rotated output.",
+        "实现rotate_clockwise(lst)，接收方形二维列表，返回顺时针旋转90度后的新二维列表；必须用新的二维列表存放结果。"
+      ],
+      [
+        "Example: Input: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]; Output: [[7, 4, 1], [8, 5, 2], [9, 6, 3]].",
+        "示例输入[[1,2,3],[4,5,6],[7,8,9]]，输出[[7,4,1],[8,5,2],[9,6,3]]。"
+      ]
+    ],
+    "notes": [
+      [
+        "第3题详解",
+        "(a)(i) n能被k整除当且仅当n % k == 0。题目已保证k>0，无需防除零；结果本来就是bool，无需再写if返回True/False。\n\n(a)(ii) 令prime=True。从k=2依次尝试因子。若k*k>n，所有可能的小因子已排除，可以break；否则调用is_divisible(n,k)，发现因子即prime=False并break。最后返回prime。若n=2，range(2,2)为空，直接True。n=9时先试2不整除，再试3可整除，返回False。n=49不能在k*k==n时停止，7正是因子，所以条件必须是>而不是>=。\n\n平方根优化的依据：若n=a*b且a,b都大于平方根，则a*b>n，矛盾；故任何合数至少有一个不超过平方根的因子。不需要导入sqrt库，使用整数乘法即可。\n\n(a)(iii) 候选区间为range(2,n+1)，保证包含n。每个candidate交给is_prime，若True就append。n=10时，2、3、5、7通过，4、6、8、9、10不通过；得到列表长度4，返回(4,[2,3,5,7])。return len(primes), primes会打包为一个二元组，题干所谓两个输出就是这两个分量。\n\n原卷“get_primes也应尽早break”的限制有歧义。 要列出闭区间内全部素数，不能遇到第一个素数或合数就停止外层扫描。本解按有限区间把每个候选都检查完；可提前停止的是复用的is_prime内部因子循环。这样保留正确性和有意义的效率优化。若评分硬性要求get_primes函数体出现break，需要另行明确可证明的结束条件；不应为了凑break而漏掉后续素数。\n\n(b) 原元素位于旧行r、旧列c，顺时针90度后位于新行c、新列n−1−r。因此新第c行应从旧第n−1行向第0行收集同一列c。第一列1,4,7倒序为7,4,1；第二列2,5,8倒序为8,5,2；第三列3,6,9倒序为9,6,3。外层每次新建row=[]，收集后append到rotated，保证新矩阵和各新行都不与输入行别名。题目保证n≥1且是正方形，无需额外形状验证。整体时间与空间均为O(n²)。"
+      ]
+    ]
+  },
+  {
+    "title": "迷你商店系统",
+    "translations": [
+      [
+        "Problem 4 [20 points] Mini Store System",
+        "第4题，20分，迷你商店系统。"
+      ],
+      [
+        "In this question, you will create several Python functions to simulate a simple in-game store system. A player starts the game with some money (referred to as balance) and a bag that already contains one item.",
+        "本题编写若干Python函数，模拟简单的游戏商店。玩家开始时拥有一些钱（balance余额）以及已经装有一件物品的背包。"
+      ],
+      [
+        "Your goal is to implement functions that help the player check their balance, view their bag, and purchase items from the store.",
+        "目标是实现查询余额、查看背包、在商店购买物品的函数。"
+      ],
+      [
+        "The main program has already been written for you as follows:",
+        "主程序已给出，如原文代码所示。"
+      ]
+    ],
+    "notes": [
+      [
+        "第4题详解",
+        "四个函数的参数由已给main调用方式反推：print_balance(balance)、print_bag(bag)、put_in_bag(bag,item,amount)、purchase_item(balance,item,price,amount=1)。购买剑和金苹果时未传amount，所以默认必须是1。balance=...等是关键字传参，形参名必须匹配。\n\n(a) f-string中的{balance}把数值插入文本；美元符号是普通字符。输出必须保持Your balance is $500这类格式。\n\n(b) print(\"Your bag contains:\", *bag)用*把列表元素展开为多个位置参数。print默认sep=\" \"，因此前缀与各物品之间恰好一个空格；默认end=\"\\\\n\"结束一行。若直接print(bag)，会多出方括号和引号，不符合样例。展开也能自然处理空背包。\n\n(c) range(amount)执行amount次，每次bag.append(item)。append增加单个元素并原地修改列表，返回值是None，所以不要写bag=bag.append(item)。函数应返回bag，供main重新绑定。amount=0时循环不执行，背包原样返回。\n\n(d) 先计算cost=price*amount。balance>=cost包含刚好买得起的情况；成功返回(balance-cost,item,amount)，失败返回(balance,item,0)。返回三元组与main左侧balance,item,amount逐项拆包对应。失败数量0自动使put_in_bag不加物品，不应额外打印“余额不足”，否则样例行数变化。\n\n余额与背包逐次变化：初始500与[book]；剑100×1，剩400，[book,sword]；药水20×2=40，剩360，[book,sword,health_potion,health_potion]；金苹果400×1>360，购买数量0，余额及背包不变。最后余额360。\n\n题目未规定负价格、负数量等非法商业输入，本答案使用题定场景，不自行增加改变接口的错误提示。自动测试含刚好买得起、差1元、批量和0次追加。"
+      ]
+    ]
+  },
+  {
+    "title": "迷你商店系统",
+    "translations": [
+      [
+        "When all functions are correctly implemented, the output should look like this:",
+        "所有函数正确实现后，输出应如原文所列。"
+      ],
+      [
+        "Implement the following functions so that the program runs correctly and produces the expected output. For each function, you need to write the complete function header and the function body.",
+        "实现下列四个函数，使程序正确运行并产生预期输出；每个函数必须写出完整函数头和函数体。"
+      ],
+      [
+        "(a) [2 points] Implement the function print_balance that prints the current balance.",
+        "(a) 2分。实现print_balance，打印当前余额。"
+      ],
+      [
+        "(b) [6 points] Implement the function print_bag that prints all items in the player’s bag on one line.",
+        "(b) 6分。实现print_bag，将背包内全部物品打印在同一行。"
+      ],
+      [
+        "(c) [4 points] Implement the function put_in_bag that adds a given item to the player’s bag multiple times and returns the updated bag. The number of times to add the item is specified by the parameter amount.",
+        "(c) 4分。实现put_in_bag，将指定物品多次加入背包并返回更新后的背包；次数由amount参数指定。"
+      ],
+      [
+        "(d) [8 points] Implement the function purchase_item that attempts to buy an item from the store.",
+        "(d) 8分。实现purchase_item，尝试从商店购买物品。"
+      ],
+      [
+        "If the player has enough balance, deduct the total cost (price * amount) and return the new balance, the item name, and the quantity purchased.",
+        "余额足够时扣除总价price*amount，返回新余额、物品名称和购买数量。"
+      ],
+      [
+        "If the player does not have enough balance, return the balance unchanged, the item name and an amount of 0.",
+        "余额不足时原样返回余额，连同物品名及数量0。"
+      ],
+      [
+        "Welcome to the store! / Your balance is $500 / Your bag contains: book",
+        "欢迎来到商店！／余额为500美元／背包中有：book（书）。"
+      ],
+      [
+        "You want to buy a sword. / You want to buy 2 health potions. / You want to buy a golden apple.",
+        "你想买一把剑／你想买两瓶生命药水／你想买一个金苹果。"
+      ],
+      [
+        "Thank you for your purchase! / Your balance is $360",
+        "感谢购买！／当前余额360美元。"
+      ],
+      [
+        "Your bag contains: book sword health_potion health_potion",
+        "背包中有：书、剑、生命药水、生命药水；购买金苹果失败后保持不变。"
+      ]
+    ],
+    "notes": [
+      [
+        "第4题详解",
+        "四个函数的参数由已给main调用方式反推：print_balance(balance)、print_bag(bag)、put_in_bag(bag,item,amount)、purchase_item(balance,item,price,amount=1)。购买剑和金苹果时未传amount，所以默认必须是1。balance=...等是关键字传参，形参名必须匹配。\n\n(a) f-string中的{balance}把数值插入文本；美元符号是普通字符。输出必须保持Your balance is $500这类格式。\n\n(b) print(\"Your bag contains:\", *bag)用*把列表元素展开为多个位置参数。print默认sep=\" \"，因此前缀与各物品之间恰好一个空格；默认end=\"\\\\n\"结束一行。若直接print(bag)，会多出方括号和引号，不符合样例。展开也能自然处理空背包。\n\n(c) range(amount)执行amount次，每次bag.append(item)。append增加单个元素并原地修改列表，返回值是None，所以不要写bag=bag.append(item)。函数应返回bag，供main重新绑定。amount=0时循环不执行，背包原样返回。\n\n(d) 先计算cost=price*amount。balance>=cost包含刚好买得起的情况；成功返回(balance-cost,item,amount)，失败返回(balance,item,0)。返回三元组与main左侧balance,item,amount逐项拆包对应。失败数量0自动使put_in_bag不加物品，不应额外打印“余额不足”，否则样例行数变化。\n\n余额与背包逐次变化：初始500与[book]；剑100×1，剩400，[book,sword]；药水20×2=40，剩360，[book,sword,health_potion,health_potion]；金苹果400×1>360，购买数量0，余额及背包不变。最后余额360。\n\n题目未规定负价格、负数量等非法商业输入，本答案使用题定场景，不自行增加改变接口的错误提示。自动测试含刚好买得起、差1元、批量和0次追加。"
+      ]
+    ]
+  },
+  {
+    "title": "猜数字游戏",
+    "translations": [
+      [
+        "Problem 5 [26 points] Number Guessing Game",
+        "第5题，26分，猜数字游戏。"
+      ],
+      [
+        "Implement a Python number guessing game where the computer generates a random integer between 1 and 100 (inclusive), and the player has up to 10 attempts to guess it.",
+        "实现Python猜数字游戏：计算机生成1到100（含端点）之间的随机整数，玩家最多猜10次。"
+      ],
+      [
+        "The program uses a list to manage the game state with the following structure: [secret_number, attempts, max_attempts, low_bound, high_bound, game_over]",
+        "用列表管理游戏状态，依次为：秘密数、已猜次数、最大次数、下界、上界、是否结束。"
+      ],
+      [
+        "secret_number: The random integer the player is trying to guess.",
+        "secret_number：玩家要猜的随机整数。"
+      ],
+      [
+        "attempts: How many valid guesses the player has already made.",
+        "attempts：玩家已经作出的有效猜测次数。"
+      ],
+      [
+        "max_attempts: The maximum number of guesses allowed (up to 10).",
+        "max_attempts：最多允许的猜测次数，上限10次。"
+      ],
+      [
+        "low_bound: The current lowest valid guess; updates to one above any “too low” guess.",
+        "low_bound：当前有效猜测的最小值；猜小后改为该次猜测值加1。"
+      ],
+      [
+        "high_bound: The current highest valid guess; updates to one below any “too high” guess.",
+        "high_bound：当前有效猜测的最大值；猜大后改为该次猜测值减1。"
+      ],
+      [
+        "game_over: Whether the game has ended (True if won or attempts exhausted, else False).",
+        "game_over：游戏是否结束；猜中或次数耗尽为True，否则False。"
+      ],
+      [
+        "The game intelligently narrows the possible range after each guess. If a guess number is too low, the lower bound increases to one above the guess, if too high, the upper bound decreases to one below the guess number.",
+        "每次猜测后缩小范围：猜小则下界提高到猜测数加1，猜大则上界降低到猜测数减1。"
+      ],
+      [
+        "Input validation is performed using string methods and conditional checks.",
+        "通过字符串方法及条件判断验证输入。"
+      ],
+      [
+        "For non-integer input, display “Invalid input! Please enter a whole number” and re-prompt without counting the attempt.",
+        "非整数输入显示“输入无效！请输入整数”，重新提示且不计次数。"
+      ],
+      [
+        "For integers outside the current valid range (which dynamically updates), display “Please enter a number between {low bound} and {high bound}” and re-prompt.",
+        "整数超出动态更新的有效范围时，显示“请输入介于{下界}与{上界}之间的数”，重新提示。"
+      ],
+      [
+        "The attempt counter only increments for valid guesses. After each valid guess, provide “Too high!” or “Too low!” feedback. Upon correct guessing, congratulate the player and show the number of attempts used. If all 10 attempts are exhausted, reveal the secret number.",
+        "仅有效猜测使次数增加；猜错反馈“太大！”或“太小！”，猜中则祝贺并显示次数；10次用尽应公布秘密数。"
+      ],
+      [
+        "The program is written with five functions, three of which have missing implementations as follows:",
+        "程序由五个函数组成，其中三个函数缺失实现，如原代码所示。"
+      ],
+      [
+        "Returns: list[int | bool]: A list containing the game state with the following elements in order: secret number, current attempts count, maximum allowed attempts, lower bound of range, upper bound of range, and game over status.",
+        "返回整数或布尔值列表：秘密数、当前次数、最大次数、范围下界、范围上界、结束状态，顺序不可改变。"
+      ],
+      [
+        "Part (a): Set up and return the initial state for a new game. The function should generate a random secret number and initialize all game parameters.",
+        "(a) 建立并返回新游戏初始状态，随机产生秘密数并初始化所有游戏参数。"
+      ]
+    ],
+    "notes": [
+      [
+        "第5(a)题：先确定游戏状态",
+        "initialize_game() 应返回 [random.randint(1,100), 0, 10, 1, 100, False]。位置0是秘密数、1是有效次数、2是次数上限、3和4是动态范围、5是结束标记。用同一张状态列表把几个函数连接起来，不是每个函数各建一局。"
+      ],
+      [
+        "为什么随机范围包含两端",
+        "random.randint(a,b) 接收下界与上界，这两个端点都有可能抽到，所以 randint(1,100) 符合题意。64是样例和自动测试时模拟出来的结果，正式交互不能把64硬编码为秘密数。"
+      ],
+      [
+        "下一步要解决什么",
+        "有了状态，仍不能把 input() 的任何结果直接当一次猜测。第9页的 get_valid_guess 负责输入验证，process_guess 才负责计数和缩小范围。完整代码见 05_number_guessing_demo.py，默认自动演示，--play 开启随机交互。"
+      ]
+    ]
+  },
+  {
+    "title": "猜数字游戏",
+    "translations": [
+      [
+        "Parameters: game_state: list containing current game state",
+        "参数game_state：含当前游戏状态的列表。"
+      ],
+      [
+        "Returns: int: valid user guess within current range",
+        "返回整数：当前范围内用户的有效猜测。"
+      ],
+      [
+        "Part (b): Prompt the user for a guess and validate the input. Display the current attempt number and valid range to the user.",
+        "(b) 提示玩家猜数并验证输入；显示当前尝试序号及有效范围。"
+      ],
+      [
+        "If the input contains non-digit characters, display \"Invalid input! Please enter a whole number.\" and re-prompt.",
+        "若输入包含非数字字符，显示“输入无效！请输入整数。”并重新提示。"
+      ],
+      [
+        "If the input is an integer outside the current valid range, display an error message \"Please enter a number between {lower_bound} and {higher_bound}.\" and re-prompt.",
+        "输入为整数但超出范围时，显示“请输入介于{下界}与{上界}之间的数。”并重新提示。"
+      ],
+      [
+        "Only return when a valid integer within the current range is provided. The attempt counter should not be incremented in this function.",
+        "只有提供范围内有效整数才返回；本函数不得增加尝试次数。"
+      ],
+      [
+        "Parameters: guess: int - the user's validated guess; game_state: list containing current game state",
+        "参数guess：已验证的整数猜测；game_state：当前游戏状态列表。"
+      ],
+      [
+        "Returns: list[int | bool]: The updated game state, reflecting the incremented attempt counter and any adjustments based on the user's guess.",
+        "返回更新后的游戏状态列表，包含递增后的次数及基于本次猜测作出的其他更新。"
+      ],
+      [
+        "Part (c): Process the user's guess and update the game state accordingly. Increment the attempt counter in the game state.",
+        "(c) 处理猜测并更新状态；增加状态中的尝试次数。"
+      ],
+      [
+        "If the guess matches the secret number, display a success message \"Congratulations! You guessed the number {secret number} in {attempt counter} attempts!\" and mark the game as over.",
+        "猜中时显示“恭喜！你用了{次数}次猜中数字{秘密数}！”并标记游戏结束。"
+      ],
+      [
+        "If the guess is too high or too low, provide appropriate feedback \"Too high!\" or \"Too low!\" to the user.",
+        "若猜大或猜小，分别反馈“太大！”或“太小！”。"
+      ],
+      [
+        "Update the range bounds based on the guess to narrow down the possibilities. Finally, return the updated game state.",
+        "根据猜测更新上下界以缩小可能范围；最后返回新游戏状态。"
+      ]
+    ],
+    "notes": [
+      [
+        "第5(b)题：为什么先检查文本，再比较范围",
+        "input() 得到字符串；raw.isdigit() 判断是否全是数字字符。abc、4.3、空字符串不通过，打印提示后 continue 重新输入；通过后再 int(raw) 转成整数，判断是否在当前上下界之间。课堂案例按普通十进制输入处理，Unicode上标²等是 isdigit 与 int 语义不完全一致的边界，不能声称此写法覆盖所有Unicode输入。"
+      ],
+      [
+        "为什么本函数不能增加次数",
+        "get_valid_guess 可能为了得到一次合法输入而反复询问，错误输入不应消耗机会。显示 attempts+1 只是显示下一次序号，不是修改 attempts；只有返回合法数字后，process_guess 才加1。"
+      ],
+      [
+        "第5(c)题：按有效猜测更新状态",
+        "进入 process_guess 后先 attempts+=1。若猜中，打印祝贺并把 game_over 设True；若猜小，low_bound=guess+1；若猜大，high_bound=guess-1。加减1是为了排除已经确定错误的数字。返回更新后的列表，让调用方继续使用同一局状态。"
+      ],
+      [
+        "耗尽时如何配合给定代码",
+        "如果这是第10次有效猜测且未猜中，本解把 game_over 设True，并在此处揭示秘密数。为什么需要在这里输出？第10页给定调用方存在状态定义配合问题，下一页详细说明。第10次猜中必须走成功分支，不能再报失败。"
+      ]
+    ]
+  },
+  {
+    "title": "猜数字游戏",
+    "translations": [
+      [
+        "The following function has been completed for you.",
+        "下面的函数已完成（play_single_round与main均已给定）。"
+      ],
+      [
+        "The output of the program after completing all the functions should look like this. The underlined text shows what the user inputs.",
+        "完成全部函数后的程序输出如下；原卷下划线表示用户输入。"
+      ],
+      [
+        "=== Number Guessing Game === / Guess the number (1-100)! You have 10 attempts.",
+        "数字猜测游戏／猜1到100之间的数！你有10次机会。"
+      ],
+      [
+        "Attempt 1 (Range: 1-100): abc / Invalid input! Please enter a whole number.",
+        "第1次（范围1—100），输入abc；提示输入无效，请输入整数。"
+      ],
+      [
+        "Attempt 1 (Range: 1-100): 4.3 / Invalid input! Please enter a whole number.",
+        "仍是第1次，输入4.3；仍无效且不计次数。"
+      ],
+      [
+        "Attempt 1 (Range: 1-100): 50 / Too low!",
+        "第1次有效猜测50；太小。"
+      ]
+    ],
+    "notes": [
+      [
+        "给定调用方为什么能驱动一整局",
+        "play_single_round 的 while 同时检查次数未耗尽与尚未结束。每轮先取得合法数字，再更新状态；输入验证内部的重试不算新一轮。main 则负责要不要重新开始，属于外层游戏流程，不应该承担某次猜测的判断。"
+      ],
+      [
+        "原题内部不一致：两种结束状态与失败提示",
+        "第8页规定猜中和耗尽都应使 game_over=True；但此页给定 round 只在 not game_over 时打印失败。如果耗尽时只置True，就漏掉揭示秘密数；留False又不符合第8页状态定义。本解保留给定 round/main，只在 process_guess 的耗尽分支同时置True并打印失败一次，避免漏报或重复。此为自行推导的兼容方案，不是官方勘误。"
+      ],
+      [
+        "为什么不能把无效输入当一次猜测",
+        "样例输入 abc、4.3 后仍显示 Attempt 1，说明 get_valid_guess 在内部循环，尚未返回。50被判过低才消耗第1次机会，并把有效范围改为51—100。这个输出正好验证函数职责的划分。"
+      ],
+      [
+        "运行方式",
+        "05_number_guessing_demo.py 默认模拟题面输入，自动检查结果；命令行加 --play 才进入真实随机游戏。模拟随机、输入与断言是课外验证工具，不属于考场要求提交的三个函数。"
+      ]
+    ]
+  },
+  {
+    "title": "猜数字游戏",
+    "translations": [
+      [
+        "Attempt 2 (Range: 51-100): 75 / Too high!",
+        "第2次，范围51—100，猜75；太大。"
+      ],
+      [
+        "Attempt 3 (Range: 51-74): 30 / Please enter a number between 51 and 74.",
+        "第3次，范围51—74，输入30；要求输入51至74之间的数，不计次数。"
+      ],
+      [
+        "Attempt 3 (Range: 51-74): 60 / Too low!",
+        "仍是第3次，猜60；太小。"
+      ],
+      [
+        "Attempt 4 (Range: 61-74): 64 / Congratulations! You guessed the number 64 in 4 attempts!",
+        "第4次，范围61—74，猜64；恭喜，4次猜中64。"
+      ],
+      [
+        "Would you like to play again? (y/n): n / Thanks for playing! Goodbye!",
+        "是否再玩一次（y/n）？输入n；感谢游玩，再见！"
+      ],
+      [
+        "(a) [4 points] Implement the function initialize_game following the instructions given in the description.",
+        "(a) 4分，按描述实现initialize_game。"
+      ],
+      [
+        "(b) [11 points] Implement the function get_valid_guess following the instructions given in the description.",
+        "(b) 11分，按描述实现get_valid_guess。"
+      ],
+      [
+        "(c) [11 points] Implement the function process_guess following the instructions given in the description.",
+        "(c) 11分，按描述实现process_guess。"
+      ]
+    ],
+    "notes": [
+      [
+        "样例逐步推导：秘密数64",
+        "abc、4.3：不合法，不计数。50：第1次，过低，下界变51。75：第2次，过高，上界变74。30：越界，仍是第3次的输入机会。60：第3次，过低，下界变61。64：第4次猜中，设 game_over=True。"
+      ],
+      [
+        "为何输入30以后还是 Attempt 3",
+        "此时合法范围为51—74。30虽可转成整数，却不在动态范围中，所以只是验证失败；它没有到达 process_guess，不会把有效次数从2加到3。接下来输入60才使用第3次。"
+      ],
+      [
+        "小题与代码对应",
+        "(a)4分：初始化秘密数和六项状态；(b)11分：显示序号/动态范围、格式与范围验证、不计次数地重试；(c)11分：计数、命中判断、上下界更新与结束状态。三部分都在 05_number_guessing_demo.py。"
+      ],
+      [
+        "结束与边界验证",
+        "输入 n 后不属于 ['y','yes']，原 main 打印结束语并 break，原文区分大小写。另测秘密数100，连续有效猜1至10：最终状态 [100,10,10,11,100,True]，失败只打印一次且揭示100。第10次猜中则只打印成功。"
+      ]
+    ]
+  },
+  {
+    "title": "汽车配件销量",
+    "translations": [
+      [
+        "Problem 6 [16 points] Sales of Car Accessories",
+        "第6题，16分，汽车配件销售。"
+      ],
+      [
+        "After the weird calculation of cost and time taken of car manufacturing (in Lab 2), your manager Sunny has come in with more requests!",
+        "完成实验2中汽车制造成本与时间的奇怪计算之后，经理Sunny又提出更多要求。"
+      ],
+      [
+        "He has given you a file containing two-dimensional lists of weekly sales of car accessories of the company. Inside this file, you find that the lists are in the following format:",
+        "他给你一个文件，内含公司汽车配件每周销量的二维列表；格式如原代码所示。"
+      ],
+      [
+        "Upon investigation, you also find another list product_names, which tells you which product each row corresponds to:",
+        "调查后发现product_names列表说明每一行对应的产品。"
+      ],
+      [
+        "Car Paint / Baby Car Seats / EV Charging Cable / Driving Recorder / USB Car Charger / Headrest / 'Baby in Car' Sticker",
+        "车漆／婴儿汽车座椅／电动车充电线／行车记录仪／USB车载充电器／头枕／“车内有婴儿”贴纸。"
+      ],
+      [
+        "You now look forward to Sunny’s instructions on what you are supposed to do.",
+        "接下来等待Sunny说明要执行哪些操作。"
+      ]
+    ],
+    "notes": [
+      [
+        "第6题详解",
+        "三个函数都必须只含一条语句，不得lambda、不得分号；(c)还禁止循环与推导式。函数头不是函数体中的语句；一个return里嵌套推导式仍是一条语句。demo的测试区不属于这三个受限函数。\n\n(a) 对原表每个列号c，新建一行[row[c] for row in sales_list]；外层遍历range(len(sales_list[0]))。2×3输入先抽列0得[1,4]，再列1得[2,5]，再列2得[3,6]，结果3×2。不能把行列数都写len(sales_list)，因为题目这里不保证正方形。若输入为空，条件表达式返回[]；等长空行转置也为[]。\n\n(b) 一行长度m，左移d时先用d % m归一化。将row[k:]（后段）与row[:k]（前段）相加，即后段接前段。例如[1,2,3]，d=1得[2,3]+[1]=[2,3,1]；d=2得[3]+[1,2]=[3,1,2]。d=0或3得到原顺序但仍是新行，d=4等效1，d=−1等效左移2。row为空时直接新建[]，避免对0取模。这些空输入与任意整数天数边界是补充稳健处理，原题未明确要求。\n\n切片会产生新列表，+也构造新列表；结果外层推导式也是新列表，因此即使位移0也不与原行别名。这里只复制行容器；本题元素为int，不需要深复制元素。\n\n(c) 右移days等价左移−days，直接return shift(sales_list,-days)。所有逐行操作由(b)执行，(c)本身无循环、无推导式、无lambda，仍只有一条return。长度3右移1等价左移2，右移2等价左移1。对于星期一到星期日数据，改为星期日到星期六应右移1（或左移6）；题目要求实现通用函数，而非硬编码固定7列。\n\ndemo包含原卷7×7销量表与完整product_names，避免将原题数据省略为省略号。AST检查三个函数体语句数、lambda及(c)循环/推导式；并测空表、空行、0、整倍数、超过长度与负数，以及新旧行对象身份。"
+      ]
+    ]
+  },
+  {
+    "title": "汽车配件销量",
+    "translations": [
+      [
+        "For parts (a) to (c), you must implement the functions using only ONE statement.",
+        "(a)到(c)每个函数只能用一条语句实现。"
+      ],
+      [
+        "Please note that partial points will be deducted for using more than one statement, even if you correctly solve the problems. You also must NOT use any lambda functions or semi-colons for these 3 parts.",
+        "即使结果正确，超过一条语句仍会扣部分分数；三部分均禁止lambda及分号。"
+      ],
+      [
+        "(a) [6 points] Sunny asks you to write a function to transpose a given sales list.",
+        "(a) 6分。编写函数将给定销量表转置。"
+      ],
+      [
+        "Transposing a two-dimensional list means interchanging each of its rows and columns. That means, the first row will become the first column, the second row will become the second column, etc.",
+        "转置指交换二维表的行列：第一行变成第一列，第二行变成第二列，依此类推。"
+      ],
+      [
+        "Implement the function transpose(sales_list) that returns a transposed copy of sales_list using only ONE statement. You can assume all inner lists of sales_list have the same length.",
+        "用一条语句实现transpose(sales_list)，返回转置副本；可假设所有内层列表长度相同。"
+      ],
+      [
+        "As an example, transpose([[1, 2, 3], [4, 5, 6]]) will result in the two-dimensional list [[1, 4], [2, 5], [3, 6]].",
+        "例如transpose([[1,2,3],[4,5,6]])返回[[1,4],[2,5],[3,6]]。"
+      ],
+      [
+        "Hint: Use a nested list comprehension to create the transposed list by iterating over the column indices of sales_list and collecting the corresponding elements from each row.",
+        "提示：使用嵌套列表推导式，遍历列下标并收集每行的对应元素，构造转置表。"
+      ],
+      [
+        "Here is an example of nested list comprehension:",
+        "原文接下来给出嵌套列表推导式示例；外层i遍历两行，内层j生成三个值，结果[[1,2,3],[4,5,6]]。"
+      ],
+      [
+        "(b) [5 points] Then, Sunny tells you that each column of the sales lists refers to each day of the week. However, the values are wrongly input so that each week starts from Monday instead of Sunday.",
+        "(b) 5分。每列代表星期中的一天，但数据被错误录入成从星期一而非星期日开始。"
+      ],
+      [
+        "Implement the function shift(sales_list, days) such that it returns a copy of the sales_list with the columns shifted LEFT by days using only ONE statement. You must not use any lambda functions or semi-colons.",
+        "用一条语句实现shift(sales_list,days)，返回所有列向左循环移动days天后的副本；禁止lambda及分号。"
+      ],
+      [
+        "You can assume all inner lists of sales_list have the same length.",
+        "可假设所有内层列表长度相同。"
+      ],
+      [
+        "For examples: shift([[1, 2, 3], [4, 5, 6]], 1) will result in [[2, 3, 1], [5, 6, 4]]; shift([[1, 2, 3], [4, 5, 6]], 2) will result in [[3, 1, 2], [6, 4, 5]].",
+        "示例：左移1得到[[2,3,1],[5,6,4]]；左移2得到[[3,1,2],[6,4,5]]。"
+      ],
+      [
+        "Hint: Use a list comprehension to shift each row in sales_list to the left by the specified number of days using slicing to rearrange the elements.",
+        "提示：用列表推导式对每行操作，通过切片重排元素，完成指定天数的左移。"
+      ]
+    ],
+    "notes": [
+      [
+        "第6题详解",
+        "三个函数都必须只含一条语句，不得lambda、不得分号；(c)还禁止循环与推导式。函数头不是函数体中的语句；一个return里嵌套推导式仍是一条语句。demo的测试区不属于这三个受限函数。\n\n(a) 对原表每个列号c，新建一行[row[c] for row in sales_list]；外层遍历range(len(sales_list[0]))。2×3输入先抽列0得[1,4]，再列1得[2,5]，再列2得[3,6]，结果3×2。不能把行列数都写len(sales_list)，因为题目这里不保证正方形。若输入为空，条件表达式返回[]；等长空行转置也为[]。\n\n(b) 一行长度m，左移d时先用d % m归一化。将row[k:]（后段）与row[:k]（前段）相加，即后段接前段。例如[1,2,3]，d=1得[2,3]+[1]=[2,3,1]；d=2得[3]+[1,2]=[3,1,2]。d=0或3得到原顺序但仍是新行，d=4等效1，d=−1等效左移2。row为空时直接新建[]，避免对0取模。这些空输入与任意整数天数边界是补充稳健处理，原题未明确要求。\n\n切片会产生新列表，+也构造新列表；结果外层推导式也是新列表，因此即使位移0也不与原行别名。这里只复制行容器；本题元素为int，不需要深复制元素。\n\n(c) 右移days等价左移−days，直接return shift(sales_list,-days)。所有逐行操作由(b)执行，(c)本身无循环、无推导式、无lambda，仍只有一条return。长度3右移1等价左移2，右移2等价左移1。对于星期一到星期日数据，改为星期日到星期六应右移1（或左移6）；题目要求实现通用函数，而非硬编码固定7列。\n\ndemo包含原卷7×7销量表与完整product_names，避免将原题数据省略为省略号。AST检查三个函数体语句数、lambda及(c)循环/推导式；并测空表、空行、0、整倍数、超过长度与负数，以及新旧行对象身份。"
+      ]
+    ]
+  },
+  {
+    "title": "汽车配件销量",
+    "translations": [
+      [
+        "(c) [5 points] Sunny gives you a challenge afterwards, to implement a similar function to shift().",
+        "(c) 5分。Sunny提出挑战，实现一个类似shift的函数。"
+      ],
+      [
+        "This function shift_right(sales_list, days) does the exact same thing, except the columns are shifted RIGHT by days.",
+        "shift_right(sales_list,days)功能相同，只是将列向右循环移动days天。"
+      ],
+      [
+        "Here are Sunny’s requirements: Implement this using only ONE statement. In addition to the given constraints, you also must NOT use any loops or list comprehension.",
+        "要求只用一条语句；除此前限制外，额外禁止任何循环或列表推导式。"
+      ],
+      [
+        "You can assume all inner lists of sales_list have the same length.",
+        "假设所有内层列表长度相同。"
+      ],
+      [
+        "For examples: shift_right([[1, 2, 3], [4, 5, 6]], 1) will result in [[3, 1, 2], [6, 4, 5]]; shift_right([[1, 2, 3], [4, 5, 6]], 2) will result in [[2, 3, 1], [5, 6, 4]].",
+        "示例：右移1得到[[3,1,2],[6,4,5]]；右移2得到[[2,3,1],[5,6,4]]。"
+      ],
+      [
+        "Hint: Use the shift function in part (b).",
+        "提示：复用(b)的shift函数。"
+      ],
+      [
+        "END OF PAPER",
+        "试卷结束。"
+      ]
+    ],
+    "notes": [
+      [
+        "第6题详解",
+        "三个函数都必须只含一条语句，不得lambda、不得分号；(c)还禁止循环与推导式。函数头不是函数体中的语句；一个return里嵌套推导式仍是一条语句。demo的测试区不属于这三个受限函数。\n\n(a) 对原表每个列号c，新建一行[row[c] for row in sales_list]；外层遍历range(len(sales_list[0]))。2×3输入先抽列0得[1,4]，再列1得[2,5]，再列2得[3,6]，结果3×2。不能把行列数都写len(sales_list)，因为题目这里不保证正方形。若输入为空，条件表达式返回[]；等长空行转置也为[]。\n\n(b) 一行长度m，左移d时先用d % m归一化。将row[k:]（后段）与row[:k]（前段）相加，即后段接前段。例如[1,2,3]，d=1得[2,3]+[1]=[2,3,1]；d=2得[3]+[1,2]=[3,1,2]。d=0或3得到原顺序但仍是新行，d=4等效1，d=−1等效左移2。row为空时直接新建[]，避免对0取模。这些空输入与任意整数天数边界是补充稳健处理，原题未明确要求。\n\n切片会产生新列表，+也构造新列表；结果外层推导式也是新列表，因此即使位移0也不与原行别名。这里只复制行容器；本题元素为int，不需要深复制元素。\n\n(c) 右移days等价左移−days，直接return shift(sales_list,-days)。所有逐行操作由(b)执行，(c)本身无循环、无推导式、无lambda，仍只有一条return。长度3右移1等价左移2，右移2等价左移1。对于星期一到星期日数据，改为星期日到星期六应右移1（或左移6）；题目要求实现通用函数，而非硬编码固定7列。\n\ndemo包含原卷7×7销量表与完整product_names，避免将原题数据省略为省略号。AST检查三个函数体语句数、lambda及(c)循环/推导式；并测空表、空行、0、整倍数、超过长度与负数，以及新旧行对象身份。"
+      ]
+    ]
+  },
+  {
+    "title": "附录：运算优先级与API",
+    "translations": [
+      [
+        "Appendix: Operator Precedence from High (Top) to Low (Down)",
+        "附录：运算符优先级，自上而下由高到低。"
+      ],
+      [
+        "Operator / Description / Associativity",
+        "运算符／含义／结合方向。"
+      ],
+      [
+        "** / Exponentiation / Right-to-left",
+        "**：乘方，从右向左结合。"
+      ],
+      [
+        "+, - / Unary plus and minus / Right-to-left",
+        "一元+与-：正负号，从右向左结合。"
+      ],
+      [
+        "*, /, //, % / Multiplication, division, integer division, and modulus / Left-to-right",
+        "乘、除、整除、取余，同级从左向右。"
+      ],
+      [
+        "+, - / Binary addition and subtraction / Left-to-right",
+        "二元加减，同级从左向右。"
+      ],
+      [
+        "<, <=, >, >= / Relational operators / Left-to-right",
+        "小于、小于等于、大于、大于等于：关系运算，表列左结合。"
+      ],
+      [
+        "==, != / Equality operators / Left-to-right",
+        "等于、不等于：相等比较，表列左结合。"
+      ],
+      [
+        "is, is not / Identity operators / Left-to-right",
+        "是同一对象、不是同一对象：身份判断，表列左结合。"
+      ],
+      [
+        "in, not in / Membership operators / Left-to-right",
+        "属于、不属于：成员判断，表列左结合。"
+      ],
+      [
+        "not / Logical negation / Left-to-right",
+        "not：逻辑非，表列左结合。"
+      ],
+      [
+        "and / Logical conjunction / Left-to-right",
+        "and：逻辑与，从左向右短路求值。"
+      ],
+      [
+        "or / Logical disjunction / Left-to-right",
+        "or：逻辑或，从左向右短路求值。"
+      ],
+      [
+        "=, +=, -=, *=, /=, //=, %=, **= / Assignment and augmented assignment operators / Right-to-left*",
+        "赋值与增量赋值运算符，原表标注从右向左并附星号。"
+      ],
+      [
+        "Useful functions / len(c): Return the number of items in a container c.",
+        "实用函数len(c)：返回容器c的元素数量。"
+      ],
+      [
+        "type(obj): Return the type of an object obj.",
+        "type(obj)：返回对象obj的类型。"
+      ],
+      [
+        "Copy functions / import copy / copy.copy(obj): Return a shallow copy of the object obj.",
+        "复制函数：导入copy后，copy.copy(obj)返回obj的浅副本。"
+      ],
+      [
+        "Random functions / random.randint(a, b): Return a random integer N such that a ≤ N ≤ b.",
+        "随机函数random.randint(a,b)：返回满足a≤N≤b的随机整数N，包含两端点。"
+      ],
+      [
+        "String methods / str.isdigit(): Return True if all characters in the string are digits, otherwise return False.",
+        "字符串方法str.isdigit()：字符全为数字则True，否则False；空串实际也False。"
+      ],
+      [
+        "List methods / list.append(x): Add an item x to the end of the list. Equivalent to a[len(a):] = [x].",
+        "列表方法append(x)：将一个元素x追加到列表末尾，等价于a[len(a):]=[x]。"
+      ],
+      [
+        "list.extend(iterable): Extend the list by appending elements from the iterable.",
+        "extend(iterable)：将可迭代对象的各个元素依次追加到列表。"
+      ]
+    ],
+    "notes": [
+      [
+        "附录校正与易错点",
+        "原表是课堂简化表，照录不表示它是Python完整语法规范。真实Python中比较、相等、身份、成员测试处于同一比较优先级，可链式比较；赋值是语句而不是普通表达式。特别是-22=-4，而2-2=0.25，不能机械地把一元负号与幂理解成简单总排序。and/or会返回操作数并短路，未必返回bool。空串.isdigit()为False，且某些Unicode字符isdigit为True但不能直接int。append追加一个对象，extend逐项追加；二者原地修改列表并返回None。浅复制只新建外容器，不递归复制内层。random.randint(a,b)包含两端点。print默认sep=\" \"、end=\"\\\\n\"；sep只插在多个参数之间，单参数时没有作用。"
+      ]
+    ]
+  },
+  {
+    "title": "空白页",
+    "translations": [],
+    "notes": [
+      [
+        "空白／草稿页",
+        "本页不含试题，保留与原PDF页码对应；不将页码误译为题目。"
+      ]
+    ]
+  },
+  {
+    "title": "草稿页",
+    "translations": [
+      [
+        "/* Rough work */",
+        "草稿页。"
+      ]
+    ],
+    "notes": [
+      [
+        "空白／草稿页",
+        "本页不含试题，保留与原PDF页码对应；不将页码误译为题目。"
+      ]
+    ]
+  },
+  {
+    "title": "草稿页",
+    "translations": [
+      [
+        "/* Rough work */",
+        "草稿页。"
+      ]
+    ],
+    "notes": [
+      [
+        "空白／草稿页",
+        "本页不含试题，保留与原PDF页码对应；不将页码误译为题目。"
+      ]
+    ]
+  },
+  {
+    "title": "草稿页",
+    "translations": [
+      [
+        "/* Rough work */",
+        "草稿页。"
+      ]
+    ],
+    "notes": [
+      [
+        "空白／草稿页",
+        "本页不含试题，保留与原PDF页码对应；不将页码误译为题目。"
+      ]
+    ]
+  },
+  {
+    "title": "草稿页",
+    "translations": [
+      [
+        "/* Rough work */",
+        "草稿页。"
+      ]
+    ],
+    "notes": [
+      [
+        "空白／草稿页",
+        "本页不含试题，保留与原PDF页码对应；不将页码误译为题目。"
+      ]
+    ]
+  }
+]
+

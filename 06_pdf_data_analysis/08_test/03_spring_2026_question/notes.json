@@ -1,0 +1,1004 @@
+[
+  {
+    "title": "第1页：考试说明与封面",
+    "translations": [
+      [
+        "COMP 1023 Final Exam - Spring 2026 - HKUST",
+        "香港科技大学 COMP 1023，2026年春季期末考试，试题册。"
+      ],
+      [
+        "Date: May 16, 2026 (Saturday)",
+        "日期：2026年5月16日，星期六。"
+      ],
+      [
+        "Time Allowed: 3 hours, 12:30–3:30 pm",
+        "考试时长3小时，下午12:30至3:30。"
+      ],
+      [
+        "This is a closed-book, closed-notes examination.",
+        "闭卷考试，不得查阅笔记。"
+      ],
+      [
+        "There are 9 questions on 22 pages (including this cover page, appendix and 4 blank pages at the end).",
+        "共9道大题、22页，包括本封面、附录和末尾4页草稿纸。"
+      ],
+      [
+        "You may tear off the appendix and the blank pages at the back.",
+        "可撕下附录和末尾空白页。"
+      ],
+      [
+        "Write your answers in the space provided in the answer book using black/blue ink. NO pencils please, otherwise you are not allowed to appeal for any grading disagreements.",
+        "在答题册指定位置用黑色或蓝色墨水作答。不得用铅笔，否则不能对评分分歧申诉。"
+      ],
+      [
+        "All programming code in your answers must be written in Python version as taught in class.",
+        "所有代码均须使用课堂教授的Python版本。"
+      ],
+      [
+        "Unless otherwise stated, you are NOT allowed to define additional classes, helper functions (including inner functions) and use global variables, nor any library functions not mentioned in the questions.",
+        "除非另有说明，不得额外定义类、辅助函数（含内部函数）、使用全局变量，或调用题目未提到的库函数。"
+      ],
+      [
+        "Type hinting does not need to be included in your code.",
+        "不要求写类型标注。"
+      ],
+      [
+        "No electronic devices are allowed, except for an HKEAA approved calculator.",
+        "除香港考评局认可的计算器外，禁止电子设备。"
+      ],
+      [
+        "Student Name / Student ID / Venue / Seat # (Please circle the location)",
+        "姓名／学号／考场／座位号；考场Sports Hall体育馆、Art Hall艺术厅、LG1 TTR或2303室，请圈选。"
+      ]
+    ],
+    "notes": [
+      [
+        "阅读提示",
+        "本页原文逐项翻译见上方。附录函数的参数及轴方向可直接对应题6、7、9；草稿页无待解题目。"
+      ]
+    ]
+  },
+  {
+    "title": "第2页：留白页",
+    "translations": [
+      [
+        "This page is intentionally left blank.",
+        "本页特意留白。"
+      ]
+    ],
+    "notes": [
+      [
+        "阅读提示",
+        "本页原文逐项翻译见上方。附录函数的参数及轴方向可直接对应题6、7、9；草稿页无待解题目。"
+      ]
+    ]
+  },
+  {
+    "title": "第3页：判断题：10项逐一分析",
+    "translations": [
+      [
+        "Problem 1 [10 points] True/False Questions",
+        "第1题，10分，判断题。"
+      ],
+      [
+        "Indicate whether the following statements are true or false by putting T or F in the given table in the answer book. You get 1 point for each correct answer.",
+        "在答题册表格内填写T或F以判断以下陈述，每项正确得1分。"
+      ],
+      [
+        "(a) The following program will print both checked and done.",
+        "(a)以下程序会同时打印checked和done。"
+      ],
+      [
+        "(b) The following program will print [[1, 99], 3, 4].",
+        "(b)以下程序会打印[[1, 99], 3, 4]。"
+      ],
+      [
+        "(c) The function has_duplicates will return True when called with the list, [1, 2, 2, 3], that contains duplicates as shown below.",
+        "(c)如下用含重复元素的列表[1,2,2,3]调用has_duplicates时，该函数返回True。"
+      ]
+    ],
+    "notes": [
+      [
+        "第1题／解题推导",
+        "逐小题先预测“执行哪一行”，再看值是否与题干一致。\n\n|小题|答案|逐步理由与实际结果|\n|---|---|---|\n|(a)|F|x>0已为True，or短路，不调用check，所以只有done。|\n|(b)|T|lst[:]只复制外层；copy[0]和lst[0]同一列表，修改后为[[1,99],3,4]。|\n|(c)|T|seen依次[]→[1]→[1,2]，第二个2已存在，立即返回True。|\n|(d)|F|赋值令balance成为函数局部变量；右侧读它时尚未绑定，抛UnboundLocalError，根本未打印80。|\n|(e)|T|global x使赋值作用于模块x，函数内和调用后各打印10。|\n|(f)|F|不可变的是元组的元素引用；其中列表仍可变，输出(1, 2, [3, 4, 5])。|\n|(g)|T|7+5+3+1+0=16；n=-1触发n<=0终止。|\n|(h)|F|reshape只能有一个-1；两个未知维度无法唯一推断，抛ValueError。|\n|(i)|T|*args包含对象、5、10.2，但没有绑定名self；第一条self.x即NameError。若显式写self=args[0]才可修复；本题不改原代码。|\n|(j)|T|loc按标签，终点b包含；iloc按位置，终点2排除，都取a和b。|\n\n新API紧邻说明：`lst[:]`浅复制外层；`append(x)`原地追加；`np.arange(36)`产生0至35；`reshape(4,-1,-1)`非法而不是(4,3,3)；`.loc[起:止]`含标签止点，`.iloc[起:止]`不含位置止点。脚本用try/except分别捕获三项预期异常，不会因错误示例提前终止。题目原例中的global仅用于重现，不是另写解答引入全局状态。"
+      ]
+    ]
+  },
+  {
+    "title": "第4页：判断题：10项逐一分析",
+    "translations": [
+      [
+        "(d) The following program prints 80.",
+        "(d)以下程序打印80。"
+      ],
+      [
+        "(e) Consider the following program. The output of this program is 10, 10.",
+        "(e)考虑以下程序，其输出为两行10。"
+      ],
+      [
+        "(f) In Python, tuples are completely immutable, meaning you cannot modify any objects contained within a tuple, even if those objects themselves are mutable. For example, the program below raises an error.",
+        "(f)Python元组完全不可变，意味着不能修改元组包含的任何对象，即使该对象自身可变；例如下方程序会报错。"
+      ]
+    ],
+    "notes": [
+      [
+        "第1题／解题推导",
+        "逐小题先预测“执行哪一行”，再看值是否与题干一致。\n\n|小题|答案|逐步理由与实际结果|\n|---|---|---|\n|(a)|F|x>0已为True，or短路，不调用check，所以只有done。|\n|(b)|T|lst[:]只复制外层；copy[0]和lst[0]同一列表，修改后为[[1,99],3,4]。|\n|(c)|T|seen依次[]→[1]→[1,2]，第二个2已存在，立即返回True。|\n|(d)|F|赋值令balance成为函数局部变量；右侧读它时尚未绑定，抛UnboundLocalError，根本未打印80。|\n|(e)|T|global x使赋值作用于模块x，函数内和调用后各打印10。|\n|(f)|F|不可变的是元组的元素引用；其中列表仍可变，输出(1, 2, [3, 4, 5])。|\n|(g)|T|7+5+3+1+0=16；n=-1触发n<=0终止。|\n|(h)|F|reshape只能有一个-1；两个未知维度无法唯一推断，抛ValueError。|\n|(i)|T|*args包含对象、5、10.2，但没有绑定名self；第一条self.x即NameError。若显式写self=args[0]才可修复；本题不改原代码。|\n|(j)|T|loc按标签，终点b包含；iloc按位置，终点2排除，都取a和b。|\n\n新API紧邻说明：`lst[:]`浅复制外层；`append(x)`原地追加；`np.arange(36)`产生0至35；`reshape(4,-1,-1)`非法而不是(4,3,3)；`.loc[起:止]`含标签止点，`.iloc[起:止]`不含位置止点。脚本用try/except分别捕获三项预期异常，不会因错误示例提前终止。题目原例中的global仅用于重现，不是另写解答引入全局状态。"
+      ]
+    ]
+  },
+  {
+    "title": "第5页：判断题：10项逐一分析",
+    "translations": [
+      [
+        "(g) The output of the following program is 16.",
+        "(g)以下程序的输出为16。"
+      ],
+      [
+        "(h) The output of the following program is (4, 3, 3).",
+        "(h)以下程序的输出为(4,3,3)。"
+      ],
+      [
+        "(i) The following program raises an error.",
+        "(i)以下程序会引发异常。"
+      ],
+      [
+        "(j) For the following Pandas Series, the expressions s.loc[\"a\":\"b\"] and s.iloc[0:2] both select two elements from s.",
+        "(j)对以下Pandas序列，s.loc[\"a\":\"b\"]和s.iloc[0:2]都从s选出两个元素。"
+      ]
+    ],
+    "notes": [
+      [
+        "第1题／解题推导",
+        "逐小题先预测“执行哪一行”，再看值是否与题干一致。\n\n|小题|答案|逐步理由与实际结果|\n|---|---|---|\n|(a)|F|x>0已为True，or短路，不调用check，所以只有done。|\n|(b)|T|lst[:]只复制外层；copy[0]和lst[0]同一列表，修改后为[[1,99],3,4]。|\n|(c)|T|seen依次[]→[1]→[1,2]，第二个2已存在，立即返回True。|\n|(d)|F|赋值令balance成为函数局部变量；右侧读它时尚未绑定，抛UnboundLocalError，根本未打印80。|\n|(e)|T|global x使赋值作用于模块x，函数内和调用后各打印10。|\n|(f)|F|不可变的是元组的元素引用；其中列表仍可变，输出(1, 2, [3, 4, 5])。|\n|(g)|T|7+5+3+1+0=16；n=-1触发n<=0终止。|\n|(h)|F|reshape只能有一个-1；两个未知维度无法唯一推断，抛ValueError。|\n|(i)|T|*args包含对象、5、10.2，但没有绑定名self；第一条self.x即NameError。若显式写self=args[0]才可修复；本题不改原代码。|\n|(j)|T|loc按标签，终点b包含；iloc按位置，终点2排除，都取a和b。|\n\n新API紧邻说明：`lst[:]`浅复制外层；`append(x)`原地追加；`np.arange(36)`产生0至35；`reshape(4,-1,-1)`非法而不是(4,3,3)；`.loc[起:止]`含标签止点，`.iloc[起:止]`不含位置止点。脚本用try/except分别捕获三项预期异常，不会因错误示例提前终止。题目原例中的global仅用于重现，不是另写解答引入全局状态。"
+      ]
+    ]
+  },
+  {
+    "title": "第6页：分支与循环",
+    "translations": [
+      [
+        "Problem 2 [10 points] Branching and Looping",
+        "第2题，10分，分支与循环。"
+      ],
+      [
+        "(a) [6 points] What is the output of the following program?",
+        "(a)6分：以下程序输出什么？"
+      ],
+      [
+        "(b) [4 points] Analyze the function provided below, which incorporates the use of a for loop and multiple if/elif/else statements.",
+        "(b)4分：分析下方使用for循环及if/elif/else多分支的函数。"
+      ],
+      [
+        "Given the list data = [3, -2, 4, 7], when we call the function branch_loop(data), please determine the output of the print statement at line #11 after processing each element in the list by completing the provided table in the answer book.",
+        "给定列表data=[3,-2,4,7]，调用branch_loop(data)后，逐个元素处理完毕时第11行打印什么？填入答题册表格。"
+      ]
+    ],
+    "notes": [
+      [
+        "第2题／解题推导",
+        "(a)先问：range(1,6)包含6吗？不包含，只走1、2、3、4、5。偶数加，奇数减；print位于循环内，所以每轮输出一次。\n\n```text\n1 -1\n2 1\n3 -2\n4 2\n5 -3\n```\n\n(b)负数条件在最前。-2虽为偶数，已经走if，不再进入elif。\n\n|当前x|进入分支|旧total→新total（也就是本轮输出）|\n|---|---|---|\n|3|else，+3|0→3|\n|-2|if，+1|3→4|\n|4|elif，+2|4→6|\n|7|else，+3|6→9|\n\n函数最终返回9，但调用本身不会额外打印返回值。`range(start,stop)`含start、不含stop；`% 2`为除2余数；`+=`和`-=`更新原变量。"
+      ]
+    ]
+  },
+  {
+    "title": "第7页：列表元组与字典",
+    "translations": [
+      [
+        "Problem 3 [12 points] Collections",
+        "第3题，12分，集合类型。"
+      ],
+      [
+        "The following Python program processes a list of project contribution records.",
+        "以下程序处理项目贡献记录列表。"
+      ],
+      [
+        "Each record is represented as a tuple (project_name, contributor, hours).",
+        "每条记录以元组（项目名、贡献者、工时）表示。"
+      ],
+      [
+        "Analyze the given code and determine the exact output produced by the print statements located at lines 10, 11, 21, 25, 27, and 28.",
+        "分析代码，确定第10、11、21、25、27、28行print语句的准确输出。"
+      ],
+      [
+        "Write your answer in the table provided in the answer book.",
+        "将答案填入答题册表格。"
+      ]
+    ],
+    "notes": [
+      [
+        "第3题／解题推导",
+        "先按切片定位元素，再按插入顺序累计字典，最后分清元组外壳与内部列表。\n\n|源行号|推导|\n|---|---|\n|10|[1:4]选择索引1、2、3，即beta/Bob/3、alpha/Carol/4、gamma/Alice/2。|\n|11|[::-2]从末尾以-2步长取4、2、0。|\n|21|alpha累加5+4+1=10；beta为3；gamma为2。字典按首次插入alpha、beta、gamma排列。|\n|25|推导式依次收集alpha的Alice、Carol、Alice，再append Dave；没有去重。元组内的列表可修改。|\n|27|values()为字典值视图；list将它转成[10,3,2]。|\n|28|sum将10+3+2相加得15。|\n\n准确输出（引号、括号类型也要保留）：\n\n```text\n[('beta', 'Bob', 3), ('alpha', 'Carol', 4), ('gamma', 'Alice', 2)]\n[('alpha', 'Alice', 1), ('alpha', 'Carol', 4), ('alpha', 'Alice', 5)]\n{'alpha': 10, 'beta': 3, 'gamma': 2}\n('alpha', ['Alice', 'Carol', 'Alice', 'Dave'])\n[10, 3, 2]\n15\n```\n\n`for name, _, hours in records`把每个三元组解包；`_`只是普通变量名，表示这里不用贡献者。`[表达式 for ... if 条件]`按原顺序过滤并构造新列表。"
+      ]
+    ]
+  },
+  {
+    "title": "第8页：函数闭包与嵌套递归",
+    "translations": [
+      [
+        "Problem 4 [12 points] Functions",
+        "第4题，12分，函数。"
+      ],
+      [
+        "A shop sells items that may include bundles containing sub-items. The price of a bundle is the sum of its parts.",
+        "商店销售的商品可能包含由子商品构成的组合，组合价格等于各部分价格之和。"
+      ],
+      [
+        "You are required to implement two functions: one that applies a percentage discount to all individual item prices within a nested price structure, and another that creates a discount function.",
+        "要求实现两个函数：一个对嵌套价格结构内所有单品价格打折，另一个创建折扣函数。"
+      ],
+      [
+        "(a) [3 points] Define and implement a function make_discounter(discount) that takes a discount percentage (as a float, e.g., 0.15 for 15% off) and returns a lambda expression that applies the specified discount to a single price (a numerical value).",
+        "(a)3分：实现make_discounter(discount)，参数为折扣比例浮点数（如0.15表示减免15%），返回对单个数值价格打折的lambda表达式。"
+      ],
+      [
+        "The returned lambda expression must accept one argument, representing the price, and return the price after applying the discount.",
+        "返回的lambda须接收一个价格参数，返回折后价格。"
+      ],
+      [
+        "Example usage:",
+        "示例调用如下。"
+      ],
+      [
+        "(b) [6 points] Define and implement a recursive function apply_discount_to_nested(prices, discount) that takes a nested list of numeric values (representing item prices) named prices and a discount (a float between 0 and 1, e.g., 0.2 for 20% off) named discount.",
+        "(b)6分：实现递归函数apply_discount_to_nested(prices,discount)，接收数值嵌套价格列表prices及0到1之间的折扣比例discount，例如0.2表示减免20%。"
+      ],
+      [
+        "The function should return a deep copy of the nested list with the same structure, in which each price is multiplied by (1 - discount).",
+        "返回保持原嵌套结构的深复制列表，每个价格乘以1-discount。"
+      ],
+      [
+        "You may assume the given list will only contain numbers and sub-lists, where the same assumption also applies to each sub-list.",
+        "可假设列表只含数值和子列表，各子列表也满足相同条件。"
+      ],
+      [
+        "Do not use loops (for/while) inside the function; instead utilize recursion.",
+        "函数内不得使用for或while循环，必须递归。"
+      ],
+      [
+        "You can use the following to check if prices is a list.",
+        "可用type(prices)==list判断是否为列表。"
+      ],
+      [
+        "You may find the map function useful.",
+        "map函数可能有帮助。"
+      ],
+      [
+        "(c) [3 points] Using make_discounter and apply_discount_to_nested, write one statement that creates a function for a 20% discount and applies it to the nested list prices = [200, [100, 300]].",
+        "(c)3分：使用make_discounter及apply_discount_to_nested写一条语句，创建减免20%的函数并应用于嵌套列表prices=[200,[100,300]]。"
+      ],
+      [
+        "Assign the resulting discounted prices to the variable discounted_prices.",
+        "将折后结果赋给discounted_prices。"
+      ]
+    ],
+    "notes": [
+      [
+        "第4题／解题推导",
+        "(a)问：减免15%保留多少？保留85%，故返回`lambda price: price*(1-discount)`。lambda接收price，discount由外层作用域保留；100得到85.0。\n\n(b)先处理叶子还是列表？数值是基例，直接乘1-discount。列表则将同一个递归函数映射到每个元素，收集为新列表。`map(function, iterable)`逐项调用function，返回可迭代结果；`list(...)`创建新列表。`type(prices)==list`按题目允许方式判断类型。每层都新建列表，故修改结果中的子列表不会影响原列表。没有for/while或推导式；lambda为题目允许的映射函数。\n\n按原例逐层：100→90.0；[50,30]→[45.0,27.0]；[200,[80,120]]→[180.0,[72.0,108.0]]。最终为`[90.0, [45.0, 27.0], [180.0, [72.0, 108.0]]]`。空列表map后仍是新空列表。\n\n(c)题干与官方示例有差异：题干要求使用两个命名函数；官方方案第8—9页接受`discounted_prices=apply_discount_to_nested([200,[100,300]],0.2)`，完全没调用make_discounter。为逐字满足题干，本材料另给一条语句：先创建apply_20_off，再用其对单位价格的结果恢复折扣比例，递归应用。它没有新增def辅助函数，lambda在本题允许。结果`[160.0,[80.0,240.0]]`；`1-apply_20_off(1)`数学上为0.2，二进制浮点可能有微小表示误差。考试依官方最短直接调用亦被明确接受。"
+      ]
+    ]
+  },
+  {
+    "title": "第9页：楼梯递归计数",
+    "translations": [
+      [
+        "Problem 5 [8 points] Recursion",
+        "第5题，8分，递归。"
+      ],
+      [
+        "You are running up a staircase that has n steps. Out of habit, on each stride you ascend either 1, 2, or 3 steps.",
+        "有n级楼梯，每一步可上1、2或3级。"
+      ],
+      [
+        "Different ordered sequences of strides are considered distinct routes; for example, (1, 2) and (2, 1) are two different routes that reach step 3.",
+        "顺序不同即算不同路径，例如(1,2)与(2,1)是到第3级的不同路线。"
+      ],
+      [
+        "Define and implement a recursive function climb(n) that only takes in a non-negative integer n and returns the number of distinct routes that bring you exactly to the n-th step.",
+        "实现递归函数climb(n)，仅接收一个非负整数n，返回恰好到第n级的不同路径数量。"
+      ],
+      [
+        "climb(0) returns 1 (one “empty” route: you’re already at the top)",
+        "climb(0)=1：空路径也算一种，因为已到终点。"
+      ],
+      [
+        "climb(1) returns 1 ((1,))",
+        "climb(1)=1：只有(1,)。"
+      ],
+      [
+        "climb(2) returns 2 ((1, 1), (2,))",
+        "climb(2)=2：(1,1)或(2,)。"
+      ],
+      [
+        "climb(3) returns 4 ((1, 1, 1), (1, 2), (2, 1), (3,))",
+        "climb(3)=4，分别为(1,1,1)、(1,2)、(2,1)、(3,)。"
+      ],
+      [
+        "climb(4) returns 7; climb(5) returns 13",
+        "climb(4)=7；climb(5)=13。"
+      ]
+    ],
+    "notes": [
+      [
+        "第5题／解题推导",
+        "最后一步可能跨几级？只可能1、2、3级，所以到n的路线由三个互不重叠集合组成：先到n-1再跨1、到n-2再跨2、到n-3再跨3。因此f(n)=f(n-1)+f(n-2)+f(n-3)。\n\n从0出发已经到达0，空路线算一种，故f(0)=1。递归可能产生负数参数，表示越过起点，应返回0。先判断n<0，再判断n==0，再递归求和，确保n=1、2也终止。\n\n依次得到1、1、2、4、7、13，对应n=0至5，与全部原例一致。必须递归且只有n一个参数；不能换成循环、闭式或硬编码。该直接递归存在重复计算，输入很大耗时；演示只验证题目小规模数据，不添加题目禁止的缓存辅助函数。"
+      ]
+    ]
+  },
+  {
+    "title": "第10页：NumPy销售统计",
+    "translations": [
+      [
+        "Problem 6 [10 points] NumPy",
+        "第6题，10分，NumPy。"
+      ],
+      [
+        "You are given a 2D NumPy array named sales_data representing the number of items sold for 4 different products over 5 days.",
+        "给定二维NumPy数组sales_data，记录4种商品在5天内的销售件数。"
+      ],
+      [
+        "Each row represents a product, and each column represents a day (Day 1 to Day 5).",
+        "每行代表一种商品，每列代表一天（第1至第5天）。"
+      ],
+      [
+        "Implement three Python functions to analyze this data. In the following parts, you are NOT allowed to use any loops, comprehensions, or non-NumPy functions.",
+        "实现三个分析函数；各小题均不得使用循环、推导式或非NumPy函数。"
+      ],
+      [
+        "(a) [3 points] Implement the function total_sales_per_product(data) that returns a 1D array containing the total number of items sold for each product across all 5 days.",
+        "(a)3分：实现total_sales_per_product(data)，返回一维数组，含各商品5天销售总量。"
+      ],
+      [
+        "(b) [4 points] Implement the function max_sales_on_day3(data) that returns a single integer representing the highest sales amount recorded by any product specifically on Day 3.",
+        "(b)4分：实现max_sales_on_day3(data)，返回第3天各商品销量最大值这一整数。"
+      ],
+      [
+        "(c) [3 points] Implement the function find_bestsellers(data, threshold) that takes the 2D array and an integer threshold.",
+        "(c)3分：实现find_bestsellers(data,threshold)，参数为二维数组和整数阈值。"
+      ],
+      [
+        "It should return a 1D boolean array (containing True or False) indicating whether each product’s total sales is strictly greater than the given threshold.",
+        "返回一维布尔数组，表示各商品总销量是否严格大于阈值。"
+      ]
+    ],
+    "notes": [
+      [
+        "第6题／解题推导",
+        "函数内部只能用NumPy操作，无循环、推导式、Python的sum/max/int等。题目返回int的注解不要求用int强制转换，np.max对整数数组返回NumPy整数标量即符合官方答案。\n\n(a)问：哪条轴是天？列方向是天，因此`np.sum(data,axis=1)`把每行的5个数相加，保留4个商品。结果`[70,31,190,3]`。\n\n(b)第3天的位置索引为2，`data[:,2]`取所有行的第3列，得到[20,5,50,0]；`np.max(...)`取50。冒号表示该轴全部元素。\n\n(c)先按(a)求总量，再用`>threshold`逐元素比较。题目没有给具体threshold，演示额外选70检验严格大于：`[False,False,True,False]`。70恰等于70，因此不是畅销。\n\n`axis=1`指定消去列轴；遗漏axis会将全部元素加成单个数。断言与显示代码在函数外，验证不属于考试解答函数。"
+      ]
+    ]
+  },
+  {
+    "title": "第11页：Pandas真实CSV逐日汇总",
+    "translations": [
+      [
+        "Problem 7 [4 points] Pandas",
+        "第7题，4分，Pandas。"
+      ],
+      [
+        "A CSV file named visits.csv is stored in the same directory as your source code. The file contains the following data:",
+        "visits.csv与源代码在同一目录；数据如下：周一120/80，周二150/90，周三130/100，周四160/110，周五180/120，分别为网站与App访问量。"
+      ],
+      [
+        "In this dataset, the “Daily Total Visits” for each day is defined as the sum of the visits to the Website and the App for that day.",
+        "每日总访问量定义为当天网站与App访问量之和。"
+      ],
+      [
+        "Complete the program to read the data from visits.csv and compute the Daily Total Visits for each day.",
+        "补全程序，读取visits.csv并计算每天的总访问量。"
+      ],
+      [
+        "Your program should work correctly for any valid data in visits.csv and must not rely on hard-coding the values shown above or the number of data rows.",
+        "程序必须适用于任意合法CSV，不可硬编码示例值或行数。"
+      ],
+      [
+        "(a) [2 points] Fill in the missing part in line 4 to read the CSV file and use the first column as the row index.",
+        "(a)2分：补第4行，读取CSV并将第一列作为行索引。"
+      ],
+      [
+        "(b) [2 points] Fill in the missing part in line 6 to compute the total number of visits for each day by summing the Website and App visits.",
+        "(b)2分：补第6行，把每天Website与App列相加。"
+      ]
+    ],
+    "notes": [
+      [
+        "第7题／解题推导",
+        "(a)空格填`pd.read_csv(\"visits.csv\",index_col=0)`。read_csv的第一个参数是路径；index_col=0以CSV第一列Day为行索引，从数值运算中排除星期字符串。\n\n(b)空格填`visits.sum(axis=1)`。DataFrame.sum的axis=1跨列，对每个日期求网站与App之和；axis=0会算整列总量，不是逐日总量。不依赖日期数，也不硬编码单元格。\n\n准确数值：Mon=200、Tue=240、Wed=230、Thu=270、Fri=300。Pandas显示索引名称Day和dtype:int64。文件`data/visits.csv`为真实磁盘CSV。演示仅为方便从任意工作目录执行，以`Path(__file__).resolve().parent / \"data\" / \"visits.csv\"`定位数据；Path(__file__)代表本脚本路径，resolve绝对化，parent取所在目录，`/`连接路径。这是运行包装，不是题目两处填空的新库要求。"
+      ]
+    ]
+  },
+  {
+    "title": "第12页：面向对象选课系统",
+    "translations": [
+      [
+        "Problem 8 [20 points] Introduction to Object-Oriented Programming",
+        "第8题，20分，面向对象入门。"
+      ],
+      [
+        "A course registration system keeps track of how many seats each course has, and updates the count as students enroll or drop.",
+        "选课系统记录各课程座位，并随选课和退课更新人数。"
+      ],
+      [
+        "In this question, you will build a small version of such a system.",
+        "本题实现一个小型选课系统。"
+      ],
+      [
+        "In parts (a) to (d), you will implement methods of the Course and Catalog classes.",
+        "在(a)至(d)实现Course与Catalog类的方法。"
+      ],
+      [
+        "The skeleton below already provides two getters of Course (get_title and get_enrolled_count); you must use these getters inside the Catalog class instead of accessing Course’s private attributes directly.",
+        "骨架已提供Course的get_title及get_enrolled_count；Catalog必须调用这些读取方法，不可直接访问Course私有属性。"
+      ],
+      [
+        "The following program shows an example of how the two classes are used.",
+        "以下程序演示两个类的用法。"
+      ],
+      [
+        "When all your implementations are correct, the program produces the output shown below.",
+        "正确实现后程序产生下方输出。"
+      ],
+      [
+        "Note that your implementation should work for other scenarios as well.",
+        "实现也必须适用于其他场景。"
+      ],
+      [
+        "Provided getters:",
+        "已提供的属性读取方法。"
+      ]
+    ],
+    "notes": [
+      [
+        "第8题／解题推导",
+        "答卷只提交所问方法，完整脚本为独立运行才放回两个类，未增加任何辅助方法。按题设假设标题非空、容量非负，不额外改题设接口。\n\n(a)构造时保存title、capacity，已选人数必须为0。enroll先检查`__enrolled < __capacity`：满足才加1并返回True；满员返回False，人数和容量不变。使用严格小于，若<=会超额选课。直接判断容量，符合官方评分不得调用(b)方法代替的要求。\n\n(b)drop先检查人数>0，满足才减1，无显式return，因此返回None。seats_available返回容量减已选人数，不改变任何属性。\n\n(c)Catalog构造一个空列表；append(course)保存对象本身。find_course从小索引向后遍历，用get_title()比较，首个相同立即返回对象；循环结束返回None。不可返回标题字符串，不可直接访问Course私有字段。\n\n(d)空列表先返回None，避免访问索引0。否则以第一门课为当前top；每遇严格更多人数才替换。人数相等不替换，因此保留较小索引。人数必须通过get_enrolled_count()读取。\n\n原例推导：Python Basics选3退1，人数2、剩3；Data Structures人数3、剩0；Algorithms人数1、剩1。因此最热门Data Structures。脚本原print字符串自身带空格，再叠加print默认sep=\" \"，有些位置会显示双空格；官方排版压缩空格，数值与对象一致。\n\n额外验证包括零容量、满员失败、退课到0后再退、空目录、查找不存在、重名返回首个、并列保留首个、退课后热门对象改变。`len(list)`取得课程数；`is`比较是否同一对象；调用getter返回值而不修改内部数据。"
+      ]
+    ]
+  },
+  {
+    "title": "第13页：面向对象选课系统",
+    "translations": [
+      [
+        "Expected output:",
+        "预期输出：Python Basics剩3席；Data Structures剩0席；找到Algorithms且剩1席；最热门为Data Structures。"
+      ],
+      [
+        "You may assume that all titles passed to Course and Catalog methods are non-empty strings, and that capacity is a non-negative integer.",
+        "可假设Course与Catalog方法收到的标题都是非空字符串，容量为非负整数。"
+      ],
+      [
+        "For each part below, you only need to write the methods asked for; do NOT redefine the whole class.",
+        "各小题只需写指定方法，不要重写整个类。"
+      ],
+      [
+        "(a) [4 points] Define and implement Course.__init__ and Course.enroll.",
+        "(a)4分：实现Course.__init__及Course.enroll。"
+      ],
+      [
+        "The initializer takes in a title (str) and a capacity (int) and initializes three private attributes: __title, __capacity, and __enrolled (which starts at 0).",
+        "构造方法接收标题和容量，建立三个私有属性__title、__capacity、__enrolled，后者从0开始。"
+      ],
+      [
+        "You may assume title will never be an empty string and capacity will always be non-negative.",
+        "标题不会为空，容量始终非负。"
+      ],
+      [
+        "The enroll method attempts to enroll a student. If there is at least one open seat, it increments __enrolled by one, otherwise no attributes should be changed.",
+        "enroll尝试加入一名学生；有空位则人数加1，否则所有属性不变。"
+      ],
+      [
+        "This method should return a boolean value representing whether the enrollment was successful.",
+        "返回布尔值表示选课是否成功。"
+      ],
+      [
+        "(b) [3.5 points] Define and implement Course.drop and Course.seats_available.",
+        "(b)3.5分：实现drop与seats_available。"
+      ],
+      [
+        "The drop method should process a single drop of a course instance. If there is at least one enrollment, it should decrement __enrolled by one, otherwise no attributes should be changed.",
+        "drop处理一次退课；有人选课时人数减1，否则不改变任何属性。"
+      ],
+      [
+        "This method should not return anything.",
+        "该方法不应返回任何值。"
+      ],
+      [
+        "The seats_available method returns the number of open seats as an integer.",
+        "seats_available返回整数剩余席位。"
+      ],
+      [
+        "(c) [6 points] Define and implement Catalog.__init__, Catalog.add_course and Catalog.find_course.",
+        "(c)6分：实现Catalog构造、添加及查找方法。"
+      ],
+      [
+        "The initializer takes in no external parameters and initializes a private attribute __courses of type list[Course] as an empty list.",
+        "构造方法不接收外部参数，初始化私有空列表__courses，类型list[Course]。"
+      ],
+      [
+        "The method add_course appends a given Course object course to __courses.",
+        "add_course把给定course对象追加至__courses末尾。"
+      ],
+      [
+        "The find_course takes in a title (str) and returns the first Course instance in __courses whose title is equal to the given title.",
+        "find_course接收字符串title，返回列表中第一个标题相符的Course对象。"
+      ],
+      [
+        "It returns the Course instance if it exists and None otherwise. You may assume title will never be an empty string.",
+        "找到则返回对象，找不到返回None；可假设title非空。"
+      ],
+      [
+        "Note that you must use Course’s getters and/or methods to access its instances’ private attributes.",
+        "必须通过Course的读取方法或其他方法访问私有属性。"
+      ],
+      [
+        "(d) [6.5 points] Define and implement Catalog.most_popular.",
+        "(d)6.5分：实现Catalog.most_popular。"
+      ],
+      [
+        "This method returns the Course instance in __courses that currently has the highest number of enrolled students, or None if __courses is empty.",
+        "返回当前选课人数最多的Course对象；列表为空返回None。"
+      ],
+      [
+        "Should there be a tie between multiple courses, return the one with a smaller index.",
+        "多人气相同，返回索引最小的课程。"
+      ],
+      [
+        "Same as before, note that you must use Course’s getters and/or methods to access its instances’ private attributes.",
+        "同样必须通过Course方法访问私有属性。"
+      ]
+    ],
+    "notes": [
+      [
+        "第8题／解题推导",
+        "答卷只提交所问方法，完整脚本为独立运行才放回两个类，未增加任何辅助方法。按题设假设标题非空、容量非负，不额外改题设接口。\n\n(a)构造时保存title、capacity，已选人数必须为0。enroll先检查`__enrolled < __capacity`：满足才加1并返回True；满员返回False，人数和容量不变。使用严格小于，若<=会超额选课。直接判断容量，符合官方评分不得调用(b)方法代替的要求。\n\n(b)drop先检查人数>0，满足才减1，无显式return，因此返回None。seats_available返回容量减已选人数，不改变任何属性。\n\n(c)Catalog构造一个空列表；append(course)保存对象本身。find_course从小索引向后遍历，用get_title()比较，首个相同立即返回对象；循环结束返回None。不可返回标题字符串，不可直接访问Course私有字段。\n\n(d)空列表先返回None，避免访问索引0。否则以第一门课为当前top；每遇严格更多人数才替换。人数相等不替换，因此保留较小索引。人数必须通过get_enrolled_count()读取。\n\n原例推导：Python Basics选3退1，人数2、剩3；Data Structures人数3、剩0；Algorithms人数1、剩1。因此最热门Data Structures。脚本原print字符串自身带空格，再叠加print默认sep=\" \"，有些位置会显示双空格；官方排版压缩空格，数值与对象一致。\n\n额外验证包括零容量、满员失败、退课到0后再退、空目录、查找不存在、重名返回首个、并列保留首个、退课后热门对象改变。`len(list)`取得课程数；`is`比较是否同一对象；调用getter返回值而不修改内部数据。"
+      ]
+    ]
+  },
+  {
+    "title": "第14页：NumPy掩码与两两距离",
+    "translations": [
+      [
+        "Problem 9 [14 points] NumPy Utilities",
+        "第9题，14分，NumPy工具。"
+      ],
+      [
+        "In the midterm exam, you were asked to create utilities for strings and lists. Now, you’re asked to do them for NumPy arrays. Some ground rules for this problem:",
+        "期中曾编写字符串和列表工具，本题改为NumPy数组工具，基本规则如下。"
+      ],
+      [
+        "You are NOT allowed to use any loops, comprehensions, lambda expressions or non-NumPy functions in your answers.",
+        "答案中禁止循环、推导式、lambda和非NumPy函数。"
+      ],
+      [
+        "Your implementation must work for inputs of any dimensions or shapes in addition to the given examples, if any.",
+        "除示例外，也必须适用于题设允许的任意维数和形状。"
+      ],
+      [
+        "(a) [7 points] In the midterm exam, you were asked to implement the mask_diag function, which returns a new list with all its elements of the lower left portion of a square list converted to a default value val.",
+        "(a)7分：期中mask_diag把方形列表左下部分元素改成val并返回新列表。"
+      ],
+      [
+        "Now, reimplement a version for NumPy arrays that returns a copy of the given array arr masking the same elements.",
+        "现在实现NumPy版本，复制arr并屏蔽相同位置。"
+      ],
+      [
+        "Return an empty array if the array is not square.",
+        "数组非方形时返回空数组。"
+      ],
+      [
+        "You can assume arr has less than or equal to two dimensions and the arr.dtype is always float64.",
+        "可假设arr维数不超过2且dtype始终float64。"
+      ],
+      [
+        "Examples:",
+        "示例：2×2矩阵仅把[1,0]改为9.0；3×3矩阵把[1,0]、[2,0]、[2,1]改为-3.2；2×3返回空数组；[10.23]返回其副本。"
+      ],
+      [
+        "You might find np.indices, np.copy, np.ndarray.ndim and np.ndarray.shape and their equivalents (if any) useful.",
+        "可用indices、copy、ndim、shape及其等价形式。"
+      ],
+      [
+        "To test your understanding of NumPy, you are NOT allowed to use np.tril, np.tril_indices, np.triu, np.triu_indices or their equivalents.",
+        "禁止使用tril、tril_indices、triu、triu_indices及其等价三角工具。"
+      ],
+      [
+        "(b) [7 points] You’ve learnt pairwise Euclidean distance calculation in this course.",
+        "(b)7分：课程已学两两欧几里得距离。"
+      ],
+      [
+        "In particular, given array a of shape (M, D) and b of (N, D) where M, N and D are positive integers, you would create a temporary array of shape (M, N, D).",
+        "给定形状(M,D)的a和(N,D)的b，各维数为正整数；普通广播会创建(M,N,D)临时数组。"
+      ],
+      [
+        "However, creating an array of that size might lead to out-of-memory errors if M and N are huge.",
+        "M、N很大时，该临时数组可能耗尽内存。"
+      ],
+      [
+        "Consider two points α and β in D-dimensional space, with coordinates α = (α0, …, αD−1) and β = (β0, …, βD−1). The Euclidean distance between them is",
+        "设D维两点α、β，距离为各坐标差平方和的平方根。"
+      ],
+      [
+        "We can apply the binomial expansion to simplify the calculation of the sum of axis-wise squared differences:",
+        "利用二项式展开：Σ(αi−βi)²=Σαi²−2Σαiβi+Σβi²。"
+      ],
+      [
+        "Now, you are tasked to implement this efficient version of pairwise distance calculation in pair_dist.",
+        "在pair_dist内实现此高效两两距离算法。"
+      ],
+      [
+        "This function returns the differences in a NumPy array in the shape of (M, N).",
+        "返回形状(M,N)的距离数组（原文differences按上下文指距离）。"
+      ],
+      [
+        "3-D arrays MUST NOT be created throughout its execution.",
+        "整个执行过程中禁止创建任何三维数组。"
+      ],
+      [
+        "You might find np.dot, np.matmul, np.newaxis, np.sqrt, np.transpose and their equivalents (if any) useful.",
+        "可用dot、matmul、newaxis、sqrt、transpose及其等价形式。"
+      ],
+      [
+        "END OF PAPER",
+        "试卷结束。"
+      ]
+    ],
+    "notes": [
+      [
+        "第9题／解题推导",
+        "共同限制：无循环、推导式、lambda或非NumPy函数。不得用tril/triu及对应索引工具。测试循环在解答函数外。\n\n(a)先问输入属于哪个形状？题干“非方形为空”与给定一维单元素例外不完全一致，按示例及官方方案保留(1,)这一特例；其他一维数组和0维标量返回空数组。对于二维数组，先ndim==2再检查shape[0]==shape[1]，短路避免访问不存在的shape[1]。\n\n`arr.copy()`复制数据以免修改原数组；`np.indices(arr.shape)`产生各位置的行列索引网格，解包成row和col；严格左下角满足row>col（对角线row==col不动）；布尔赋值`arr2[row>col]=val`替换选中位置。最后返回副本。\n\n原例完整：[[0.,1.],[2.,3.]]配9.0→[[0.,1.],[9.,3.]]；[[23.1,13.5,16.2],[0.5,17.,35.2],[0.,-2.5,1.9]]配-3.2→[[23.1,13.5,16.2],[-3.2,17.,35.2],[-3.2,-3.2,1.9]]；2×3示例→[]；[10.23]配32.01→[10.23]副本。0×0为方阵，保持(0,0)形状。\n\n官方解答第19页第二版本写`if arr.shape==2:`，shape是元组，永远不等于整数2，这是笔误，应为`arr.ndim==2`；本材料采用该页第一版本，不照抄错误。\n\n(b)对每对行展开距离平方：||a_i||²−2 a_i·b_j+||b_j||²。`np.sum(a**2,axis=1)`为(M,)；`[:,np.newaxis]`增加一个轴成(M,1)。b的平方和保持(N,)。`b.T`转置(N,D)到(D,N)，`np.dot(a,b.T)`做矩阵乘法得(M,N)。三项广播相加后仍为(M,N)，`np.sqrt`逐元素开平方。中间只有1维或2维数组，绝不形成(M,N,D)。\n\n题目没有距离数值例，演示补充a=[[0,0],[3,4]]、b=[[0,4],[3,0],[0,0]]，得到[[4,3,0],[3,4,5]]。另用不同M/N/D逐点验证。函数和官方保持一致，未加入数值裁剪；浮点消减可能把理论0变成极小负数。工程上可在sqrt前用np.maximum(...,0)裁剪，但这是额外工程扩展，非原题要求且maximum不在附录，故不放入考试解答。"
+      ]
+    ]
+  },
+  {
+    "title": "第15页：函数与运算符附录",
+    "translations": [
+      [
+        "Appendix: Operator Precedence from High (Top) to Low (Down)",
+        "附录：运算符优先级，自上而下由高到低。"
+      ],
+      [
+        "Operator / Description / Associativity",
+        "运算符／描述／结合方向。"
+      ],
+      [
+        "**: Exponentiation; Right-to-left",
+        "**：幂，右结合。"
+      ],
+      [
+        "+,-: Unary plus and minus; Right-to-left",
+        "一元正负号，右结合。"
+      ],
+      [
+        "*, /, //, %: Multiplication, division, integer division, and modulus; Left-to-right",
+        "乘、除、整除、取余，左结合。"
+      ],
+      [
+        "+,-: Binary addition and subtraction; Left-to-right",
+        "二元加减，左结合。"
+      ],
+      [
+        "in, not in, is, is not, <, <=, >, >=, !=, ==: Relational operators (including membership tests); Left-to-right",
+        "成员测试、身份测试、关系比较，表列左结合；Python连续比较按比较链规则。"
+      ],
+      [
+        "not: Logical negation; and: Logical conjunction; or: Logical disjunction; Left-to-right",
+        "not逻辑否定、and逻辑与、or逻辑或；表列左结合。"
+      ],
+      [
+        "=, +=, -=, *=, /=, //=, %=, **=: Assignment and augmented assignment operators",
+        "赋值及增量赋值语句。"
+      ],
+      [
+        "Python Function Documentation / Useful functions",
+        "Python函数文档／常用函数。"
+      ],
+      [
+        "dict.values(): Return a view object that displays a list of all the values in the dictionary.",
+        "dict.values()：返回展示字典全部值的视图对象。"
+      ],
+      [
+        "len(object): Return the length (the number of items) of an object.",
+        "len(object)：返回对象长度，即元素个数。"
+      ],
+      [
+        "The argument may be a sequence (such as a string, bytes, tuple, list, or range) or a collection (such as a dictionary, set, or frozen set).",
+        "参数可以是字符串、字节串、元组、列表、range等序列，或字典、集合、冻结集合等容器。"
+      ],
+      [
+        "Parameter: object: A sequence or a collection.",
+        "参数object：序列或容器。"
+      ],
+      [
+        "list.append(x): Add an item x to the end of the list. Parameter: x: The item to be appended to the list.",
+        "list.append(x)：把元素x追加到列表末尾；参数x是待追加元素。"
+      ],
+      [
+        "map(function, iterable): Apply function to every item of iterable and return an iterable of the results.",
+        "map(function,iterable)：对可迭代对象每项应用function，返回结果的可迭代对象。"
+      ],
+      [
+        "Parameters: function: The function to execute for each item. iterable: A sequence, collection of an iterator object.",
+        "参数function：每项执行的函数；iterable：序列、容器或迭代器对象（原文of疑为or）。"
+      ],
+      [
+        "sum(iterable): Return the sum of the items in the iterable. Parameter: iterable: The collection of numbers to add together.",
+        "sum(iterable)：返回元素总和；iterable是待相加的数字集合。"
+      ],
+      [
+        "type(obj): Return the type of the specified object, obj.",
+        "type(obj)：返回指定对象obj的类型。"
+      ]
+    ],
+    "notes": [
+      [
+        "阅读提示",
+        "本页原文逐项翻译见上方。附录函数的参数及轴方向可直接对应题6、7、9；草稿页无待解题目。"
+      ]
+    ]
+  },
+  {
+    "title": "第16页：函数与运算符附录",
+    "translations": [
+      [
+        "NumPy functions",
+        "NumPy函数。"
+      ],
+      [
+        "numpy.arange([start, ]stop, [step, ]): Return evenly spaced values within a given interval.",
+        "arange：在给定区间生成等间距数值。"
+      ],
+      [
+        "start: integer or real, optional: Start of interval. The interval includes this value. The default start value is 0.",
+        "start：可选整数或实数，区间起点且包含该值，默认0。"
+      ],
+      [
+        "stop: integer or real: End of interval. The interval does not include this value, except in some cases where step is not an integer and floating point round-off affects the length of out.",
+        "stop：整数或实数终点，通常不包含；非整数步长时，浮点舍入可能影响输出长度。"
+      ],
+      [
+        "step: integer or real, optional: Spacing between values. For any output out, this is the distance between two adjacent values, out[i+1]-out[i]. The default step size is 1. If step is specified as a position argument, start must also be given.",
+        "step：可选步长，表示out[i+1]-out[i]，默认1；以位置参数给step时也必须给start。"
+      ],
+      [
+        "numpy.copy(a): Return a copy of the given object. Parameter: a: array_like. Input data.",
+        "copy(a)：返回给定对象的副本；a为类数组输入。"
+      ],
+      [
+        "numpy.dot(a, b): Return the dot product of two arrays.",
+        "dot(a,b)：返回两数组点积。"
+      ],
+      [
+        "If both a and b are 1-D arrays, it is inner product of vectors.",
+        "若两者均一维，计算向量内积。"
+      ],
+      [
+        "If both a and b are 2-D arrays, it is matrix multiplication, but using numpy.matmul or a @ b is preferred.",
+        "若均二维，则矩阵乘法，更推荐matmul或a@b。"
+      ],
+      [
+        "If either a or b is 0-D (scalar), it is equivalent to multiply and using numpy.multiply(a,b) or a*b is preferred.",
+        "任一为零维标量时等价于乘法，推荐multiply或a*b。"
+      ],
+      [
+        "If a is an N-D array and b is a 1-D array, it is a sum product over the last axis of a and b.",
+        "a为N维、b一维时，沿a最后轴与b作乘积求和。"
+      ],
+      [
+        "If a is an N-D array and b is an M-D array (where M>=2), it is a sum product over the last axis of a and the second-to-last axis of b.",
+        "a为N维且b为M维（M>=2），沿a最后轴与b倒数第二轴作乘积求和。"
+      ],
+      [
+        "numpy.expand_dims(a, axis): Expand the shape of an array a by inserting a new axis at the specified position.",
+        "expand_dims(a,axis)：在指定位置插入新轴扩大形状。"
+      ],
+      [
+        "a: array_like. Input array. axis: int or tuple of ints. Position in the expanded axes where the new axis (or axes) is placed.",
+        "a为类数组输入；axis为整数或整数元组，表示新轴在扩展后的位置。"
+      ],
+      [
+        "numpy.indices(dimensions): Compute an array where the subarrays contain index value 0, 1, … varying only along the corresponding axis. Return an array representing the indices of a grid.",
+        "indices(dimensions)：构造索引网格，各子数组仅沿相应轴变化，索引值为0、1……，返回表示网格索引的数组。"
+      ],
+      [
+        "dimensions: sequence of ints. The shape of the grid. Example: Row indices / Column indices",
+        "dimensions为整数序列，指定网格形状；示例grid.shape=(2,2,3)，grid[0]为行索引[[0,0,0],[1,1,1]]，grid[1]为列索引[[0,1,2],[0,1,2]]。"
+      ]
+    ],
+    "notes": [
+      [
+        "阅读提示",
+        "本页原文逐项翻译见上方。附录函数的参数及轴方向可直接对应题6、7、9；草稿页无待解题目。"
+      ]
+    ]
+  },
+  {
+    "title": "第17页：函数与运算符附录",
+    "translations": [
+      [
+        "numpy.matmul(x1, x2): Matrix product of two arrays. Parameters: x1, x2: array_like. Input arrays, scalars not allowed.",
+        "matmul(x1,x2)：矩阵乘法；x1、x2为类数组，不允许标量。"
+      ],
+      [
+        "numpy.max(a, axis=None); numpy.ndarray.max(axis=None): Return the maximum of an array of maximum along an axis.",
+        "max或数组.max：返回全数组或指定轴的最大值（原文of应作or理解）。"
+      ],
+      [
+        "a: array_like. Input data. axis: None or int or tuple of ints, optional. Axis or axes along which to operate.",
+        "a为输入数据；axis为可选None、整数或整数元组，指定操作轴。"
+      ],
+      [
+        "numpy.ndarray.ndim: Number of array dimensions.",
+        "ndim：数组维数。"
+      ],
+      [
+        "numpy.ndarray.shape: Tuple of array dimensions.",
+        "shape：各轴长度构成的元组。"
+      ],
+      [
+        "numpy.newaxis: Used to increase the dimensions of the existing array by one more dimension.",
+        "newaxis：为已有数组增加一个轴。"
+      ],
+      [
+        "numpy.reshape(a, newshape): Return a view of the array in a new shape without changing its data.",
+        "reshape(a,newshape)：不改变数据而以新形状返回数组视图；实际必要时可能复制。"
+      ],
+      [
+        "a: array_like. Array to be reshaped.",
+        "a为待改变形状的类数组。"
+      ],
+      [
+        "newshape: int or tuple of ints. The new shape should be compatible with the original shape. If an integer, then the result will be a 1-D array of that length. One shape dimension can be -1. In this case, the value is inferred from the length of the array and remaining dimensions.",
+        "newshape为整数或整数元组，须与原元素总数兼容；整数表示一维长度；仅允许一个维度为-1，根据总长度和其他轴推断该轴长度。"
+      ],
+      [
+        "numpy.sqrt(x): Return the non-negative square-root of an array, element-wise. Parameter: x: array_like. The values whose square-roots are required.",
+        "sqrt(x)：逐元素取非负平方根；x是待开方的类数组。"
+      ],
+      [
+        "numpy.sum(a, axis=None): Return the sum of array elements over a given axis.",
+        "sum(a,axis=None)：沿指定轴求元素和。"
+      ],
+      [
+        "a: array_like. Elements to sum.",
+        "a为待求和的元素。"
+      ],
+      [
+        "axis: None or int or tuple of ints, optional. Axis or axes along which a sum is performed.",
+        "axis可选None、整数或整数元组，指定求和轴。"
+      ],
+      [
+        "The default, axis=None, will sum all of the elements of the input array. If axis is negative it counts from the last to the first axis. If axis is a tuple of ints, a sum is performed on all of the axes specified in the tuple instead of a single axis or all the axes as before.",
+        "默认None对全部元素求和；负轴从末尾往前计数；整数元组则同时对指定多个轴求和。"
+      ],
+      [
+        "numpy.transpose(a, axes=None): Return a view of the array with axes transposed.",
+        "transpose(a,axes=None)：返回轴已置换的数组视图。"
+      ],
+      [
+        "a: array_like. Input array.",
+        "a为输入数组。"
+      ],
+      [
+        "axes: tuple or lists of ints, optional. If specified, it must be a tuple or list which contains a permutation of [0,1,…,N-1] where N is the number of axes of a. Negative indices can also be used to specify axes.",
+        "axes为可选整数元组或列表，须是0至N-1的排列，N为轴数；也可使用负轴索引。"
+      ],
+      [
+        "The i-th axis of the returned array will correspond to the axis numbered axes[i] of the input. If not specified, defaults to range(a.ndim)[::-1], which reverses the order of the axes.",
+        "输出第i轴对应输入axes[i]轴；省略时默认倒转全部轴的顺序。"
+      ]
+    ],
+    "notes": [
+      [
+        "阅读提示",
+        "本页原文逐项翻译见上方。附录函数的参数及轴方向可直接对应题6、7、9；草稿页无待解题目。"
+      ]
+    ]
+  },
+  {
+    "title": "第18页：函数与运算符附录",
+    "translations": [
+      [
+        "Pandas functions",
+        "Pandas函数。"
+      ],
+      [
+        "pandas.read_csv(filepath, index_col): Read a comma-separated values (CSV) file into a DataFrame.",
+        "read_csv(filepath,index_col)：将逗号分隔文件读为DataFrame。"
+      ],
+      [
+        "If the index_col parameter is 0, it specifies that the first column of the CSV file should be used as the index of the DataFrame.",
+        "index_col=0表示把CSV第一列设为DataFrame索引。"
+      ],
+      [
+        "filepath: A string that represents the path to the file.",
+        "filepath是表示文件路径的字符串。"
+      ],
+      [
+        "index_col: Column(s) to use as row label(s), denoted either by column labels or column indices.",
+        "index_col指定用作行标签的列，可用列名或列位置。"
+      ],
+      [
+        "pandas.DataFrame.sum(axis=0): Return the sum of the values over the requested axis.",
+        "DataFrame.sum(axis=0)：沿要求的轴求和。"
+      ],
+      [
+        "axis: Axis for the function to be applied on.",
+        "axis指定执行求和的轴。"
+      ],
+      [
+        "pandas.Series.iloc[]: Purely integer-location based indexing for selection by position.",
+        "Series.iloc[]：纯粹按整数位置选取。"
+      ],
+      [
+        "pandas.Series.loc[]: Access a group of rows and columns by label(s) or a boolean array.",
+        "Series.loc[]：按标签或布尔数组访问一组行列。"
+      ]
+    ],
+    "notes": [
+      [
+        "阅读提示",
+        "本页原文逐项翻译见上方。附录函数的参数及轴方向可直接对应题6、7、9；草稿页无待解题目。"
+      ]
+    ]
+  },
+  {
+    "title": "第19页：草稿页",
+    "translations": [
+      [
+        "/* Rough work */",
+        "草稿页。"
+      ]
+    ],
+    "notes": [
+      [
+        "阅读提示",
+        "本页原文逐项翻译见上方。附录函数的参数及轴方向可直接对应题6、7、9；草稿页无待解题目。"
+      ]
+    ]
+  },
+  {
+    "title": "第20页：草稿页",
+    "translations": [
+      [
+        "/* Rough work */",
+        "草稿页。"
+      ]
+    ],
+    "notes": [
+      [
+        "阅读提示",
+        "本页原文逐项翻译见上方。附录函数的参数及轴方向可直接对应题6、7、9；草稿页无待解题目。"
+      ]
+    ]
+  },
+  {
+    "title": "第21页：草稿页",
+    "translations": [
+      [
+        "/* Rough work */",
+        "草稿页。"
+      ]
+    ],
+    "notes": [
+      [
+        "阅读提示",
+        "本页原文逐项翻译见上方。附录函数的参数及轴方向可直接对应题6、7、9；草稿页无待解题目。"
+      ]
+    ]
+  },
+  {
+    "title": "第22页：草稿页",
+    "translations": [
+      [
+        "/* Rough work */",
+        "草稿页。"
+      ]
+    ],
+    "notes": [
+      [
+        "阅读提示",
+        "本页原文逐项翻译见上方。附录函数的参数及轴方向可直接对应题6、7、9；草稿页无待解题目。"
+      ]
+    ]
+  }
+]

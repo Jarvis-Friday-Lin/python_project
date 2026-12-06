@@ -1,0 +1,11 @@
+=== Q2(a) ===
+Score: 85 Qualified
+Score: 58 Unqualified
+Score: 72 Qualified
+Score: 60 Qualified
+=== Q2(b) ===
+Number of unqualified students: 1
+=== Q2(c) ===
+Total assignment score: 275
+=== Q2(d) ===
+Highest assignment score: 85

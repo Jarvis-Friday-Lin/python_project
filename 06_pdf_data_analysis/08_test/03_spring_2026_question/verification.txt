@@ -1,0 +1,119 @@
+01_question_1_demo.py: PASS
+========== Q1(a): short circuit ==========
+done
+========== Q1(b): shallow copy ==========
+[[1, 99], 3, 4]
+========== Q1(c): duplicates ==========
+True
+========== Q1(d): expected UnboundLocalError ==========
+UnboundLocalError cannot access local variable 'balance' where it is not associated with a value
+========== Q1(e): global ==========
+10
+10
+========== Q1(f): mutable element ==========
+(1, 2, [3, 4, 5])
+========== Q1(g): recursion ==========
+16
+========== Q1(h): expected ValueError ==========
+ValueError can only specify one unknown dimension
+========== Q1(i): expected NameError ==========
+NameError name 'self' is not defined
+========== Q1(j): label vs position ==========
+a    10
+b    20
+dtype: int64
+a    10
+b    20
+dtype: int64
+========== Answers ==========
+F T T F T F T F T T
+
+02_question_2_demo.py: PASS
+========== Q2(a) ==========
+1 -1
+2 1
+3 -2
+4 2
+5 -3
+========== Q2(b) ==========
+3
+4
+6
+9
+
+03_question_3_demo.py: PASS
+========== Q3: six original print statements ==========
+[('beta', 'Bob', 3), ('alpha', 'Carol', 4), ('gamma', 'Alice', 2)]
+[('alpha', 'Alice', 1), ('alpha', 'Carol', 4), ('alpha', 'Alice', 5)]
+{'alpha': 10, 'beta': 3, 'gamma': 2}
+('alpha', ['Alice', 'Carol', 'Alice', 'Dave'])
+[10, 3, 2]
+15
+
+04_question_4_demo.py: PASS
+========== Q4(a) ==========
+85.0
+========== Q4(b) ==========
+[90.0, [45.0, 27.0], [180.0, [72.0, 108.0]]]
+========== Q4(c): both named functions in one statement ==========
+[160.0, [80.0, 240.0]]
+
+05_question_5_demo.py: PASS
+========== Q5: n / number of routes ==========
+0 1
+1 1
+2 2
+3 4
+4 7
+5 13
+
+06_question_6_demo.py: PASS
+========== Q6(a) ==========
+[ 70  31 190   3]
+========== Q6(b) ==========
+50
+========== Q6(c): illustrative threshold=70 ==========
+[False False  True False]
+
+07_question_7_demo.py: PASS
+========== Q7: daily total visits ==========
+Day
+Mon    200
+Tue    240
+Wed    230
+Thu    270
+Fri    300
+dtype: int64
+
+08_question_8_demo.py: PASS
+========== Q8: original example ==========
+Python Basics seats:  3
+Data Structures seats:  0
+Found:  Algorithms  -  1 seats
+Most popular:  Data Structures
+========== Q8: edge cases ==========
+All edge assertions passed
+
+09_question_9_demo.py: PASS
+========== Q9(a): all four original examples ==========
+[[0. 1.]
+ [9. 3.]]
+[[23.1 13.5 16.2]
+ [-3.2 17.  35.2]
+ [-3.2 -3.2  1.9]]
+[]
+[10.23]
+========== Q9(b): supplementary verification data ==========
+[[4. 3. 0.]
+ [3. 4. 5.]]
+========== All Q9 assertions passed ==========
+
+10_appendix_demo.py: PASS
+========== Appendix p16: grid.shape ==========
+(2, 2, 3)
+========== Appendix p16: grid[0], row indices ==========
+[[0 0 0]
+ [1 1 1]]
+========== Appendix p16: grid[1], column indices ==========
+[[0 1 2]
+ [0 1 2]]

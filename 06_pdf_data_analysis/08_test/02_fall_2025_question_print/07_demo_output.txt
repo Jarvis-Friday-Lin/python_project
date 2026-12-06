@@ -1,0 +1,9 @@
+Paragraph 1: the phrase appears 2 time(s).
+Paragraph 2: the phrase appears 5 time(s).
+Paragraph 3: the phrase appears 2 time(s).
+Paragraph 4: the phrase appears 5 time(s).
+Paragraph 5: the phrase appears 5 time(s).
+Paragraph 6: the phrase appears 5 time(s).
+Paragraph 7: the phrase appears 2 time(s).
+Paragraph 8: the phrase appears 10 time(s).
+In total, the phrase appears 36 time(s).
