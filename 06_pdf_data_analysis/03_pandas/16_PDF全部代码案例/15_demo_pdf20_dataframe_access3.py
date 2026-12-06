@@ -1,38 +1,65 @@
-"""PDF 第 20 页：dataframe_access3。正文案例与批注补充，可独立运行。"""
+"""
+问题（PDF第20页案例）：Accessing DataFrame Columns
+翻译：按字段选取湿度列，区分Series与单列表格。
+
+解答上述问题应该掌握的知识：
+列名字符串返回Series；列名列表返回DataFrame；列表顺序决定输出列序。mean默认逐列统计。
+
+答案：湿度为55、60、50；单列shape=(3,)，双层列表shape=(3,1)。
+main对应课件案例；demo01验证补充用法，不新增课外练习。
+"""
 
 import pandas as pd
-
-# 当前验证环境未安装 tabulate，直接使用 Pandas 表格输出；兼顾中文对齐。
 pd.set_option("display.unicode.east_asian_width", True)
 pd.set_option("display.unicode.ambiguous_as_wide", True)
 pd.set_option("display.width", 160)
 pd.set_option("display.max_columns", None)
 
-# 以下为课件正文代码；仅调整打印分隔符、中文解释及 CSV 路径。
-import pandas as pd
-# Series(data, index=标签, name=列名)：建立一维带标签数据；未传 index 时使用默认整数标签。
-temperature = pd.Series([22.5, 23.0, 19.5], index=['Monday', 'Tuesday', 'Wednesday'])
-# Series(data, index=标签, name=列名)：建立一维带标签数据；未传 index 时使用默认整数标签。
-humidity = pd.Series([55, 60, 50], index=['Monday', 'Tuesday', 'Wednesday'])
-# Series(data, index=标签, name=列名)：建立一维带标签数据；未传 index 时使用默认整数标签。
-wind_speed = pd.Series([5.5, 3.0, 7.2], index=['Monday', 'Tuesday', 'Wednesday'])
-# DataFrame(data, index=行标签, columns=列名)：建立二维表；Series 输入按标签对齐，列表输入按位置对应。
-df = pd.DataFrame({'Temperature': temperature, 'Humidity': humidity,
-'Wind Speed': wind_speed})
-print("\n===== df[\"Humidity\"] =====")
-print(df["Humidity"])
 
-# 以下为本页中文批注中的补充 / 验证；不是替换正文案例。
-# 批注补充：单个列名返回 Series；列名列表即使只有一项仍返回 DataFrame。
-print("\n===== df[[\"Humidity\"]] =====")
-print(df[["Humidity"]])
-print("\n===== df[[\"Humidity\", \"Temperature\"]] =====")
-print(df[["Humidity", "Temperature"]])
-print("\n===== df[\"Humidity\"].mean() =====")
-# mean() 对有效数值求平均，默认忽略缺失；DataFrame 默认分别计算各列。
-print(df["Humidity"].mean())
-print("\n===== df[[\"Humidity\"]].mean() =====")
-# mean() 对有效数值求平均，默认忽略缺失；DataFrame 默认分别计算各列。
-print(df[["Humidity"]].mean())
-assert df["Humidity"].shape == (3,) and df[["Humidity"]].shape == (3, 1)
+def main():
+    import pandas as pd
+    import pandas as pd
+    # Series第一个参数为值；index为每个值的标签，name为整列名称。
+    temperature = pd.Series([22.5, 23.0, 19.5], index=['Monday', 'Tuesday', 'Wednesday'])
+    # Series第一个参数为值；index为每个值的标签，name为整列名称。
+    humidity = pd.Series([55, 60, 50], index=['Monday', 'Tuesday', 'Wednesday'])
+    # Series第一个参数为值；index为每个值的标签，name为整列名称。
+    wind_speed = pd.Series([5.5, 3.0, 7.2], index=['Monday', 'Tuesday', 'Wednesday'])
+    # DataFrame将输入组织成行列；字典键是列名，Series列按标签对齐。
+    df = pd.DataFrame({'Temperature': temperature, 'Humidity': humidity,
+    'Wind Speed': wind_speed})
+    print("\n===== df[\"Humidity\"] =====")
+    print(df["Humidity"])
+
+
+def demo01():
+    import pandas as pd
+    import pandas as pd
+    # Series第一个参数为值；index为每个值的标签，name为整列名称。
+    temperature = pd.Series([22.5, 23.0, 19.5], index=['Monday', 'Tuesday', 'Wednesday'])
+    # Series第一个参数为值；index为每个值的标签，name为整列名称。
+    humidity = pd.Series([55, 60, 50], index=['Monday', 'Tuesday', 'Wednesday'])
+    # Series第一个参数为值；index为每个值的标签，name为整列名称。
+    wind_speed = pd.Series([5.5, 3.0, 7.2], index=['Monday', 'Tuesday', 'Wednesday'])
+    # DataFrame将输入组织成行列；字典键是列名，Series列按标签对齐。
+    df = pd.DataFrame({'Temperature': temperature, 'Humidity': humidity,
+    'Wind Speed': wind_speed})
+    # 批注补充：单个列名返回 Series；列名列表即使只有一项仍返回 DataFrame。
+    print("\n===== df[[\"Humidity\"]] =====")
+    print(df[["Humidity"]])
+    print("\n===== df[[\"Humidity\", \"Temperature\"]] =====")
+    print(df[["Humidity", "Temperature"]])
+    print("\n===== df[\"Humidity\"].mean() =====")
+    # mean() 对有效数值求平均，默认忽略缺失；DataFrame 默认分别计算各列。
+    print(df["Humidity"].mean())
+    print("\n===== df[[\"Humidity\"]].mean() =====")
+    # mean() 对有效数值求平均，默认忽略缺失；DataFrame 默认分别计算各列。
+    print(df[["Humidity"]].mean())
+    assert df["Humidity"].shape == (3,) and df[["Humidity"]].shape == (3, 1)
+
+
+if __name__ == "__main__":
+    main()
+    print("-" * 30)
+    demo01()
 

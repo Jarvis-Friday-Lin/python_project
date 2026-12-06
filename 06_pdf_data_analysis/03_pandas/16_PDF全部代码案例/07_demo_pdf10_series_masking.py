@@ -53,9 +53,9 @@ def demo01():
 
     bounds = pd.Series([10, 20, 30])
     # inclusive决定端点是否计入；与本页严格不等式对照。
-    print("\n===== bounds.between(10, 30, inclusive="neither") =====")
+    print("\n===== bounds.between(10, 30, inclusive=\"neither\") =====")
     print(bounds.between(10, 30, inclusive="neither"))
-    print("\n===== bounds.between(10, 30, inclusive="both") =====")
+    print("\n===== bounds.between(10, 30, inclusive=\"both\") =====")
     print(bounds.between(10, 30, inclusive="both"))
 
 

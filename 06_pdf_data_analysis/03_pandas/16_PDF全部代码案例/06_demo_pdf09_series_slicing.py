@@ -50,7 +50,7 @@ def demo01():
     print(s)
 
     edge = pd.Series([7, 8, 9], index=["a", "b", "c"])
-    print("\n===== edge.loc["b":"b"] =====")
+    print("\n===== edge.loc[\"b\":\"b\"] =====")
     print(edge.loc["b":"b"])
     print("\n===== edge.iloc[1:1] =====")
     print(edge.iloc[1:1]) # 位置起止相同表示空区间

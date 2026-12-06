@@ -1,27 +1,48 @@
-"""PDF 第 34 页：csv_parameters。批注 / 习题代码验证，可独立运行。"""
+"""
+问题（PDF第34页案例）：Loading CSV Parameters
+翻译：从实际CSV比较分隔符、说明行与无表头情况。
+
+解答上述问题应该掌握的知识：
+read_csv(path,sep,dtype,skiprows,header,names)：sep指定分列，dtype保留编码前导零，skiprows跳说明行，header=None搭配names读无表头数据。
+
+答案：编号保留000001/000002；说明行跳过后读到甲88；无表头文件读为甲88、乙95。
+main对应课件案例；demo01验证补充用法，不新增课外练习。
+"""
 
 import pandas as pd
-from pathlib import Path
-
-# 当前验证环境未安装 tabulate，直接使用 Pandas 表格输出；兼顾中文对齐。
 pd.set_option("display.unicode.east_asian_width", True)
 pd.set_option("display.unicode.ambiguous_as_wide", True)
 pd.set_option("display.width", 160)
 pd.set_option("display.max_columns", None)
 
-# 以下为本页中文批注中的补充 / 验证；不是替换正文案例。
-# 以脚本所在目录定位 data，不受 PyCharm 运行时工作目录影响。
-data_dir = Path(__file__).resolve().parent / "data"
-# sep=";" 按分号分列；dtype 将 code 保留为字符串，避免 000001 变成数字 1。
-print('\n===== pd.read_csv(data_dir / "codes_scores.csv", sep=";", dtype={"code": str}) =====')
-# read_csv(path, sep, skiprows, na_values)：读取文本表格，分别控制路径、分隔符、跳过行数和缺失标记。
-print(pd.read_csv(data_dir / "codes_scores.csv", sep=";", dtype={"code": str}))
-# skiprows=1 跳过说明行，而不是把正常表头跳过去。
-print('\n===== pd.read_csv(data_dir / "scores_with_note.csv", skiprows=1) =====')
-# read_csv(path, sep, skiprows, na_values)：读取文本表格，分别控制路径、分隔符、跳过行数和缺失标记。
-print(pd.read_csv(data_dir / "scores_with_note.csv", skiprows=1))
-# 无表头时 header=None；names 明确给每列起名。
-print('\n===== pd.read_csv(data_dir / "scores_no_header.csv", header=None, names=["name", "score"]) =====')
-# read_csv(path, sep, skiprows, na_values)：读取文本表格，分别控制路径、分隔符、跳过行数和缺失标记。
-print(pd.read_csv(data_dir / "scores_no_header.csv", header=None, names=["name", "score"]))
+
+def main():
+    import pandas as pd
+    from pathlib import Path
+    data_dir = Path(__file__).resolve().parent / "data"
+    print('\n===== pd.read_csv(data_dir / "codes_scores.csv", sep=";", dtype={"code": str}) =====')
+    print(pd.read_csv(data_dir / "codes_scores.csv", sep=";", dtype={"code": str}))
+    print('\n===== pd.read_csv(data_dir / "scores_with_note.csv", skiprows=1) =====')
+    print(pd.read_csv(data_dir / "scores_with_note.csv", skiprows=1))
+    print('\n===== pd.read_csv(data_dir / "scores_no_header.csv", header=None, names=["name", "score"]) =====')
+    print(pd.read_csv(data_dir / "scores_no_header.csv", header=None, names=["name", "score"]))
+
+
+def demo01():
+    from pathlib import Path
+    path = Path(__file__).resolve().parent / "data" / "codes_scores.csv"
+    # 相同文件不指定dtype时，数字编码会自动推断为整数，前导零被丢掉。
+    print('\n===== pd.read_csv(path, sep=";")：自动推断类型 =====')
+    print(pd.read_csv(path, sep=";"))
+    # 编号不是拿来计算的数量，dtype按列名指定str来保留其原始身份。
+    print('\n===== pd.read_csv(path, sep=";", dtype={"code": str}) =====')
+    kept = pd.read_csv(path, sep=";", dtype={"code": str})
+    print(kept)
+    assert kept["code"].tolist() == ["000001", "000002"]
+
+
+if __name__ == "__main__":
+    main()
+    print("-" * 30)
+    demo01()
 

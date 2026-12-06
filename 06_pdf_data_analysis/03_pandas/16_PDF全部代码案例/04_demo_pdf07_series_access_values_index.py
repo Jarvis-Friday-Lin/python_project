@@ -55,7 +55,7 @@ def demo01():
     # tolist转换容器，不会把标签当成Series数据。
     print("\n===== index.tolist() =====")
     print(index.tolist())
-    print("\n===== index.difference(pd.Index(["乙"])) =====")
+    print("\n===== index.difference(pd.Index([\"乙\"])) =====")
     print(index.difference(pd.Index(["乙"])))
 
 
