@@ -6,7 +6,6 @@
 比较逐项产生布尔值；&且、|或、~非逐项组合，比较条件各加括号，不用and/or连接整列。
 
 答案：boolean Series；True。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

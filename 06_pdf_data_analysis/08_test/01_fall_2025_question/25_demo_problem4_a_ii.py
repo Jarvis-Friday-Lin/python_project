@@ -21,7 +21,6 @@ def secret2(x, y):
     return x, y
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     for x,y in [(101,-101),(0,55),(-73,-37),(30624700,30624770)]:
         try:
             print(secret2(x,y))
@@ -29,7 +28,6 @@ def main():
             print(type(error).__name__,error)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     print(-7 // 3, -6 // 3) # 非整倍时负数向下取整
     try:
         secret2(5,0)

@@ -15,14 +15,12 @@ F；循环可有else。
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     for value in []:
         print(value)
     else:
         print("else runs")
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     for value in [2, 4, 6]:
         if value == 4:
             print("found")

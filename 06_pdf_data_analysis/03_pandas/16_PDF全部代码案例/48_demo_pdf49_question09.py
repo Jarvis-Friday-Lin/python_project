@@ -6,7 +6,6 @@
 等号左侧定位元素；loc按标签、iloc按位置，均可修改。新增标签赋值可能扩展数据，拼错不是一定报错。
 
 答案：loc[]与iloc[]。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

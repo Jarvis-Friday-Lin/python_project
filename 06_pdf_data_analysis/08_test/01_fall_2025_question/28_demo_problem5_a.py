@@ -32,7 +32,6 @@ class EWallet:
         self.cash += amount
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     w1 = EWallet(1,100)
     w2 = EWallet(2,50)
     w3 = w1
@@ -44,7 +43,6 @@ def main():
     print(f"W3: {w3.cash}")
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     wallet = EWallet(8,20)
     alias = wallet
     print(alias is wallet)

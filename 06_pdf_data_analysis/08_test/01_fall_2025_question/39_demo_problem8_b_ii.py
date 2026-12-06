@@ -18,11 +18,9 @@ def pairwise(differences):
     return np.abs(differences[:,np.newaxis]-differences[np.newaxis,:])
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     print(pairwise(np.array([198,131,270])))
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     values=np.array([2,5])
     print(values[:,np.newaxis].shape,values[np.newaxis,:].shape)
     print(values[:,np.newaxis]-values[np.newaxis,:])

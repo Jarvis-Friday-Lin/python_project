@@ -6,7 +6,6 @@
 read_csv(path,sep,header,index_col,na_values)读取实际文本文件；路径以脚本目录定位。dtype可以保留编号前导零，不用内存CSV代替文件。
 
 答案：pandas.read_csv()。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

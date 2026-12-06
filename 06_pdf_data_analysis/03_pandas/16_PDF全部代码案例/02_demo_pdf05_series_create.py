@@ -16,7 +16,6 @@ s1标签0至3；s2/s3标签first至fourth，值10、20、30、40；s2.shape=(4,)
 
 import pandas as pd
 
-# 直接使用Pandas表格输出，并保留中文宽度设置。
 pd.set_option("display.unicode.east_asian_width", True)
 pd.set_option("display.unicode.ambiguous_as_wide", True)
 pd.set_option("display.width", 160)

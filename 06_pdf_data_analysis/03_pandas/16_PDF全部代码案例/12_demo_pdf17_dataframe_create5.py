@@ -17,7 +17,6 @@ Age行28/32/27；ID行1/2/3；Service Available行1/0/1；Shanghai服务值为0�
 import pandas as pd
 import numpy as np
 
-# 直接使用Pandas表格输出，并保留中文宽度设置。
 pd.set_option("display.unicode.east_asian_width", True)
 pd.set_option("display.unicode.ambiguous_as_wide", True)
 pd.set_option("display.width", 160)

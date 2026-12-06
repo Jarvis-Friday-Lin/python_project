@@ -6,7 +6,6 @@
 单列字符串返回Series，列名列表返回DataFrame，即使列表只有一个列名。列名列表还能改变列序。
 
 答案：square brackets，方括号[]。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

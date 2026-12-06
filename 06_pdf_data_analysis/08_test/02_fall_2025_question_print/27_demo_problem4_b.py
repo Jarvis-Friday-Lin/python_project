@@ -27,12 +27,10 @@ def sum_even_nested(data):
     return total
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     for data in [[1,2,[3,4,[5]],6],[10,[20,30],[[40],50]],[1,3,[5,7]],[]]:
         print(f"The sum of even numbers in {data} is: {sum_even_nested(data)}")
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     data = [2, [4, [6]]]
     print("最内层",sum_even_nested([6]))
     print("中间层",sum_even_nested([4,[6]]))

@@ -14,13 +14,11 @@
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     score_list = [80, 92, 78, 88, 95]
     adjusted_scores = [score * 1.1 for score in score_list if score > 85]
     print(adjusted_scores)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     scores = [84, 85, 86]
     print([score for score in scores if score > 85])
     print([score * 1.1 for score in scores if score > 85])

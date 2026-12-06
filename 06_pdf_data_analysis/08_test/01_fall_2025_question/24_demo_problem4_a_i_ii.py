@@ -20,12 +20,10 @@ def secret(x, y):
     return x, y
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     print(secret(101,-101))
     print("交换两个整数")
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     left,right = "first", [2,3]
     left,right = right,left
     print(left,right) # 同时赋值也能交换不同类型

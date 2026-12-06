@@ -17,13 +17,11 @@ import numpy as np
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     img=np.array([[50,60,70,80,90],[55,65,75,85,95],[60,70,80,90,100],[65,75,85,95,105],[70,80,90,100,110]])
     center = img[1:4,1:4]
     print(center)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     array = np.arange(20).reshape(4,5)
     print(array[1:3,2:5])
     print(array[1:3,2:5].shape)

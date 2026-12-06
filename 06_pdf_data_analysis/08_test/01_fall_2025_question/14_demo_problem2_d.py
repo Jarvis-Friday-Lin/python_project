@@ -14,7 +14,6 @@
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     assignment_scores = [85, 58, 72, 60]
     highest = assignment_scores[0]
     for score in assignment_scores:
@@ -23,7 +22,6 @@ def main():
     print(f"Highest assignment score: {highest}")
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     scores = [-8, -3, -9]
     highest = scores[0]
     for score in scores:

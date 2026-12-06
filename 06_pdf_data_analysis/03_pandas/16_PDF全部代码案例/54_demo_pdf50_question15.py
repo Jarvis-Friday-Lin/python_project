@@ -6,7 +6,6 @@
 to_csv(path,index=False)写入文件，不传path返回文本。index=False不写默认行索引；写入会覆盖同名演示输出，不覆盖输入。
 
 答案：to_csv()。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

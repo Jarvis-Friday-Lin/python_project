@@ -6,7 +6,6 @@
 loc是索引器，用方括号；单标签返回标量，标签列表返回Series；不存在的单个标签会KeyError。
 
 答案：Series.loc[]。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

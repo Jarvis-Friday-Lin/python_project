@@ -16,7 +16,6 @@ import numpy as np
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     img=np.array([[50,60,70,80,90],[55,65,75,85,95],[60,70,80,90,100],[65,75,85,95,105],[70,80,90,100,110]])
     center=img[1:4,1:4]
     rot90=center[::-1,:].T
@@ -24,7 +23,6 @@ def main():
     print(combined)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     left=np.array([[1],[2]])
     right=np.array([[3,4],[5,6]])
     joined=np.hstack((left,right))

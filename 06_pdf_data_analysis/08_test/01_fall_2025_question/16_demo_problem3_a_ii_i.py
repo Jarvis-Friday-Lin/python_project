@@ -15,7 +15,6 @@ The following code attempts to store coordinates in a dictionary but crashes: 1 
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     locations = {}
     home_coords = [22, 114]
     try:
@@ -27,7 +26,6 @@ def main():
     print(locations)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     coords = [1, 2]
     print("创建列表成功", coords)
     print("查询元组键", {(1,2): "point"}[(1,2)])

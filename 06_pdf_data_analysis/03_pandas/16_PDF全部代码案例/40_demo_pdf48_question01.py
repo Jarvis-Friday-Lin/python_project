@@ -6,7 +6,6 @@
 import pandas as pd导入库，pd是别名；Series.mean()对有效数据求均值，返回数值。
 
 答案：Pandas；data manipulation；analysis。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

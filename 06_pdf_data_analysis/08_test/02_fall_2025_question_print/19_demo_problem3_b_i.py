@@ -16,7 +16,6 @@ score_list=[92.5,88.0,76.5,95.0,82.0]，info_tuple=("Alice",202501,score_list,"M
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     score_list = [92.5,88.0,76.5,95.0,82.0]
     info_tuple = ("Alice",202501,score_list,"Math")
     student_dict = {202501:"Alice",202502:"Bob",202503:"Charlie"}
@@ -28,7 +27,6 @@ def main():
     print(new_tuple[-1])
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     scores = [1, 2]
     record = ("Bob", scores)
     record[1].append(3)

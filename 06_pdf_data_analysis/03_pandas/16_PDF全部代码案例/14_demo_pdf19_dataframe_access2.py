@@ -16,7 +16,6 @@ arr三行分别Alice30/70000、Bob25/80000、Charlie35/120000，dtype=object；�
 
 import pandas as pd
 
-# 直接使用Pandas表格输出，并保留中文宽度设置。
 pd.set_option("display.unicode.east_asian_width", True)
 pd.set_option("display.unicode.ambiguous_as_wide", True)
 pd.set_option("display.width", 160)

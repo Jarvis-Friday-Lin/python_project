@@ -21,7 +21,6 @@ import matplotlib.pyplot as plt
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     base=Path(__file__).resolve().parent
     temperature=pd.read_csv(base/"temperature.csv",index_col=0)
     daily_min_max=(temperature.min(axis=1),temperature.max(axis=1))
@@ -35,7 +34,6 @@ def main():
     plt.close(fig)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     table=pd.DataFrame([[1,8],[3,4]],index=["day1","day2"],columns=["am","pm"])
     print("按天",table.min(axis=1))
     print("按时段",table.min(axis=0))

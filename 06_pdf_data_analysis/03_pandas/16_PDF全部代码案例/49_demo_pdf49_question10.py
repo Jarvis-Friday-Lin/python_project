@@ -6,7 +6,6 @@
 loc标签切片包含终点；iloc位置切片不包含右端；要改原对象直接定位，不依赖切片回写。
 
 答案：loc[]、iloc[]。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

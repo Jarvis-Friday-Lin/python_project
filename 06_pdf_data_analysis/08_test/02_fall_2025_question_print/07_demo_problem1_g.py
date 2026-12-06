@@ -25,14 +25,12 @@ def safe_append(element, target=None):
     return target
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     list1 = append_to(1)
     list2 = append_to(2, [])
     list3 = append_to(3)
     print(list1)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     first = safe_append(8)
     second = safe_append(9)
     print(first, second, first is second)

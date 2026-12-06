@@ -16,7 +16,6 @@
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     assignment_scores = [85, 58, 72, 60]
     total, i = 0, 0
     while i < 4:
@@ -25,7 +24,6 @@ def main():
     print(f"Total assignment score: {total}")
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     values = [2, 5, 8]
     i, total = 0, 0
     while i < 3:

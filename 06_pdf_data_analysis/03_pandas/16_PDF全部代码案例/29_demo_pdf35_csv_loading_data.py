@@ -6,7 +6,6 @@
 read_csv的na_values扩充缺失标记；keep_default_na=False关闭默认标记。dtypes查类型；isna().sum()逐列数缺失。路径以__file__定位，不依赖工作目录。
 
 答案：5行4列，工资1项缺失、工龄2项缺失；NA可作为普通文本保留，Missing仍识别为缺失。
-main对应课件案例；demo01验证补充用法，不新增课外练习。
 """
 
 import pandas as pd

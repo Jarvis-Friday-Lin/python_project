@@ -18,14 +18,12 @@ def func(a, b, c):
     return a, b, c
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     try:
         compile("def func(a,b,c): pass\nfunc(a=1, 2, 3)", "original", "exec")
     except SyntaxError as error:
         print(type(error).__name__, error.msg)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     print(func(1, 2, 3))
     print(func(c=3, a=1, b=2))
 

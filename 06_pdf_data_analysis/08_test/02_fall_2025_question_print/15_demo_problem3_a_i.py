@@ -16,7 +16,6 @@ Subset: [20, 40, 60]；Popped: 70；Final Data: [50, 60, 80]。
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     data = [10,20,30,40,50,60,70,80]
     print(f"Subset: {data[1:7:2]}")
     val = data.pop(-2)
@@ -24,7 +23,6 @@ def main():
     print(f"Final Data: {data[-3:]}")
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     items = [1, 2, 3, 4, 5]
     print(items[::2])
     removed = items.pop()

@@ -18,11 +18,9 @@ def total(att,count,exe):
     return (att+exe)/(count+40)*10
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     print(total(np.array([10.,5.,9.]),np.array([10,10,9]),np.array([39.5,37.,40.])))
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     att=np.array([8.,8.])
     count=np.array([10,8])
     exe=np.array([40.,40.])

@@ -21,11 +21,9 @@ def secret3(x, y):
     return x, y
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     print(secret3(0.1,0.2))
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     print(1e16 + 1 == 1e16)
     x,y = .1,.2
     a,b = y,x

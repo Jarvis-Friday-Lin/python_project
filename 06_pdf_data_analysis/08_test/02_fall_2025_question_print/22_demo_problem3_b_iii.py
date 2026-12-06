@@ -27,11 +27,9 @@ def count_scores():
     print("score_dict:", score_dict)
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     count_scores()
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     shared = [50, 80]
     record = (1, shared)
     lookup = {1: shared}

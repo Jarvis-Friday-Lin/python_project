@@ -6,7 +6,6 @@
 sum/mean/min/max/std分别回答不同问题。std默认ddof=1，用n-1作分母；skipna=True忽略缺失，不等于填0。
 
 答案：10、20、30的和60，均值20，最小10、最大30，样本标准差10。
-main对应课件案例；demo01验证补充用法，不新增课外练习。
 """
 
 import pandas as pd

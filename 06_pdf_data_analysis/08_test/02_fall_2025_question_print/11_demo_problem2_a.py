@@ -16,13 +16,11 @@
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     assignment_scores = [85, 58, 72, 60]
     for score in assignment_scores:
         print(f"Score: {score}", "Qualified" if score >= 60 else "Unqualified")
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     for score in [59, 60, 61]:
         label = "Qualified" if score >= 60 else "Unqualified"
         print(score, label, sep=" | ")

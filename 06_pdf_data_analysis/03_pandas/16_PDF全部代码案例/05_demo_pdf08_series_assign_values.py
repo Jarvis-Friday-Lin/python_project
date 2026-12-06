@@ -15,7 +15,6 @@ first与位置0均为10；second更新为50；补充中iloc[1]仍设50，随后n
 
 import pandas as pd
 
-# 直接使用Pandas表格输出，并保留中文宽度设置。
 pd.set_option("display.unicode.east_asian_width", True)
 pd.set_option("display.unicode.ambiguous_as_wide", True)
 pd.set_option("display.width", 160)

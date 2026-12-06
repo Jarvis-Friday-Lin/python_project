@@ -22,11 +22,9 @@ def pa_sum(submission):
     return sum(map(to_num,submission))
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     print([pa_sum("ABC"),pa_sum("AB"),pa_sum("ZZZ")])
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     print(list(map(to_num,"AZ")))
     print(pa_sum(""))
     print(pa_sum("AB"),pa_sum("BA")) # 求和丢失顺序，不能证明抄袭

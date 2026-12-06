@@ -18,11 +18,9 @@ def collect(*args, **kwargs):
     return args, kwargs
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     print(collect(1, 2, name="Alice"))
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     values = [3, 5]
     options = {"unit": "m"}
     print(collect(*values, **options))

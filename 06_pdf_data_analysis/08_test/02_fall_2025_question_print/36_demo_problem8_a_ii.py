@@ -18,12 +18,10 @@ def exercise(scores):
     return np.sum(np.sort(scores,axis=1)[:,-4:],axis=1)
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     scores=np.array([[10,10,9.5,9.5,10],[9,9,9,9,10],[10,10,10,10,10]])
     print(exercise(scores))
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     scores=np.array([[1,5,3,2,4]])
     ordered=np.sort(scores,axis=1)
     print(ordered)

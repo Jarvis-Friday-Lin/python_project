@@ -14,7 +14,6 @@ score < 60；Number of unqualified students: 1。
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     assignment_scores = [85, 58, 72, 60]
     unqualified_count = 0
     for score in assignment_scores:
@@ -23,7 +22,6 @@ def main():
     print(f"Number of unqualified students: {unqualified_count}")
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     for score in [59, 60]:
         print(score, score < 60, score <= 60)
 

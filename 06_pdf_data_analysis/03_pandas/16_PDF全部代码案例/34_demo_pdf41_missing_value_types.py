@@ -6,7 +6,6 @@
 None常使普通整数列提升为float；dtype="Int64"用pd.NA保留整数语义；日期缺失为NaT。用isna而非==np.nan检查缺失。
 
 答案：普通数据为1.0、NaN、3.0；可空整数保留1和<NA>；==np.nan不能正确识别缺失。
-main对应课件案例；demo01验证补充用法，不新增课外练习。
 """
 
 import pandas as pd

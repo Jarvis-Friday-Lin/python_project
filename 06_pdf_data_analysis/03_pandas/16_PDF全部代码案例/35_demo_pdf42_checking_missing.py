@@ -6,7 +6,6 @@
 isnull/isna同义；notnull/notna同义。返回同形状布尔对象，可用于筛选；sum把True作为1计数。
 
 答案：北京、广州缺失，共2项；上海、重庆有值。
-main对应课件案例；demo01验证补充用法，不新增课外练习。
 """
 
 import pandas as pd

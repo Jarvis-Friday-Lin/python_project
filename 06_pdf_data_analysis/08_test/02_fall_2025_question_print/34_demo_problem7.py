@@ -43,12 +43,10 @@ def original_main() -> None:
     count_phrase_appearance(article, search_phrase)
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     with chdir(Path(__file__).resolve().parent):
         original_main()
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     phrase=["let","it","be"]
     print(list(filter(lambda x:x.lower(),["Let","IT"])))
     print(list(map(lambda x:x.lower(),["Let","IT"])))

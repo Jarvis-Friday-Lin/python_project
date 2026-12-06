@@ -17,14 +17,12 @@ import numpy as np
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     a = np.array([1, 2])
     b = a
     b[0] = 9
     print(a, b is a)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     a = np.array([1, 2, 3])
     view = a[1:]
     copy = a.copy()

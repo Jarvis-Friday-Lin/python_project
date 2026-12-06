@@ -18,13 +18,11 @@ F；输出20与1010。
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     number, string = 10, "10"
     print(number + int(string))
     print(str(number) + string)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     print(int("12") + 3) # 合法数字字符串可解析
     try:
         int("twelve")

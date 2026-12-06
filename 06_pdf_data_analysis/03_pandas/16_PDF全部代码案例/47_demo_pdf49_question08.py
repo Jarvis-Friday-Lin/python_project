@@ -6,7 +6,6 @@
 属性不加括号；values不一定是ndarray，可空整数返回扩展数组；to_numpy()明确转NumPy数组。
 
 答案：values、index；.values、.index。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

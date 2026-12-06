@@ -6,7 +6,6 @@
 drop(columns=列名列表)默认返回新表，原对象不变；inplace=True原地修改且返回None，不能再赋给df。
 
 答案：删列后为3×1表；inplace示例的返回值为None。
-main对应课件案例；demo01验证补充用法，不新增课外练习。
 """
 
 import pandas as pd

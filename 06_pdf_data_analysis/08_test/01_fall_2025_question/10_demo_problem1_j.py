@@ -24,7 +24,6 @@ class Q:
         return sum(self.val)
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     q = Q
     try:
         print(q.question(5))
@@ -32,7 +31,6 @@ def main():
         print(type(error).__name__, error)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     instance = Q([10])
     print(instance.question(2))
     print(Q.question(instance, 1)) # 显式提供self等价于绑定调用

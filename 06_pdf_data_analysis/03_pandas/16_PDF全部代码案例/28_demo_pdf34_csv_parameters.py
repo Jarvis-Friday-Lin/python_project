@@ -6,7 +6,6 @@
 read_csv(path,sep,dtype,skiprows,header,names)：sep指定分列，dtype保留编码前导零，skiprows跳说明行，header=None搭配names读无表头数据。
 
 答案：编号保留000001/000002；说明行跳过后读到甲88；无表头文件读为甲88、乙95。
-main对应课件案例；demo01验证补充用法，不新增课外练习。
 """
 
 import pandas as pd

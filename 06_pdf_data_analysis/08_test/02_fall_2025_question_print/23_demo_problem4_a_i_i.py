@@ -20,14 +20,12 @@ def secret(x, y):
     return x, y
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     print(secret(101,-101))
     print(secret(0,55))
     print(secret(-73,-37))
     print(secret(30624700,30624770))
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     x,y = 4,9
     x=x+y
     print("第一步",x,y)

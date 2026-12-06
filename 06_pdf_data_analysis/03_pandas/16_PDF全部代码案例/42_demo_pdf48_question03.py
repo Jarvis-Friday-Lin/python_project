@@ -6,7 +6,6 @@
 筛选保留满足条件的记录；sum聚合成总量；透视表改变行列组织，此页仅要求识别概念。
 
 答案：筛选、聚合、通过透视表重塑。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

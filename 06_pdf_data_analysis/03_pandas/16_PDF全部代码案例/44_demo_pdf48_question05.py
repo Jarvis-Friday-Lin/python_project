@@ -6,7 +6,6 @@
 loc按标签，不把整数标签当位置；iloc按从0开始的位置，不能混淆。
 
 答案：index，索引标签。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

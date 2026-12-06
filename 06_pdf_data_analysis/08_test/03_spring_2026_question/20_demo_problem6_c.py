@@ -7,7 +7,7 @@ It should return a 1D boolean array (containing True or False) indicating whethe
 
 解答上述问题应该掌握的知识：
 1、sum(axis=1)产生一维总销量；>threshold广播比较，返回同形状布尔数组；严格大于不包含等号。
-2、解答函数内禁止循环、推导式及非NumPy函数；下面main/demo01中的验证不属于提交函数。
+2、解答函数内禁止循环、推导式及非NumPy函数。
 
 答案：题目未给具体阈值；演示选70得到[False,False,True,False]，70本身不满足。
 """

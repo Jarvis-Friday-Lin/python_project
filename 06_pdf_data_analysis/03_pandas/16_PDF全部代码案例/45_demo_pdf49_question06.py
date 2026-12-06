@@ -6,7 +6,6 @@
 字典的键提供标签；列表与数组默认按位置分配索引。构造后都得到Series，不是字典自动变成两列。
 
 答案：列表、字典、NumPy数组。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

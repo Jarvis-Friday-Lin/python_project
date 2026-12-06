@@ -20,7 +20,6 @@ def main():
     pass
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     print(func(1, 2, 3))
     print(func(c=3, a=1, b=2))
 

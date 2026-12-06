@@ -15,7 +15,6 @@ list可变且不可哈希，TypeError。
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     locations = {}
     home_coords = [22, 114]
     try:
@@ -27,7 +26,6 @@ def main():
     print(locations)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     for key in [3, "x", (1, 2), (1, [2])]:
         try:
             print(key, hash(key))

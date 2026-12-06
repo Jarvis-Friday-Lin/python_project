@@ -6,7 +6,6 @@
 to_csv(path,index=False,sep=",")不写默认索引；不传path返回字符串而非文件。父目录需先存在，默认写入会覆盖同名演示输出。
 
 答案：outputs/employees2.csv读回为5行4列，无额外索引字段。
-main对应课件案例；demo01验证补充用法，不新增课外练习。
 """
 
 import pandas as pd

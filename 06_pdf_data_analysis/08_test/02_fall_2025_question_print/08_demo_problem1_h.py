@@ -16,14 +16,12 @@ F；list不可哈希。
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     try:
         print({[22, 114]: "Home"})
     except TypeError as error:
         print(type(error).__name__, error)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     locations = {(22, 114): "Home"}
     print(locations[(22, 114)])
     try:

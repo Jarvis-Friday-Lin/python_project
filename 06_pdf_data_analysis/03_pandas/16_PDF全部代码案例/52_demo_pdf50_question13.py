@@ -6,7 +6,6 @@
 groupby(键列)先分组，mean/sum再聚合；as_index=False保留键为普通列。count数非缺失而size数行。
 
 答案：groupby()。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

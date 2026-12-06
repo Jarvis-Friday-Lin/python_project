@@ -27,7 +27,6 @@ class Battery:
         return f"{self.__level}/{self.__capacity} mAh"
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     my_phone = Battery(3000)
     if my_phone.drain(500):
         print("Using App...")
@@ -36,7 +35,6 @@ def main():
     print(my_phone.get_status())
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     battery = Battery(100)
     print(battery.drain(120),battery.get_status())
     print(battery.drain(100),battery.get_status())

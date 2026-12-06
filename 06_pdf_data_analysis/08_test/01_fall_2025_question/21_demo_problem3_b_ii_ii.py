@@ -16,14 +16,12 @@ student_dict.get(student_id,"Unknown Student")。
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     student_dict = {202501:"Alice",202502:"Bob"}
     student_id = 202504
     student_name = student_dict.get(student_id, "Unknown Student")
     print(student_name)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     names = {1: "Bob"}
     print(names.get(1, "Missing"))
     print(names.get(2, "Missing"))

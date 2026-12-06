@@ -18,12 +18,10 @@ def attendance(scores):
     return np.sum(np.where(np.isnan(scores),0,scores),axis=1),np.count_nonzero(~np.isnan(scores),axis=1)
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     scores=np.array([[1,1,1,1,1,1,1,1,1,1],[0,1,0,1,0,1,0,1,0,1],[1,np.nan,1,1,1,1,1,1,1,1]])
     print(attendance(scores))
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     scores=np.array([[1,0,np.nan]])
     print(np.isnan(scores))
     print(np.where(np.isnan(scores),0,scores))

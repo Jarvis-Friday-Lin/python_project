@@ -21,13 +21,11 @@ def rebind(my_list):
     my_list = [99]
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     data = [10, 20]
     add_item(data)
     print(data)
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     data = [1]
     rebind(data)
     print(data) # 局部重新绑定不改原列表

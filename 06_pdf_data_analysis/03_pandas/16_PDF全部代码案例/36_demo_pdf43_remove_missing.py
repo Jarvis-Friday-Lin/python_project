@@ -6,7 +6,6 @@
 dropna默认axis=0、how="any"；subset限定检查列，how="all"仅删全缺失行，axis=1删列；默认原表不变。
 
 答案：Series保留上海、重庆；表默认仅上海；检查人口列保留上海、北京；删列后3×0。
-main对应课件案例；demo01验证补充用法，不新增课外练习。
 """
 
 import pandas as pd

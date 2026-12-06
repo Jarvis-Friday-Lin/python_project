@@ -15,7 +15,6 @@ Slicing a Series: compare inclusive label slices and stop-exclusive positional s
 
 import pandas as pd
 
-# 直接使用Pandas表格输出，并保留中文宽度设置。
 pd.set_option("display.unicode.east_asian_width", True)
 pd.set_option("display.unicode.ambiguous_as_wide", True)
 pd.set_option("display.width", 160)

@@ -14,11 +14,9 @@ F；得到原列表。
 
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     print(["Python", "is", "fun!"][:4])
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     data = [10, 20]
     print(data[:99])
     print(data[::-1])

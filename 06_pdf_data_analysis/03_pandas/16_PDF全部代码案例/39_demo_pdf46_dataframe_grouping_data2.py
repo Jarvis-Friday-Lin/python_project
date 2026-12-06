@@ -6,7 +6,6 @@
 groupby后mean对各数值列独立汇总；reset_index把部门索引还原为普通列。as_index=False可直接保留分组键列。
 
 答案：HR工资52500、工龄2.5；IT工资65000、工龄6。
-main对应课件案例；demo01验证补充用法，不新增课外练习。
 """
 
 import pandas as pd

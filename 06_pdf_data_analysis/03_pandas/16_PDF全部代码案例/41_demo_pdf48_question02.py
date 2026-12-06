@@ -6,7 +6,6 @@
 shape描述各轴长度；df[单列名]返回Series，df[[列名]]返回二维表。
 
 答案：Series(1D)与DataFrame(2D)。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

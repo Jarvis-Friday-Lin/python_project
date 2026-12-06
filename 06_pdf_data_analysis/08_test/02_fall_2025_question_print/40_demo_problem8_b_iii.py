@@ -24,13 +24,11 @@ def get_students(ids,pairs):
     return ordered[0],ordered[1]
 
 def main():
-    # 还原题目操作；预期错误在此安全捕获。
     ids=np.array([21000000,21000001,21000002])
     pairs=np.array([[0,67,72],[67,0,139],[72,139,0]])
     print(get_students(ids,pairs))
 
 def demo01():
-    # 分解新知识并使用另一组输入对照，不属于受限作答主体。
     ids=np.array([9,2,7])
     pairs=np.array([[0,0,4],[0,0,4],[4,4,0]])
     print(get_students(ids,pairs)) # 同分不同学生必须允许

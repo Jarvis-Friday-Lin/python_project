@@ -6,7 +6,6 @@
 列名字符串返回Series；列名列表返回DataFrame；列表顺序决定输出列序。mean默认逐列统计。
 
 答案：湿度为55、60、50；单列shape=(3,)，双层列表shape=(3,1)。
-main对应课件案例；demo01验证补充用法，不新增课外练习。
 """
 
 import pandas as pd

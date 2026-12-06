@@ -6,7 +6,6 @@
 Series(data,index,name)：data为值，index标识每项，name给整列命名；不是把标签变成多列。
 
 答案：Series。
-下面main验证原题，demo01用不同输入比较写法；注释不重复抄代码。
 """
 from pathlib import Path
 import pandas as pd

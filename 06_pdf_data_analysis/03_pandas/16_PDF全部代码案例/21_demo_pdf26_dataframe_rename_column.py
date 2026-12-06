@@ -6,7 +6,6 @@
 rename(columns={旧名:新名})只改列标签；index映射行标签。默认返回新表；errors="raise"让错误的旧标签显式报错。
 
 答案：列名变City、Pop、Area，数值与行列数均不变。
-main对应课件案例；demo01验证补充用法，不新增课外练习。
 """
 
 import pandas as pd

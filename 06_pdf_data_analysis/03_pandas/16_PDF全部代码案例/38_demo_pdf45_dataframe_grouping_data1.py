@@ -6,7 +6,6 @@
 groupby(列名)先组织分组；sum才汇总。count数非缺失，size数行；dropna=False保留分组键缺失的记录。
 
 答案：North销售550，South350；有缺失时count可能少于size。
-main对应课件案例；demo01验证补充用法，不新增课外练习。
 """
 
 import pandas as pd
