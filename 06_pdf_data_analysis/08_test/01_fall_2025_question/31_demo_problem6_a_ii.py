@@ -20,6 +20,7 @@ def main():
     img=np.array([[50,60,70,80,90],[55,65,75,85,95],[60,70,80,90,100],[65,75,85,95,105],[70,80,90,100,110]])
     center=img[1:4,1:4]
     rot90=center[::-1,:].T
+    # rot90=center.T
     print(rot90)
 
 def demo01():
@@ -31,4 +32,4 @@ def demo01():
 if __name__ == "__main__":
     main()
     print("-" * 30)
-    demo01()
+    # demo01()

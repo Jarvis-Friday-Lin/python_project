@@ -16,8 +16,11 @@
 
 def secret3(x, y):
     x = x + y
+    print(x)
     y = x - y
+    print(y)
     x = x - y
+    print(x)
     return x, y
 
 def main():

@@ -19,6 +19,7 @@ def to_num(c):
     return ord(c)
 
 def pa_sum(submission):
+    # map() 正好负责逐项转换
     return sum(map(to_num,submission))
 
 def main():

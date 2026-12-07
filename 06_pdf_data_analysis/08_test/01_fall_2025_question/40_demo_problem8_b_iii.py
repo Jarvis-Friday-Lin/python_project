@@ -18,8 +18,11 @@ def get_students(ids,pairs):
     work = np.abs(pairs)
     # 排除自身配对；复制后填对角线，保留调用方矩阵。
     np.fill_diagonal(work,np.max(work)+1)
+    print(work)
     # where返回行索引与列索引组成的元组。
     rows,cols = np.where(work==np.min(work))
+    print(rows)
+    print(cols)
     ordered = np.sort(ids[np.array([rows[0],cols[0]])])
     return ordered[0],ordered[1]
 
@@ -37,4 +40,4 @@ def demo01():
 if __name__ == "__main__":
     main()
     print("-" * 30)
-    demo01()
+    # demo01()

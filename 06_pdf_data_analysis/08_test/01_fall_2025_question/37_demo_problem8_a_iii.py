@@ -15,6 +15,7 @@
 import numpy as np
 
 def total(att,count,exe):
+    # (考勤得分 + 练习得分) ÷ (考勤满分 + 练习满分) × 10
     return (att+exe)/(count+40)*10
 
 def main():

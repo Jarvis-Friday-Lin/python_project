@@ -9,7 +9,12 @@
 1、map转换元素、filter只筛选；split()按连续空白，split(" ")仅按空格；==比较内容，is比较身份；+=累计；dict.values()才是次数。
 
 答案及为什么：
-第3行filter改map；第9行paragraph.split()；第13行is改==；第14行=1改+=1；第17行keys改values。各段2,5,2,5,5,5,2,10，总计36。
+第3行filter改map；
+第9行paragraph.split()；
+第13行is改==；
+第14行=1改+=1；
+第17行keys改values。
+各段2,5,2,5,5,5,2,10，总计36。
 """
 from contextlib import chdir
 from pathlib import Path

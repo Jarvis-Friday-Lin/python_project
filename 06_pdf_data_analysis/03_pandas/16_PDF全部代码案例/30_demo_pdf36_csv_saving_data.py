@@ -29,8 +29,8 @@ def main():
     df = pd.DataFrame(data)
     output_dir = Path(__file__).resolve().parent / 'outputs'
     output_dir.mkdir(parents=True, exist_ok=True)
-    path = output_dir / 'employees2.csv'
-    df.to_csv(path, sep=',', index=False)
+    path = output_dir / 'employees22.csv'
+    df.to_csv(path, sep=',', index=True)
 
 
 def demo01():
@@ -63,5 +63,5 @@ def demo01():
 if __name__ == "__main__":
     main()
     print("-" * 30)
-    demo01()
+    # demo01()
 

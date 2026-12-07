@@ -19,7 +19,7 @@ def main():
     import pandas as pd
     import pandas as pd
     from pathlib import Path
-    path = Path(__file__).resolve().parent / 'data' / 'employees.csv'
+    path = Path(__file__).resolve().parent / 'outputs' / 'employees22.csv'
     df = pd.read_csv(path,
     sep=',',
     skiprows=0,
@@ -53,5 +53,5 @@ def demo01():
 if __name__ == "__main__":
     main()
     print("-" * 30)
-    demo01()
+    # demo01()
 

@@ -19,14 +19,16 @@ def main():
     import pandas as pd
     import pandas as pd
     # Series第一个参数为值；index为每个值的标签，name为整列名称。
-    city_a = pd.Series([21540000, 10000000, 8000000],
-    index=['Shanghai', 'Beijing', 'Chongqing'])
+    city_a = pd.Series([10000000, 8000000],
+    index=['Chongqing', 'Beijing'])
     # Series第一个参数为值；index为每个值的标签，name为整列名称。
-    city_b = pd.Series([1000000, 2000000, 3000000],
-    index=['Beijing', 'Chongqing', 'Guangzhou'])
+    city_b = pd.Series([1000000, 2000000],
+    index=['Chongqing', 'Beijing'])
     result = city_a + city_b
     print("\n===== result =====")
     print(result)
+    print(type(city_b))
+    print(type(result))
 
 
 def demo01():
@@ -50,5 +52,5 @@ def demo01():
 if __name__ == "__main__":
     main()
     print("-" * 30)
-    demo01()
+    # demo01()
 
