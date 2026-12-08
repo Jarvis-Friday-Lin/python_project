@@ -15,7 +15,12 @@ import numpy as np
 
 def pairwise(differences):
     # 新增行列轴后广播成n×n差值矩阵。
-    return np.abs(differences[:,np.newaxis]-differences[np.newaxis,:])
+    a = differences[:, np.newaxis]
+    print(a)
+    b = differences[np.newaxis, :]
+    print(b)
+    # 根据打印结果，往前推，得出两数两减，再abs，然后看结果为3，3所以得想办法搞出这个结构
+    return np.abs(a - b)
 
 def main():
     print(pairwise(np.array([198,131,270])))
@@ -29,4 +34,4 @@ def demo01():
 if __name__ == "__main__":
     main()
     print("-" * 30)
-    demo01()
+    # demo01()

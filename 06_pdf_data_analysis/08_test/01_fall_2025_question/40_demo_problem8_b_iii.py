@@ -20,6 +20,7 @@ def get_students(ids,pairs):
     np.fill_diagonal(work,np.max(work)+1)
     print(work)
     # where返回行索引与列索引组成的元组。
+    print(np.min(work))
     rows,cols = np.where(work==np.min(work))
     print(rows)
     print(cols)
