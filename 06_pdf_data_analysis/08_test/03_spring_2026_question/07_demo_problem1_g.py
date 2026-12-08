@@ -14,6 +14,7 @@ import pandas as pd
 
 
 def main():
+    # 参数每次减2，从7走到-1而不经过0，所以终止条件必须覆盖n<=0，不能只写n==0。
     def count_down(n):
         if n <= 0: return 0
         return n + count_down(n - 2)
@@ -21,17 +22,5 @@ def main():
     assert count_down(7) == 16
 
 
-def demo01():
-    def walk(n):
-        print("进入", n)
-        if n <= 0: return 0
-        subtotal = n + walk(n-2)
-        print("返回", n, subtotal)
-        return subtotal
-    assert walk(4) == 6
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

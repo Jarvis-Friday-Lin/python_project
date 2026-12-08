@@ -14,6 +14,7 @@
 """
 import numpy as np
 
+# 考勤与练习先合并为实得分；请假不计考核，所以可得满分为count+40，再乘10折算十分制，不能统一除50。
 def total(att,count,exe):
     # (考勤得分 + 练习得分) ÷ (考勤满分 + 练习满分) × 10
     return (att+exe)/(count+40)*10
@@ -21,13 +22,6 @@ def total(att,count,exe):
 def main():
     print(total(np.array([10.,5.,9.]),np.array([10,10,9]),np.array([39.5,37.,40.])))
 
-def demo01():
-    att=np.array([8.,8.])
-    count=np.array([10,8])
-    exe=np.array([40.,40.])
-    print("相同得分不同满分",total(att,count,exe))
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

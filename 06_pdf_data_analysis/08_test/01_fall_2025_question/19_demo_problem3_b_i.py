@@ -14,6 +14,7 @@ score_list=[92.5,88.0,76.5,95.0,82.0]，info_tuple=("Alice",202501,score_list,"M
 
 
 def main():
+    # 元组禁止替换槽位，但槽位引用的列表仍可改；因此修改成绩列表后，另一处共享引用也能看见新成绩。
     score_list = [92.5,88.0,76.5,95.0,82.0]
     info_tuple = ("Alice",202501,score_list,"Math")
     student_dict = {202501:"Alice",202502:"Bob",202503:"Charlie"}
@@ -24,18 +25,6 @@ def main():
     new_tuple = info_tuple[:2] + ("Physics",89.0)
     print(new_tuple[-1])
 
-def demo01():
-    scores = [1, 2]
-    record = ("Bob", scores)
-    record[1].append(3)
-    print(record)
-    try:
-        record[0] = "Alice"
-    except TypeError as error:
-        print(type(error).__name__)
-    print("Bob" in {7: "Bob"}, 7 in {7: "Bob"})
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

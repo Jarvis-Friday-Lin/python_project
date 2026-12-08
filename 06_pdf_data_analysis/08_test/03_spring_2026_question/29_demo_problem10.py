@@ -1,3 +1,4 @@
+# 生成每格的行号与列号，才能按位置关系选择整个三角区域，而不是把数值大小误当坐标。
 """
 问题：Example: import numpy as np; grid=np.indices((2,3)); print(grid.shape); print(grid[0]); print(grid[1]).
 翻译：附录示例：建立2行3列的索引网格，输出其形状、行坐标和列坐标。
@@ -13,6 +14,7 @@ import numpy as np
 
 
 def main():
+    # 生成每格的行号与列号，才能按位置关系选择整个三角区域，而不是把数值大小误当坐标。
     grid=np.indices((2,3))
     print(grid.shape)
     print(grid[0])
@@ -20,16 +22,5 @@ def main():
     assert grid.shape==(2,2,3)
 
 
-def demo01():
-    # 一维与二维网格对比，理解新增的第0轴。
-    one=np.indices((4,))
-    two=np.indices((1,4))
-    print(one,one.shape)
-    print(two,two.shape)
-    assert one.shape==(1,4) and two.shape==(2,1,4)
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

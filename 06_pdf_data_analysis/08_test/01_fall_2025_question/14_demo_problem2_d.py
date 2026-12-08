@@ -14,6 +14,7 @@
 
 
 def main():
+    # 把第一项作为当前最大值，再逐项比较更新，才能不用题目禁止的max函数且不依赖猜测最高分。
     assignment_scores = [85, 58, 72, 60]
     highest = assignment_scores[0]
     for score in assignment_scores:
@@ -21,15 +22,6 @@ def main():
             highest = score
     print(f"Highest assignment score: {highest}")
 
-def demo01():
-    scores = [-8, -3, -9]
-    highest = scores[0]
-    for score in scores:
-        if score > highest:
-            highest = score
-        print("已扫描最大", highest)
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

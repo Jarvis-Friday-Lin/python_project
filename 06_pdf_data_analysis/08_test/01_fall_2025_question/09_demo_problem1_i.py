@@ -16,21 +16,12 @@ import numpy as np
 
 
 def main():
+    # b=a只让两个名字指向同一数组，所以改b也改到a；需要独立数据时才调用copy。
     a = np.array([1, 2])
     b = a
     b[0] = 9
     print(a, b is a)
 
-def demo01():
-    a = np.array([1, 2, 3])
-    view = a[1:]
-    copy = a.copy()
-    view[0] = 8
-    copy[0] = 7
-    print(a, copy)
-    print(np.shares_memory(a, view), np.shares_memory(a, copy))
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

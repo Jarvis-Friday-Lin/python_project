@@ -26,8 +26,11 @@ climb(4)=7；climb(5)=13。
 
 答案：f(n)=f(n-1)+f(n-2)+f(n-3)，n=0到5为1,1,2,4,7,13。
 """
+# 按最后一步走1、2、3级把路线分成三类，因此相加三个较小问题；到0是完整空路线，越过0则没有有效路线。
 def climb(n):
+    # 负数表示这次步长越过边界，没有有效路线，所以返回0，不再向更负的参数递归。
     if n < 0: return 0
+    # 已经到达可直接回答的最小情况，必须先停止递归，外层才有结果可继续组合。
     if n == 0: return 1
     return climb(n - 1) + climb(n - 2) + climb(n - 3)
 
@@ -39,16 +42,5 @@ def main():
         assert result == expected
 
 
-def demo01():
-    # 独立小例：枚举到第3级的实际路线，展示顺序区分。
-    routes = [(1,1,1),(1,2),(2,1),(3,)]
-    for route in routes:
-        print(route, sum(route))
-    assert all(sum(route)==3 for route in routes)
-    assert len(routes)==4 and routes[1]!=routes[2]
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

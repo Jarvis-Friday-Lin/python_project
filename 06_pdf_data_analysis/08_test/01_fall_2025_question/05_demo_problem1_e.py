@@ -14,18 +14,9 @@ F；得到原列表。
 
 
 def main():
+    # 切片允许终点超过长度，会截取到实际末尾，因此[:4]不会像单个越界索引那样报错。
     print(["Python", "is", "fun!"][:4])
 
-def demo01():
-    data = [10, 20]
-    print(data[:99])
-    print(data[::-1])
-    try:
-        print(data[99])
-    except IndexError as error:
-        print(type(error).__name__)
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

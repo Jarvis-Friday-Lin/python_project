@@ -15,6 +15,7 @@ The following code attempts to store coordinates in a dictionary but crashes: 1 
 
 
 def main():
+    # 坐标仍需保留两个数，只把外层列表换成元组即可成为可哈希键，不能简单丢掉一个坐标。
     locations = {}
     home_coords = [22, 114]
     try:
@@ -25,14 +26,6 @@ def main():
     locations[home_coords] = "Home"
     print(locations)
 
-def demo01():
-    coords = [3, 4]
-    key = tuple(coords)
-    lookup = {key: "point"}
-    coords[0] = 9
-    print(lookup, coords) # 转换后的键不随原列表变化
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -12,17 +12,8 @@
 """
 
 
-
-
-
-def demo01():
-    for n in [1, 2]:
-        print(n)
-    else:
-        print("正常结束，执行else")
-
-
 def main():
+    # break会跳过循环else，而不是让它像if的else一样执行，所以原程序不会打印Success。
     print("=== Problem 1(e ===")
     counter = 0
     while counter < 3:
@@ -35,5 +26,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

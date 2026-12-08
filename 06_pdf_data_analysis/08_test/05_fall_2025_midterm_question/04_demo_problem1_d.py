@@ -12,15 +12,8 @@
 """
 
 
-
-
-
-def demo01():
-    print("h", "h", sep="a", end="!\n")
-    print(None is None)
-
-
 def main():
+    # 单个参数没有sep可插入的位置，每次的a来自end，因此两次ha才拼成haha。
     print("=== Problem 1(d ===")
     my_var = None
     if my_var == None:
@@ -32,5 +25,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

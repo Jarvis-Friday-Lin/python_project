@@ -10,6 +10,7 @@
 答案：第三列[20,5,50,0]最大50。
 """
 import numpy as np
+# 位置从0计数，第3天是列2；先保留该列所有商品销量，再取最大值，避免误取第3个商品。
 def max_sales_on_day3(data):
     return np.max(data[:, 2])
 
@@ -20,13 +21,5 @@ def main():
     assert max_sales_on_day3(sales_data)==50
 
 
-def demo01():
-    arr=np.array([[9,1,5],[2,8,4]])
-    print(arr[:,2],np.max(arr,axis=0),np.max(arr,axis=1))
-    np.testing.assert_array_equal(np.max(arr,axis=1),[9,8])
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

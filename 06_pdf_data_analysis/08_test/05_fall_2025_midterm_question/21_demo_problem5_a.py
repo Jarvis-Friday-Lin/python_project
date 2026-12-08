@@ -13,16 +13,11 @@
 """
 import random
 
+# 秘密数的合法范围包含1和100，所以用两端均包含的randint；其余五个位置必须遵守统一顺序才能被后续函数正确读取。
 def initialize_game() -> list[int | bool]:
     # randint(a, b) 包含两端：这里可能抽到 1，也可能抽到 100。
     # 六个位置依次保存秘密数、已猜次数、次数上限、下界、上界、是否结束。
     return [random.randint(1, 100), 0, 10, 1, 100, False]
-
-
-def demo01():
-    from unittest.mock import patch
-    with patch("random.randint", return_value=64):
-        print(initialize_game())
 
 
 def main():
@@ -34,5 +29,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -14,8 +14,8 @@
 import numpy as np
 
 
-
 def main():
+    # 两个2×2块要横向组成2×4，所以沿列方向拼接；沿行方向拼接会变成4×2。
     img=np.array([[50,60,70,80,90],[55,65,75,85,95],[60,70,80,90,100],[65,75,85,95,105],[70,80,90,100,110]])
     center=img[1:4,1:4]
     rot90=center[::-1,:].T
@@ -37,16 +37,10 @@ def main():
 
     # 新增第1维堆叠(2, 2, 2)，
     # combined[:, 0, :] = A, combined[:, 1, :] = B
+    # 本题每行是一名学生或一种商品，需要合并同一行的各列，因此压缩列这一轴，而保留行的身份。
     combined=np.stack((rot90[:2,:2],rot90[1:3,1:3]), axis=1)
     print(combined)
 
-def demo01():
-    left=np.array([[1],[2]])
-    right=np.array([[3,4],[5,6]])
-    joined=np.hstack((left,right))
-    print(joined,joined.shape)
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

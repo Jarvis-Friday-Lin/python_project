@@ -18,12 +18,14 @@ class EWallet:
     def __init__(self,id_num,cash):
         self.id = id_num
         self.cash = cash
+    # 先确认余额足够，再扣款；若先扣再检查，失败时也会破坏余额。
     def spend(self,amount):
         if self.cash >= amount:
             self.cash -= amount
             print(f"#{self.id} spent {amount}")
         else:
             print(f"#{self.id} rejected")
+    # 付款与收款必须操作两个实例，target.deposit接收的是对方钱包，不能误把金额又加回self。
     def transfer(self,target,amount):
         if self.cash >= amount:
             self.cash -= amount
@@ -34,6 +36,7 @@ class EWallet:
 def main():
     w1 = EWallet(1,100)
     w2 = EWallet(2,50)
+    # 赋值保存对象引用而不复制内容，后续通过任一别名修改对象，另一个名字都能观察到变化。
     w3 = w1
     w2.deposit(20)
     w3.transfer(w2,90)
@@ -42,16 +45,6 @@ def main():
     print(f"W2: {w2.cash}")
     print(f"W3: {w3.cash}")
 
-def demo01():
-    wallet = EWallet(8,20)
-    alias = wallet
-    print(alias is wallet)
-    alias.spend(30) # 展示不足款分支
-    print(wallet.cash)
-    other = EWallet(9,20)
-    print(other is wallet)
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    # demo01()

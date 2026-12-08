@@ -14,6 +14,7 @@
 
 
 def main():
+    # while需要同时维护累计和与当前位置；索引从0开始且小于4，处理后必须加1，否则会重复同一项或无法结束。
     assignment_scores = [85, 58, 72, 60]
     total, i = 0, 0
     while i < 4:
@@ -21,15 +22,6 @@ def main():
         i += 1
     print(f"Total assignment score: {total}")
 
-def demo01():
-    values = [2, 5, 8]
-    i, total = 0, 0
-    while i < 3:
-        total += values[i]
-        print("处理后", i, total)
-        i += 1
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

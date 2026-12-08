@@ -13,14 +13,9 @@
 """
 
 
+# 输出必须包含固定货币格式，所以把余额嵌入模板，不额外改变余额或添加无关提示。
 def print_balance(balance):
     print(f"Your balance is ${balance}")
-
-
-def demo01():
-    balance = 360
-    print(f"Your balance is ${balance}")
-    print("余额变量没有改变：", balance)
 
 
 def main():
@@ -30,5 +25,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

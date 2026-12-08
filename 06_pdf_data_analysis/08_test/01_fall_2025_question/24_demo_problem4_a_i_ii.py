@@ -13,6 +13,7 @@
 """
 
 
+# 先令x保存原两数之和，再减去原y恢复原x，最后减去恢复的原x得到原y，所以交换不依赖第三变量。
 def secret(x, y):
     x = x + y
     y = x - y
@@ -23,12 +24,6 @@ def main():
     print(secret(101,-101))
     print("交换两个整数")
 
-def demo01():
-    left,right = "first", [2,3]
-    left,right = right,left
-    print(left,right) # 同时赋值也能交换不同类型
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

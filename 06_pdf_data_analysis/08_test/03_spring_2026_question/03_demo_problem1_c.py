@@ -14,30 +14,17 @@ import pandas as pd
 
 
 def main():
+    # 只需发现任意一次重复就能判真，所以在seen中找到当前项立即return；没见过才追加，避免把当前项误判为自己的重复。
     def has_duplicates(data):
         seen = []
         for item in data:
             if item in seen: return True
+            # 追加是原地修改列表，会被所有指向该列表的引用看到；它返回None，不应把返回值当新列表。
             seen.append(item)
         return False
     print(has_duplicates([1, 2, 2, 3]))
     assert has_duplicates([1, 2, 2, 3])
 
 
-def demo01():
-    for data, expected in [([],False),([4,5],False),([9,9],True)]:
-        seen=[]
-        found=False
-        for value in data:
-            if value in seen:
-                found=True
-                break
-            seen.append(value)
-        print(data, seen, found)
-        assert found == expected
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

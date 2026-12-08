@@ -1,3 +1,4 @@
+# 需要合计的是各项统计值而不是键；对段号或项目名求和不能代表实际计数。
 """
 问题（English）：
 [13 points] Count the phrase "let it be" case-insensitively in the supplied song. There are 5 errors in count_phrase_appearance (lines 1–18). For each give the line number, reason and a one-line fix. Do not add or remove lines, or modify main. Paragraphs are separated by two newline characters; punctuation is removed.
@@ -19,6 +20,7 @@
 from contextlib import chdir
 from pathlib import Path
 
+# 短语由连续词组成，需要逐位置比较同长窗口；先统一大小写再用内容相等判断，匹配后累加而非覆盖已有次数。
 def count_phrase_appearance(article: str, phrase: str) -> None:
     appearance_dict: dict[int, int] = {}
     phrase_tokens: list[str] = list(map(lambda x: x.lower(), phrase.split(" ")))
@@ -27,6 +29,7 @@ def count_phrase_appearance(article: str, phrase: str) -> None:
     for paragraph in article_by_paragraphs:
         paragraph_number += 1
         appearance_dict[paragraph_number] = 0
+        # 无参数split会统一处理空格和换行，避免词中夹着换行导致跨行短语匹配失败。
         text_tokens: list[str] = paragraph.split()
         for i in range(0, len(text_tokens)):
             window: list[str] = [text for text in text_tokens[i:i+len(phrase_tokens)]]
@@ -35,6 +38,7 @@ def count_phrase_appearance(article: str, phrase: str) -> None:
                 appearance_dict[paragraph_number] += 1
     for key, value in appearance_dict.items():
         print(f"Paragraph {key}: the phrase appears {value} time(s).")
+    # 需要合计的是各项统计值而不是键；对段号或项目名求和不能代表实际计数。
     total_count = sum(appearance_dict.values())
     print(f"In total, the phrase appears {total_count} time(s).")
 
@@ -51,16 +55,6 @@ def main():
     with chdir(Path(__file__).resolve().parent):
         original_main()
 
-def demo01():
-    phrase=["let","it","be"]
-    print(list(filter(lambda x:x.lower(),["Let","IT"])))
-    print(list(map(lambda x:x.lower(),["Let","IT"])))
-    print("let\nit be".split(" "))
-    print("let\nit be".split())
-    print(["let","it","be"]==phrase,["let","it","be"] is phrase)
-    count_phrase_appearance("LET it be let\nit be\n\nno match", "Let it be")
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

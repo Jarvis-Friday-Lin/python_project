@@ -13,24 +13,18 @@
 """
 
 
+# 顺时针旋转后，原每列从下到上成为新的一行；每轮创建新行，避免所有结果行共享同一个列表。
 def rotate_clockwise(lst):
     n = len(lst)
     rotated = []
     for col in range(n):
         row = []
         for old_row in range(n - 1, -1, -1):
+            # 追加是原地修改列表，会被所有指向该列表的引用看到；它返回None，不应把返回值当新列表。
             row.append(lst[old_row][col])
+        # 追加是原地修改列表，会被所有指向该列表的引用看到；它返回None，不应把返回值当新列表。
         rotated.append(row)
     return rotated
-
-
-def demo01():
-    data = [[1,2],[3,4]]
-    print("第一列自下向上：", [data[1][0], data[0][0]])
-    result = rotate_clockwise(data)
-    result[0][0] = 99
-    print(data, result)
-    assert data[1][0] == 3
 
 
 def main():
@@ -42,5 +36,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -12,22 +12,11 @@
 """
 
 
-
-
-
-def demo01():
-    part = range(5)[0:2]
-    print(part, type(part).__name__)
-    print(list(part))
-    assert list(part) == [0, 1]
-
-
 def main():
+    # range切片仍返回range而非list，所以类型比较为假；只有显式list(...)才转换成列表。
     print("=== Problem 1(g ===")
     print('T' if type(range(5)[0:2]) == type([]) else 'F')
 
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

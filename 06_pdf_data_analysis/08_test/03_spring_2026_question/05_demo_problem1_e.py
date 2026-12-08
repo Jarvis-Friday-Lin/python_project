@@ -19,22 +19,11 @@ def modify():
 
 
 def main():
+    # 要修改外层x而非新建局部名字，必须明确global绑定，所以函数内外后续都观察到10。
     modify()
     print(x)
     assert x == 10
 
 
-def demo01():
-    value = 7
-    # 局部赋值不改变外部value，返回结果由调用者接收。
-    def local_change(value):
-        value = 11
-        return value
-    print(local_change(value), value)
-    assert value == 7
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

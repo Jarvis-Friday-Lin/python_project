@@ -13,16 +13,13 @@
 """
 
 
+# 能整除等价于余数为0；返回这个比较的布尔结果，不用容易受浮点影响的除法结果判断。
 def is_divisible(n, k):
     return n % k == 0
 
 
-def demo01():
-    print(10 / 3, 10 // 3, 10 % 3)
-    assert 10 == (10 // 3) * 3 + 10 % 3
-
-
 def main():
+    # 整除意味着余数为0，所以直接返回n%k==0即可，避免把整除与普通除法结果混淆。
     print("=== Problem 3(a(i ===")
     print(is_divisible(10, 5))
     print(is_divisible(10, 3))
@@ -30,5 +27,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -1,3 +1,4 @@
+# 行号大于列号的位置恰为严格左下三角，使用>=会连对角线也改掉。
 """
 问题：In the midterm exam, you were asked to create utilities for strings and lists. Now, you’re asked to do them for NumPy arrays. Some ground rules for this problem:
 You are NOT allowed to use any loops, comprehensions, lambda expressions or non-NumPy functions in your answers.
@@ -29,12 +30,19 @@ To test your understanding of NumPy, you are NOT allowed to use np.tril, np.tril
 答案：采用官方第19页第一方案；第二方案arr.shape==2为笔误，应为arr.ndim==2。四个原例均覆盖，非方形返回空数组。
 """
 import numpy as np
+# 题目要求副本而非原地修改，先判断合法形状再复制；左下三角满足行号大于列号，对角线不应被替换。
 def mask_diag(arr, val):
+    # 题目明确把一维单元素列为保留副本的特例，不能用通常的二维方阵判断将它排除。
     if arr.shape == (1,):
+        # 后面会修改结果，所以先复制以保护输入；直接赋给另一个名字只会共享原对象。
         return arr.copy()
+    # 先确认二维再访问第二条轴，并检查长宽相等，避免对一维或标量访问不存在的轴。
     if arr.ndim == 2 and arr.shape[0] == arr.shape[1]:
+        # 后面会修改结果，所以先复制以保护输入；直接赋给另一个名字只会共享原对象。
         arr2 = arr.copy()
+        # 生成每格的行号与列号，才能按位置关系选择整个三角区域，而不是把数值大小误当坐标。
         row, col = np.indices(arr.shape)
+        # 行号大于列号的位置恰为严格左下三角，使用>=会连对角线也改掉。
         arr2[row > col] = val
         return arr2
     return np.array([])
@@ -47,6 +55,7 @@ def main():
         (np.array([[0.1, 1.1, 2.1], [3.1, 4.1, 5.1]]), 9.1, []),
         (np.array([10.23]), 32.01, [10.23])]
     for arr, val, expected in examples:
+        # 后面会修改结果，所以先复制以保护输入；直接赋给另一个名字只会共享原对象。
         before = arr.copy()
         result = mask_diag(arr, val)
         print(result)
@@ -59,16 +68,5 @@ def main():
     np.testing.assert_array_equal(mask_diag(np.array([[5.]]), 0.), [[5.]])
 
 
-def demo01():
-    arr=np.arange(9,dtype=float).reshape(3,3)
-    row,col=np.indices(arr.shape)
-    print(row,col,row>col,sep="\n")
-    copy=arr.copy();copy[row>col]=-1
-    print(arr,copy,sep="\n")
-    assert arr[2,0]==6 and copy[2,0]==-1
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

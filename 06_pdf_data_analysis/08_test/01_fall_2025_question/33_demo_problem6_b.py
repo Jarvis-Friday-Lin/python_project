@@ -1,3 +1,4 @@
+# 本题每行是一名学生或一种商品，需要合并同一行的各列，因此压缩列这一轴，而保留行的身份。
 """
 问题（English）：
 [4 points] Read temperature.csv (weekly temperatures every two hours). Compute daily minimum and maximum as a tuple of two Pandas Series daily_min_max (minimum first). Plot seven days with lines labeled Daily Max and Daily Min, legend, 45 degree x tick rotation, and save temperature.png.
@@ -20,11 +21,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-
 def main():
+    # 每行是一天、每列是时刻，所以沿axis=1取最值；元组必须先最低后最高，绘图顺序不能改变元组含义。
     base=Path(__file__).resolve().parent
     temperature=pd.read_csv(base/"temperature.csv",index_col=0)
     # 代码
+    # 本题每行是一名学生或一种商品，需要合并同一行的各列，因此压缩列这一轴，而保留行的身份。
     daily_min_max=(temperature.min(axis=1),temperature.max(axis=1))
     # print(daily_min_max)
     # 创建画布和坐标轴对象。图片尺寸为 10 x 7
@@ -42,13 +44,6 @@ def main():
     # 关闭图形，释放资源，避免内存占用或批量画图时图窗堆积。
     plt.close(fig)
 
-def demo01():
-    table=pd.DataFrame([[1,8],[3,4]],index=["day1","day2"],columns=["am","pm"])
-    print("按天",table.min(axis=1))
-    print("按时段",table.min(axis=0))
-    print("每日温差",table.max(axis=1)-table.min(axis=1))
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    # demo01()

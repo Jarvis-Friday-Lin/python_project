@@ -17,6 +17,7 @@ class Q:
     def __init__(self, x=[1]):
         self.val = x
     def func(self):
+        # 追加是原地修改列表，会被所有指向该列表的引用看到；它返回None，不应把返回值当新列表。
         self.val.append(1)
     def question(self, num):
         for _ in range(num):
@@ -24,18 +25,13 @@ class Q:
         return sum(self.val)
 
 def main():
+    # q=Q保存的是类而非实例，不会自动给question绑定self，因此调用先缺少num报错，不能跳过调用错误直接推算循环结果。
     q = Q
     try:
         print(q.question(5))
     except TypeError as error:
         print(type(error).__name__, error)
 
-def demo01():
-    instance = Q([10])
-    print(instance.question(2))
-    print(Q.question(instance, 1)) # 显式提供self等价于绑定调用
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

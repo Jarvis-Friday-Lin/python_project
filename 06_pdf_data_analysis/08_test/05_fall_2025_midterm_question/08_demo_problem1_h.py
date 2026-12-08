@@ -12,19 +12,8 @@
 """
 
 
-
-
-
-def demo01():
-    x = [1, 2]
-    print(x[:99])
-    try:
-        print(x[10])
-    except IndexError as error:
-        print(type(error).__name__)
-
-
 def main():
+    # 切片没选到项会得到空列表，而单个越界索引才报错，因此不能把x[10:]当成x[10]。
     print("=== Problem 1(h ===")
     x = [1, 2, 3, 4, 5]
     print(x[10:])
@@ -33,5 +22,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

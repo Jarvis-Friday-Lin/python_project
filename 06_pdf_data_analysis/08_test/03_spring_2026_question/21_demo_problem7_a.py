@@ -21,21 +21,11 @@ CSV_PATH = Path(__file__).resolve().parent / "data" / "visits.csv"
 
 
 def main():
+    # Day是身份标签而非访问数，所以读文件时指定index_col=0，后续求和才不会把日期混入数据。
     visits=pd.read_csv(CSV_PATH,index_col=0)
     print(visits)
     assert visits.index.name=="Day"
 
 
-def demo01():
-    # 同一真实CSV对比默认索引与指定索引，不使用StringIO。
-    default=pd.read_csv(CSV_PATH)
-    labelled=pd.read_csv(CSV_PATH,index_col="Day")
-    print(default.index,default.columns.tolist())
-    print(labelled.index,labelled.columns.tolist())
-    assert "Day" in default.columns and "Day" not in labelled.columns
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

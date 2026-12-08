@@ -13,6 +13,7 @@
 """
 
 
+# 先检查总价而非单价，才不会在买多件时超支；失败返回数量0，让后续装包步骤不添加买不起的商品。
 def purchase_item(balance, item, price, amount=1):
     cost = price * amount
     if balance >= cost:
@@ -20,12 +21,8 @@ def purchase_item(balance, item, price, amount=1):
     return balance, item, 0
 
 
-def demo01():
-    print(purchase_item(100, "x", 100))
-    print(purchase_item(balance=100, item="x", price=20, amount=2))
-
-
 def main():
+    # 购买多件应检查price*amount总价，恰好足够也能成功，所以用>=；失败返回数量0，防止后续装包时增加未买到的物品。
     print("=== Problem 4(d ===")
     balance, item, amount = purchase_item(360, "golden_apple", 400)
     print(balance, item, amount)
@@ -34,5 +31,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

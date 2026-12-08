@@ -15,6 +15,7 @@
 def branch_and_loop(nums: list[int | None]) -> int:
     total: int = 1
     for value in nums:
+        # None没有数值取模含义，所以先单独处理并跳过本轮余下判断，避免后续算术报错。
         if value is None:
             total += 2
             continue
@@ -28,15 +29,8 @@ def branch_and_loop(nums: list[int | None]) -> int:
     return total
 
 
-def demo01():
-    print("6既整除3又是偶数：", 6 % 3 == 0, 6 % 2 == 0)
-    if 6 % 3 == 0:
-        print("只执行第一个分支")
-    elif 6 % 2 == 0:
-        print("不会到这里")
-
-
 def main():
+    # 6先满足整除3的if，所以不会再走偶数elif并break；三个元素都处理后自然结束，结果是162。
     print("=== Problem 2(b ===")
     print(branch_and_loop([None, 6, 9]))
     assert branch_and_loop([None, 6, 9]) == 162
@@ -44,5 +38,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

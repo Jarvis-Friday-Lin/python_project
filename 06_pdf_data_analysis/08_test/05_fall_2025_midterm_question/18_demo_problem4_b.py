@@ -13,16 +13,9 @@
 """
 
 
+# 题目需要同一行的物品文字而不是列表表示；解包或逐项输出可避免出现列表括号和引号。
 def print_bag(bag):
     print("Your bag contains:", *bag)
-
-
-def demo01():
-    bag = ["book", "sword"]
-    print(bag)
-    print(*bag)
-    print(*bag, sep=" | ")
-    print_bag([])
 
 
 def main():
@@ -32,5 +25,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

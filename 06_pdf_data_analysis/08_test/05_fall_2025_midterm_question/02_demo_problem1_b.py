@@ -12,16 +12,8 @@
 """
 
 
-
-
-
-def demo01():
-    print(23, 10, sep="|")
-    print("A", end=" → ")
-    print("B")
-
-
 def main():
+    # 交换先取得右侧两个旧值，再绑定左侧名字，所以a变23、b变10；sep为空只取消间隔，不会把顺序换回。
     print("=== Problem 1(b ===")
     a, b = 10, 23
     a, b = b, a
@@ -30,5 +22,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

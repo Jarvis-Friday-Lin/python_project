@@ -15,18 +15,12 @@ center=img[1:4,1:4]。
 import numpy as np
 
 
-
 def main():
+    # 5×5表的中心三行三列是位置1、2、3，所以切片终点写4，不能把右端也当作包含。
     img=np.array([[50,60,70,80,90],[55,65,75,85,95],[60,70,80,90,100],[65,75,85,95,105],[70,80,90,100,110]])
     center = img[1:4,1:4]
     print(center)
 
-def demo01():
-    array = np.arange(20).reshape(4,5)
-    print(array[1:3,2:5])
-    print(array[1:3,2:5].shape)
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

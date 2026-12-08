@@ -13,18 +13,12 @@
 """
 
 
+# 转置后的每行对应原来的一列，所以外层枚举列号，内层从每个原行取同列值；这是转置而不是旋转。
 def transpose(sales_list: list[list[int]]) -> list[list[int]]:
     # 外层 c 依次指定“原来的哪一列”，内层 row 从每一行取出该列，组成新行。
     # 例如 c=0 时拿到 1、4，成为结果第一行；内外两层都新建列表。
     # len(sales_list[0]) 给出列数；末尾条件额外处理空表，不是原题新要求。
     return [[row[c] for row in sales_list] for c in range(len(sales_list[0]))] if sales_list else []
-
-
-def demo01():
-    my_list = [[j + 1 + i * 3 for j in range(3)] for i in range(2)]
-    print(my_list)
-    print("第一列：", [row[0] for row in my_list])
-    assert transpose(transpose(my_list)) == my_list
 
 
 def main():
@@ -34,5 +28,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

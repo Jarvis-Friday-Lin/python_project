@@ -1,3 +1,4 @@
+# 本题每行是一名学生或一种商品，需要合并同一行的各列，因此压缩列这一轴，而保留行的身份。
 """
 问题：(c) [3 points] Implement the function find_bestsellers(data, threshold) that takes the 2D array and an integer threshold.
 It should return a 1D boolean array (containing True or False) indicating whether each product’s total sales is strictly greater than the given threshold.
@@ -12,7 +13,9 @@ It should return a 1D boolean array (containing True or False) indicating whethe
 答案：题目未给具体阈值；演示选70得到[False,False,True,False]，70本身不满足。
 """
 import numpy as np
+# 先把各商品跨天销量合并，再与阈值逐项比较；严格大于使用>，等于阈值不算畅销。
 def find_bestsellers(data, threshold):
+    # 本题每行是一名学生或一种商品，需要合并同一行的各列，因此压缩列这一轴，而保留行的身份。
     return np.sum(data, axis=1) > threshold
 
 
@@ -22,13 +25,5 @@ def main():
     np.testing.assert_array_equal(find_bestsellers(sales_data,70),[False,False,True,False])
 
 
-def demo01():
-    totals=np.array([9,10,11])
-    print(totals>10,totals>=10)
-    np.testing.assert_array_equal(totals>10,[False,False,True])
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

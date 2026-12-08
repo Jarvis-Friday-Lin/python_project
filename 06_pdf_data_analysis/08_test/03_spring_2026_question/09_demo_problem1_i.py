@@ -15,6 +15,7 @@ import pandas as pd
 
 
 def main():
+    # *args可以接收实例，但不会自动创建名叫self的变量；构造函数使用未绑定的self才是NameError的原因。
     class Rect:
         def __init__(*args):
             self.x = float(args[1])
@@ -29,19 +30,5 @@ def main():
     else: raise AssertionError("Expected NameError")
 
 
-def demo01():
-    class FixedRect:
-        def __init__(*args):
-            self = args[0]  # 显式绑定实例，修复原例缺失的self。
-            self.x = float(args[1])
-            self.y = float(args[2])
-        def area(self): return self.x * self.y
-    r = FixedRect("3", 4)
-    print(r.area())
-    assert r.area() == 12.0
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

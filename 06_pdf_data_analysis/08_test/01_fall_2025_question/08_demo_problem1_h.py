@@ -14,20 +14,12 @@ F；list不可哈希。
 
 
 def main():
+    # 字典查找需要稳定的哈希值，列表可变且不可哈希，所以坐标键要用只含整数的元组而非列表。
     try:
         print({[22, 114]: "Home"})
     except TypeError as error:
         print(type(error).__name__, error)
 
-def demo01():
-    locations = {(22, 114): "Home"}
-    print(locations[(22, 114)])
-    try:
-        hash(([1], 2))
-    except TypeError as error:
-        print(type(error).__name__)
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

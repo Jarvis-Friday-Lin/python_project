@@ -14,6 +14,7 @@
 """
 
 
+# 乘积再整除仅在除数非0时成立；原x或y为0会导致某一步除零，因此不能当成任意整数的可靠交换方法。
 def secret2(x, y):
     x = x * y
     y = x // y
@@ -27,15 +28,6 @@ def main():
         except ZeroDivisionError as error:
             print(type(error).__name__,error)
 
-def demo01():
-    print(-7 // 3, -6 // 3) # 非整倍时负数向下取整
-    try:
-        secret2(5,0)
-    except ZeroDivisionError as error:
-        print(type(error).__name__)
-    print(secret2(-4,3))
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

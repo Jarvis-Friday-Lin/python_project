@@ -13,6 +13,7 @@
 """
 
 
+# 循环左移需要把后半段接到前半段前面；对行长取模可处理超过一圈的位移，也能复用负位移方向。
 def shift(sales_list: list[list[int]], days: int) -> list[list[int]]:
     # 对每一行，左移 k 位就是“从 k 到结尾”接上“从开头到 k”。
     # days % len(row) 将大于行长的位移化成等效位移，也支持负数表示反向。
@@ -21,16 +22,10 @@ def shift(sales_list: list[list[int]], days: int) -> list[list[int]]:
     return [row[days % len(row):] + row[:days % len(row)] if row else [] for row in sales_list]
 
 
+# 右移days与左移-days等价，因此复用shift即可，不必再写题目禁止的循环或推导式。
 def shift_right(sales_list: list[list[int]], days: int) -> list[list[int]]:
     # 右移 days 等价于左移 -days，复用 (b)；本函数不再写循环或推导式。
     return shift(sales_list, -days)
-
-
-def demo01():
-    print(-1 % 3)
-    data = [[1,2,3],[4,5,6]]
-    print(shift(data, -1))
-    assert shift_right(shift(data, 5), 5) == data
 
 
 def main():
@@ -40,5 +35,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -14,10 +14,12 @@
 """
 
 
+# 能整除等价于余数为0；返回这个比较的布尔结果，不用容易受浮点影响的除法结果判断。
 def is_divisible(n, k):
     return n % k == 0
 
 
+# 合数的因子成对出现，试除超过平方根后不会发现新配对；找到一个因子就可结束，既保证正确也避免无效检查。
 def is_prime(n):
     prime = True
     for k in range(2, n):
@@ -29,19 +31,14 @@ def is_prime(n):
     return prime
 
 
+# 需要收集整个闭区间的素数，所以候选范围到n+1才包含n；不能在第一个素数处break而漏掉后续候选。
 def get_primes(n):
     primes = []
     for candidate in range(2, n + 1):
         if is_prime(candidate):
+            # 追加是原地修改列表，会被所有指向该列表的引用看到；它返回None，不应把返回值当新列表。
             primes.append(candidate)
     return len(primes), primes
-
-
-def demo01():
-    count, values = get_primes(12)
-    print("个数：", count)
-    print("列表：", values)
-    print("闭区间候选：", list(range(2, 5 + 1)))
 
 
 def main():
@@ -52,5 +49,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

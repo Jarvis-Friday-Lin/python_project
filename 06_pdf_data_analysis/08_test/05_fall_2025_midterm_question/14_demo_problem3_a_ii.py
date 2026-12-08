@@ -13,10 +13,12 @@
 """
 
 
+# 能整除等价于余数为0；返回这个比较的布尔结果，不用容易受浮点影响的除法结果判断。
 def is_divisible(n, k):
     return n % k == 0
 
 
+# 合数的因子成对出现，试除超过平方根后不会发现新配对；找到一个因子就可结束，既保证正确也避免无效检查。
 def is_prime(n):
     prime = True
     for k in range(2, n):
@@ -28,17 +30,6 @@ def is_prime(n):
     return prime
 
 
-def demo01():
-    n = 49
-    for k in range(2, n):
-        if k * k > n:
-            break
-        print("试除", k, "余数", n % k)
-        if is_divisible(n, k):
-            print("找到因子，结束")
-            break
-
-
 def main():
     print("=== Problem 3(a(ii ===")
     print(is_prime(7), is_prime(9))
@@ -47,5 +38,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -13,6 +13,7 @@
 
 
 def main():
+    # 每轮先按奇偶更新total再打印，打印位置留在循环内才能保留五次中间结果，而不是只输出最终值。
     total = 0
     for i in range(1, 6):
         if i % 2 == 0: total += i
@@ -21,13 +22,5 @@ def main():
     assert total == -3
 
 
-def demo01():
-    print(list(range(2, 9, 2)))
-    print(list(range(5, 0, -2)))
-    assert list(range(2,9,2)) == [2,4,6,8]
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -14,9 +14,12 @@
 """
 import numpy as np
 
+# 自己与自己的差永远为0，必须只排除对角线；不同学生同分产生的0仍是有效候选，不能一并过滤。
 def get_students(ids,pairs):
+    # 题目关心相差多少而非相减方向，所以逐元素取绝对值，让相同配对的两个方向得到同样差值。
     work = np.abs(pairs)
     # 排除自身配对；复制后填对角线，保留调用方矩阵。
+    # 对角线是自己和自己的差，应设为大于所有候选差值的值；这样最小值搜索仍保留不同学生之间的0差值。
     np.fill_diagonal(work,np.max(work)+1)
     print(work)
     # where返回行索引与列索引组成的元组。
@@ -32,13 +35,6 @@ def main():
     pairs=np.array([[0,67,72],[67,0,139],[72,139,0]])
     print(get_students(ids,pairs))
 
-def demo01():
-    ids=np.array([9,2,7])
-    pairs=np.array([[0,0,4],[0,0,4],[4,4,0]])
-    print(get_students(ids,pairs)) # 同分不同学生必须允许
-    print(pairs) # 输入不被修改
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    # demo01()

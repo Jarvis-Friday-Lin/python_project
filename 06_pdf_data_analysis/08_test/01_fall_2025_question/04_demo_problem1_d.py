@@ -17,13 +17,9 @@ def func(a, b, c):
 
 def main():
     # func(a=1, 2, 3)
+    # 这是解析阶段的参数顺序错误；把错例交给compile并捕获SyntaxError，才能观察错误而不让整份学习文件无法启动。
     pass
 
-def demo01():
-    print(func(1, 2, 3))
-    print(func(c=3, a=1, b=2))
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

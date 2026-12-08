@@ -14,6 +14,7 @@
 """
 
 
+# 浮点加法可能先产生舍入误差，后续减法不一定恢复原值；此处保留原运算以观察误差，不能擅自round伪造原题输出。
 def secret3(x, y):
     x = x + y
     print(x)
@@ -26,14 +27,6 @@ def secret3(x, y):
 def main():
     print(secret3(0.1,0.2))
 
-def demo01():
-    print(1e16 + 1 == 1e16)
-    x,y = .1,.2
-    a,b = y,x
-    print(a,b,b==x) # 直接交换保留原对象数值
-    print(abs((.1+.2)-.3)<1e-12)
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -15,6 +15,7 @@ The following code attempts to store coordinates in a dictionary but crashes: 1 
 
 
 def main():
+    # 出错点是把列表用作字典键，而不是创建列表本身；所以定位到赋值语句那一行。
     locations = {}
     home_coords = [22, 114]
     try:
@@ -25,12 +26,6 @@ def main():
     locations[home_coords] = "Home"
     print(locations)
 
-def demo01():
-    coords = [1, 2]
-    print("创建列表成功", coords)
-    print("查询元组键", {(1,2): "point"}[(1,2)])
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

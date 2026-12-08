@@ -23,20 +23,13 @@ def branch_loop(nums):
 
 
 def main():
+    # 负数分支先于偶数分支，-2只加1而不能再加2；if/elif的互斥关系决定每一步累计值。
     result = branch_loop([3,-2,4,7])
     assert result == 9
 
 
-def demo01():
-    for x in [-4,0,5]:
-        if x < 0: label, increment = "negative", 1
-        elif x % 2 == 0: label, increment = "even", 2
-        else: label, increment = "other", 3
-        print(x,label,increment)
     # 0不是负数，但为偶数；-4先命中negative。
 
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

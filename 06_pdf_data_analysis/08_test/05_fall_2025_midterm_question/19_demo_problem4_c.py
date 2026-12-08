@@ -1,3 +1,4 @@
+# 追加是原地修改列表，会被所有指向该列表的引用看到；它返回None，不应把返回值当新列表。
 """
 问题：Implement put_in_bag to add item amount times and return the updated bag.
 翻译：把给定物品添加指定次数，返回更新后的背包。
@@ -13,18 +14,12 @@
 """
 
 
+# 购买数量决定追加次数；数量0时循环自然不执行，所以失败购买不会误往背包增加物品。
 def put_in_bag(bag, item, amount):
     for _ in range(amount):
+        # 追加是原地修改列表，会被所有指向该列表的引用看到；它返回None，不应把返回值当新列表。
         bag.append(item)
     return bag
-
-
-def demo01():
-    bag = ["book"]
-    result = put_in_bag(bag, "x", 0)
-    print(result is bag, result)
-    print("append返回：", bag.append("sword"))
-    print(bag)
 
 
 def main():
@@ -35,5 +30,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

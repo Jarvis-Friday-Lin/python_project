@@ -18,15 +18,9 @@ def collect(*args, **kwargs):
     return args, kwargs
 
 def main():
+    # 调用者可能传不同数量的位置与关键字参数，所以用*args收集成元组、**kwargs收集成字典，二者不能混为同一种参数。
     print(collect(1, 2, name="Alice"))
 
-def demo01():
-    values = [3, 5]
-    options = {"unit": "m"}
-    print(collect(*values, **options))
-    print(collect())
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

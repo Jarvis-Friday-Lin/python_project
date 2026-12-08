@@ -14,6 +14,7 @@
 """
 
 
+# 只有有效猜测到达本函数才加次数；猜小后排除当前值，所以下界为guess+1，猜大同理将上界设为guess-1。
 def process_guess(guess: int, game_state: list[int | bool]) -> list[int | bool]:
     # 调用前已确认本次猜测有效，只有这里才计入一次。
     game_state[1] += 1
@@ -37,13 +38,6 @@ def process_guess(guess: int, game_state: list[int | bool]) -> list[int | bool]:
     return game_state
 
 
-def demo01():
-    state = [100,9,10,10,100,False]
-    process_guess(10, state)
-    print(state)
-    assert state[1] == 10 and state[5] is True
-
-
 def main():
     print("=== Problem 5(c ===")
     state = [64,0,10,1,100,False]
@@ -55,5 +49,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

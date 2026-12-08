@@ -15,25 +15,12 @@ F；循环可有else。
 
 
 def main():
+    # 空循环没有执行break，仍属于正常结束，因此执行else；else不是只能跟在if后面。
     for value in []:
         print(value)
     else:
         print("else runs")
 
-def demo01():
-    for value in [2, 4, 6]:
-        if value == 4:
-            print("found")
-            break
-    else:
-        print("not found")
-    for value in [2, 6]:
-        if value == 4:
-            break
-    else:
-        print("not found")
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -13,6 +13,7 @@
 """
 
 
+# 先令x保存原两数之和，再减去原y恢复原x，最后减去恢复的原x得到原y，所以交换不依赖第三变量。
 def secret(x, y):
     x = x + y
     y = x - y
@@ -25,16 +26,6 @@ def main():
     print(secret(-73,-37))
     print(secret(30624700,30624770))
 
-def demo01():
-    x,y = 4,9
-    x=x+y
-    print("第一步",x,y)
-    y=x-y
-    print("第二步",x,y)
-    x=x-y
-    print("第三步",x,y)
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

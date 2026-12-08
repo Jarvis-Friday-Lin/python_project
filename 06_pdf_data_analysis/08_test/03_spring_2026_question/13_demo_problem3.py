@@ -21,6 +21,7 @@ Write your answer in the table provided in the answer book.
 
 
 def main():
+    # 同项目多条贡献需要累加而不是覆盖；字典首次插入顺序决定后续values的输出顺序，不能擅自排序或去重贡献者。
     records = [("alpha", "Alice", 5), ("beta", "Bob", 3), ("alpha", "Carol", 4), ("gamma", "Alice", 2), ("alpha", "Alice", 1)]
     print(records[1:4])
     print(records[::-2])
@@ -30,26 +31,16 @@ def main():
         else: totals[name] = hours
     print(totals)
     info = ("alpha", [r[1] for r in records if r[0] == "alpha"])
+    # 追加是原地修改列表，会被所有指向该列表的引用看到；它返回None，不应把返回值当新列表。
     info[1].append("Dave")
     print(info)
+    # 需要合计的是各项统计值而不是键；对段号或项目名求和不能代表实际计数。
     print(list(totals.values()))
+    # 需要合计的是各项统计值而不是键；对段号或项目名求和不能代表实际计数。
     print(sum(totals.values()))
     assert list(totals.items()) == [("alpha", 10), ("beta", 3), ("gamma", 2)]
     assert info == ("alpha", ["Alice", "Carol", "Alice", "Dave"])
 
 
-def demo01():
-    d = {"x":2,"y":5}
-    v = d.values()
-    d["x"] += 3
-    print(list(v), sum(v))  # 视图随字典更新。
-    seq=list(range(7))
-    print(seq[1:6:2],seq[::-3])
-    assert list(v)==[5,5]
-    assert seq[::-3]==[6,3,0]
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

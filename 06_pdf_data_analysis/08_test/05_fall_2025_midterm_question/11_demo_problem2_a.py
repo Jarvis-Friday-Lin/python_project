@@ -16,6 +16,7 @@
 def branch_and_loop(nums: list[int | None]) -> int:
     total: int = 1
     for value in nums:
+        # None没有数值取模含义，所以先单独处理并跳过本轮余下判断，避免后续算术报错。
         if value is None:
             total += 2
             continue
@@ -29,25 +30,8 @@ def branch_and_loop(nums: list[int | None]) -> int:
     return total
 
 
-def demo01():
-    total = 1
-    for value in [1, None, 3, 1, -7, -4, 5]:
-        if value is None:
-            total += 2
-            print(value, total)
-            continue
-        if value % 3 == 0:
-            total *= value
-        elif value % 2 == 0:
-            total += value
-            print(value, total, "随后break")
-            break
-        else:
-            total -= value
-        print(value, total)
-
-
 def main():
+    # None先加2并continue，-4加到total后break，因此最后的5没有处理，应填斜杠而不是继续计算。
     print("=== Problem 2(a ===")
     print(branch_and_loop([1, None, 3, 1, -7, -4, 5]))
     assert branch_and_loop([1, None, 3, 1, -7, -4, 5]) == 8
@@ -55,5 +39,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

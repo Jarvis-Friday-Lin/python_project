@@ -12,20 +12,11 @@
 """
 
 
-
-
-
-def demo01():
-    def checked():
-        print("右侧确实执行了")
-        return True
-    print(False and checked())
-    print(True and checked())
-
-
 def main():
+    # x=0为假，and右侧不会执行，所以能够避免除零；必须先看求值路径，再判断是否报错。
     print("=== Problem 1(c ===")
     x = 0
+    # and左侧为假时跳过右侧；这能在前置条件不满足时避免执行不合法操作。
     if x and 10 / x > 1:
         print("Yes")
     else:
@@ -34,5 +25,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

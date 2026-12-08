@@ -13,19 +13,10 @@
 """
 
 
-
-
-
-def demo01():
-    for text in ["A", "0", "7"]:
-        print(text, text.isdigit())
-    print(int("10") + 2)
-    print(7 % 2, 8 % 2)
-
-
 def main():
     print("=== Problem 1(f ===")
     for x in "COMP1023":
+        # 先排除非数字文本再转int，可避免对abc等普通非法输入转换报错；不通过时重新询问且不计次数。
         if x.isdigit() and int(x) % 2:
             print(x, end="")
     print()
@@ -33,5 +24,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

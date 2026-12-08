@@ -1,3 +1,4 @@
+# 对每个字符调用同一个转换函数，再直接求和，既符合一条语句限制，也省去中间列表。
 """
 问题（English）：
 [3 points] Given to_num(c), mapping one character to an int, implement pa_sum(submission) summing converted characters using only ONE statement, no semicolons, loops or comprehensions.
@@ -18,19 +19,16 @@ def to_num(c):
     # 题面假定已实现；这里用ord模拟给定示例的字符转换。
     return ord(c)
 
+# 题目要先转换每个字符再求和，且禁止循环；map负责逐项调用to_num，sum直接消费转换结果，不必先建列表。
 def pa_sum(submission):
     # map() 正好负责逐项转换
+    # 对每个字符调用同一个转换函数，再直接求和，既符合一条语句限制，也省去中间列表。
     return sum(map(to_num,submission))
 
 def main():
+    # map接收函数本身而不是to_num()的调用结果，才能让每个字符分别传给它；sum消费这些整数后才得到提交总分。
     print([pa_sum("ABC"),pa_sum("AB"),pa_sum("ZZZ")])
 
-def demo01():
-    print(list(map(to_num,"AZ")))
-    print(pa_sum(""))
-    print(pa_sum("AB"),pa_sum("BA")) # 求和丢失顺序，不能证明抄袭
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

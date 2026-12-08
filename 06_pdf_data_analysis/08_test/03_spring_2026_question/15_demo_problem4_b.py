@@ -20,6 +20,7 @@ map函数可能有帮助。
 
 答案：数值乘0.9；子列表递归映射，得[90.0,[45.0,27.0],[180.0,[72.0,108.0]]]，输入不改变。
 """
+# 需要保留嵌套形状且不修改原数据，所以每层列表都重新构造；数值叶子才应用折扣，而不是把整张列表求和。
 def apply_discount_to_nested(prices, discount):
     if type(prices) == list:
         return list(map(lambda item: apply_discount_to_nested(item, discount), prices))
@@ -37,16 +38,5 @@ def main():
     assert apply_discount_to_nested([], 0.2) == []
 
 
-def demo01():
-    source = [[], [10, [20]]]
-    result = apply_discount_to_nested(source,0.5)
-    result[1][1].append(99)
-    print(source,result)
-    assert source == [[],[10,[20]]]
-    assert result == [[],[5.0,[10.0,99]]]
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

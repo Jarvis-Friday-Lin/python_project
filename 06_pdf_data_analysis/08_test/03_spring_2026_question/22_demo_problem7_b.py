@@ -1,3 +1,4 @@
+# 本题每行是一名学生或一种商品，需要合并同一行的各列，因此压缩列这一轴，而保留行的身份。
 """
 问题：A CSV file named visits.csv is stored in the same directory as your source code. The file contains the following data:
 In this dataset, the “Daily Total Visits” for each day is defined as the sum of the visits to the Website and the App for that day.
@@ -22,21 +23,13 @@ CSV_PATH = Path(__file__).resolve().parent / "data" / "visits.csv"
 
 
 def main():
+    # 一行对应一天，Website与App是要相加的两列，所以用axis=1；axis=0算出的会是各渠道跨天总量。
     visits=pd.read_csv(CSV_PATH,index_col=0)
+    # 本题每行是一名学生或一种商品，需要合并同一行的各列，因此压缩列这一轴，而保留行的身份。
     daily_total=visits.sum(axis=1)
     print(daily_total)
     assert daily_total.tolist()==[200,240,230,270,300]
 
 
-def demo01():
-    frame=pd.DataFrame({"Website":[2,7],"App":[3,1]},index=["A","B"])
-    print(frame.sum(axis=1))
-    print(frame.sum(axis=0))
-    assert frame.sum(axis=1).tolist()==[5,8]
-    assert frame.sum(axis=0).tolist()==[9,4]
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

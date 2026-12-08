@@ -12,19 +12,8 @@
 """
 
 
-
-
-
-def demo01():
-    def show():
-        print("函数内部输出")
-    def calculate():
-        return 2 + 3
-    print("show返回：", show())
-    print("calculate返回：", calculate())
-
-
 def main():
+    # 打印只负责显示，return才把值交回调用者；函数没有显式return时得到None，不等于自动打印None。
     print("=== Problem 1(i ===")
     def no_return():
         pass
@@ -34,5 +23,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

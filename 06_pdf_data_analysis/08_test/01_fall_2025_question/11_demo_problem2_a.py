@@ -14,16 +14,11 @@
 
 
 def main():
+    # 合格线包含60，所以条件是>=60；条件表达式只决定当前学生对应的文字，不能把整列分数当一个判断。
     assignment_scores = [85, 58, 72, 60]
     for score in assignment_scores:
         print(f"Score: {score}", "Qualified" if score >= 60 else "Unqualified")
 
-def demo01():
-    for score in [59, 60, 61]:
-        label = "Qualified" if score >= 60 else "Unqualified"
-        print(score, label, sep=" | ")
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

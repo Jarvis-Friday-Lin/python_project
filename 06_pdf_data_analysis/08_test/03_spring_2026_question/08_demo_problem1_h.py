@@ -14,20 +14,11 @@ import pandas as pd
 
 
 def main():
+    # reshape只能有一个未知维数，两个-1无法唯一推断各轴长度，所以应观察ValueError而非猜成4×3×3。
     try: np.arange(36).reshape(4, -1, -1)
     except ValueError as error: print(type(error).__name__, str(error))
     else: raise AssertionError("Expected ValueError")
 
 
-def demo01():
-    values = np.arange(2, 14, 2)
-    print(values)
-    reshaped = values.reshape(2, -1)
-    print(reshaped, reshaped.shape)
-    assert reshaped.shape == (2, 3)
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

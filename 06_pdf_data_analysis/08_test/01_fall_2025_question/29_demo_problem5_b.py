@@ -18,6 +18,7 @@ class Battery:
     def __init__(self,capacity):
         self.__capacity = capacity
         self.__level = capacity
+    # 先检查当前电量足够才扣除，避免失败调用也改变状态；>=允许电量恰好被用完。
     def drain(self,amount):
         if self.__level >= amount:
             self.__level -= amount
@@ -34,13 +35,6 @@ def main():
         print("Low Battery!")
     print(my_phone.get_status())
 
-def demo01():
-    battery = Battery(100)
-    print(battery.drain(120),battery.get_status())
-    print(battery.drain(100),battery.get_status())
-    print(battery.drain(1),battery.get_status())
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

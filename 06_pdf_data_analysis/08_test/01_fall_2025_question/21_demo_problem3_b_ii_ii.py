@@ -1,3 +1,4 @@
+# 可能遇到字典中不存在的键，所以明确给出默认值，避免索引访问触发KeyError。
 """
 问题（English）：
 [1 point] blank2: Use a dictionary method to get the student name via student_id. If absent, return "Unknown Student". Complete the blank with one line.
@@ -13,25 +14,14 @@ student_dict.get(student_id,"Unknown Student")。
 """
 
 
-
-
 def main():
+    # 学号可能查不到，所以get明确指定Unknown Student作默认值；直接用方括号会抛KeyError。
     student_dict = {202501:"Alice",202502:"Bob"}
     student_id = 202504
+    # 可能遇到字典中不存在的键，所以明确给出默认值，避免索引访问触发KeyError。
     student_name = student_dict.get(student_id, "Unknown Student")
     print(student_name)
 
-def demo01():
-    names = {1: "Bob"}
-    print(names.get(1, "Missing"))
-    print(names.get(2, "Missing"))
-    print(names)
-    try:
-        print(names[2])
-    except KeyError as error:
-        print(type(error).__name__)
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -14,20 +14,13 @@ Subset: [20, 40, 60]；Popped: 70；Final Data: [50, 60, 80]。
 
 
 def main():
+    # 切片先按位置1、3、5选值；pop删除70后列表已改变，因此末三项必须根据新列表重新读取。
     data = [10,20,30,40,50,60,70,80]
     print(f"Subset: {data[1:7:2]}")
     val = data.pop(-2)
     print(f"Popped: {val}")
     print(f"Final Data: {data[-3:]}")
 
-def demo01():
-    items = [1, 2, 3, 4, 5]
-    print(items[::2])
-    removed = items.pop()
-    print(removed, items)
-    print(items[-2:])
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

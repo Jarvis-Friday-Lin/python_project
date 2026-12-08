@@ -15,6 +15,7 @@ import pandas as pd
 
 
 def main():
+    # 函数内出现balance赋值后它被视为局部变量，右侧却在绑定前读取它，所以会报错而不是使用外层的100。
     balance = 100
     def withdraw(amount):
         balance = balance - amount
@@ -23,16 +24,5 @@ def main():
     else: raise AssertionError("Expected UnboundLocalError")
 
 
-def demo01():
-    amount = 20
-    current = 100
-    # 显式输入/输出可避免读取未绑定局部名。
-    remaining = current - amount
-    print(current, remaining)
-    assert current == 100 and remaining == 80
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -12,18 +12,8 @@
 """
 
 
-
-
-
-def demo01():
-    a = [10]
-    b = a
-    a.append(20)
-    print(a, b)
-    assert b == [10, 20]
-
-
 def main():
+    # 整数和浮点对象不可变；a+=1重新绑定a，因此原来同指旧数字的b不会跟着变，不能用重新赋值证明数字可变。
     print("=== Problem 1(a ===")
     a = 10
     b = a
@@ -34,5 +24,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

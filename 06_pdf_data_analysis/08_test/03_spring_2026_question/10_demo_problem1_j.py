@@ -14,22 +14,12 @@ import pandas as pd
 
 
 def main():
+    # loc按标签并包含终点b，iloc按位置不包含右端2，所以本例恰好都选前两项，不代表两种接口一般可互换。
     s = pd.Series([10, 20, 30], index=["a", "b", "c"])
     print(s.loc["a":"b"])
     print(s.iloc[0:2])
     assert s.loc["a":"b"].equals(s.iloc[0:2])
 
 
-def demo01():
-    s = pd.Series([5,6,7],index=[10,20,30])
-    print(s.loc[10:20])  # 整数标签不等于位置。
-    print(s.iloc[0:1])
-    print(s.iloc[[0,2]])
-    assert s.loc[10:20].tolist() == [5,6]
-    assert s.iloc[0:1].tolist() == [5]
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

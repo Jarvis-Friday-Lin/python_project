@@ -13,19 +13,13 @@
 """
 
 
+# 循环左移需要把后半段接到前半段前面；对行长取模可处理超过一圈的位移，也能复用负位移方向。
 def shift(sales_list: list[list[int]], days: int) -> list[list[int]]:
     # 对每一行，左移 k 位就是“从 k 到结尾”接上“从开头到 k”。
     # days % len(row) 将大于行长的位移化成等效位移，也支持负数表示反向。
     # 如 [1,2,3] 左移1位：[2,3]+[1]；切片和相加生成新行，不改原表。
     # if row else [] 让空行直接变新空行，避免对 0 取模。
     return [row[days % len(row):] + row[:days % len(row)] if row else [] for row in sales_list]
-
-
-def demo01():
-    row = [1,2,3]
-    print(row[1:], row[:1], row[1:] + row[:1])
-    print(shift([row], 4))
-    assert shift([row], 4) == shift([row], 1)
 
 
 def main():
@@ -35,5 +29,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

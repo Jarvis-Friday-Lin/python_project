@@ -1,3 +1,4 @@
+# 追加是原地修改列表，会被所有指向该列表的引用看到；它返回None，不应把返回值当新列表。
 """
 问题（English）：
 [6 points] There are 4 errors in count_scores(). Fill in each line number and write the corrected line. Count passing scores (>=60), update the name, and store scores in a dictionary.
@@ -21,23 +22,16 @@ def count_scores():
             pass_count += 1
     student_tuple = (student_tuple[0], "Alice Smith", student_tuple[2])
     score_dict = {202501: student_tuple[2]}
+    # 追加是原地修改列表，会被所有指向该列表的引用看到；它返回None，不应把返回值当新列表。
     score_dict[202501].append(88)
     print("pass_count:", pass_count)
     print("student_tuple:", student_tuple)
     print("score_dict:", score_dict)
 
 def main():
+    # 先统计原始及格数，再改姓名、追加成绩，才能保留题目要求的计数2；元组须重建但成绩列表引用应保留。
     count_scores()
 
-def demo01():
-    shared = [50, 80]
-    record = (1, shared)
-    lookup = {1: shared}
-    lookup[1].append(90)
-    print(record, lookup)
-    print(list(range(2)))
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -1,3 +1,4 @@
+# 后面会修改结果，所以先复制以保护输入；直接赋给另一个名字只会共享原对象。
 """
 问题：The output of the following program is [[99, 2, 3], [4, 5, 6]].
 翻译：copy.copy复制二维列表后修改副本内层元素，会改变原表吗？
@@ -13,21 +14,11 @@
 import copy
 
 
-
-
-def demo01():
-    original = [[1, 2], [3, 4]]
-    shallow = copy.copy(original)
-    deep = copy.deepcopy(original)
-    print(shallow is original, shallow[0] is original[0])
-    deep[0][0] = 77
-    print(original, deep)
-    assert original[0][0] == 1
-
-
 def main():
+    # 浅拷贝仅建立新外层列表，内层仍共享，因此改副本第一行会影响原表；深拷贝才递归分离内层对象。
     print("=== Problem 1(j ===")
     original_list = [[1, 2, 3], [4, 5, 6]]
+    # 后面会修改结果，所以先复制以保护输入；直接赋给另一个名字只会共享原对象。
     shallow_copied_list = copy.copy(original_list)
     shallow_copied_list[0][0] = 99
     print(original_list)
@@ -35,5 +26,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

@@ -14,26 +14,23 @@
 """
 
 
+# 错误输入不消耗机会，因此在本函数内部反复询问，仅在格式与当前范围都通过后返回，计数交给process_guess。
 def get_valid_guess(game_state: list[int | bool]) -> int:
     while True:
         raw = input(f"Attempt {game_state[1] + 1} (Range: {game_state[3]}-{game_state[4]}): ")
         # isdigit() 检查是否全部由数字字符组成；课堂案例中 abc、4.3 都不通过。
         # 不合法就重新输入，尚未进入 process_guess，所以不增加猜测次数。
+        # 先排除非数字文本再转int，可避免对abc等普通非法输入转换报错；不通过时重新询问且不计次数。
         if not raw.isdigit():
             print("Invalid input! Please enter a whole number.")
             continue
         # 输入返回字符串，确认格式后转成整数，才能和动态范围作数值比较。
         guess = int(raw)
+        # or左侧为真就不再求右侧；判断输出时必须先确认右边函数是否实际被调用。
         if guess < game_state[3] or guess > game_state[4]:
             print(f"Please enter a number between {game_state[3]} and {game_state[4]}.")
             continue
         return guess
-
-
-def demo01():
-    for text in ["abc","4.3","","64"]:
-        print(repr(text), text.isdigit())
-    print(51 <= int("64") <= 74)
 
 
 def main():
@@ -47,5 +44,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

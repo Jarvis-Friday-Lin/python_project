@@ -14,17 +14,11 @@
 
 
 def main():
+    # 题目先筛大于85再乘1.1，所以条件放在推导式if部分、乘法放在输出表达式，不能给所有分数无条件加分。
     score_list = [80, 92, 78, 88, 95]
     adjusted_scores = [score * 1.1 for score in score_list if score > 85]
     print(adjusted_scores)
 
-def demo01():
-    scores = [84, 85, 86]
-    print([score for score in scores if score > 85])
-    print([score * 1.1 for score in scores if score > 85])
-    print(format(88 * 1.1, ".1f")) # 展示格式化不改变数值
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

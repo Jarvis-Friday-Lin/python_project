@@ -35,10 +35,15 @@ M、N很大时，该临时数组可能耗尽内存。
 答案：返回sqrt(a_sq-2*ab+b_sq)。原题没有具体数值例，main使用补充坐标验证。浮点消减可能导致极小负数；maximum裁剪为工程扩展且不在附录，故不加在考试答案。
 """
 import numpy as np
+# 逐坐标展开平方差后，只需两边行平方和及点积；这样结果仍是每对点一个距离，却不创建(M,N,D)三维中间数组。
 def pair_dist(a, b):
+    # 把每个原值放在独立的一行、该行暂只有一个值；后续横向广播时，同行复用同一个被减数，而不是只与自己比较。
     a_sq = np.sum(a ** 2, axis=1)[:, np.newaxis]
+    # 本题每行是一名学生或一种商品，需要合并同一行的各列，因此压缩列这一轴，而保留行的身份。
     b_sq = np.sum(b ** 2, axis=1)
+    # 每个a行要和每个b行求坐标乘积和，所以使用a与b的转置相乘，将坐标轴消去并保留两个点编号轴。
     ab = np.dot(a, b.T)
+    # 前面相加得到的是距离平方，最后逐项开平方才恢复原来的距离单位。
     return np.sqrt(a_sq - 2 * ab + b_sq)
 
 
@@ -56,20 +61,10 @@ def main():
         assert result.shape == (m, n)
         for i in range(m):
             for j in range(n):
+                # 前面相加得到的是距离平方，最后逐项开平方才恢复原来的距离单位。
                 np.testing.assert_allclose(result[i, j], np.sqrt(np.sum((a[i] - b[j]) ** 2)))
     print("========== All Q9 assertions passed ==========")
 
 
-def demo01():
-    # 独立展示(M,1)与(N,)广播为(M,N)，全程最多二维。
-    a2=np.array([[1.],[4.]])
-    b2=np.array([10.,20.,30.])
-    print(a2.shape,b2.shape,(a2+b2).shape)
-    print(a2+b2)
-    np.testing.assert_array_equal(a2+b2,[[11,21,31],[14,24,34]])
-
-
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()

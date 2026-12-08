@@ -15,6 +15,7 @@ list可变且不可哈希，TypeError。
 
 
 def main():
+    # 列表可变且不可哈希，字典无法把它作为稳定的键，因此会抛TypeError。
     locations = {}
     home_coords = [22, 114]
     try:
@@ -25,14 +26,6 @@ def main():
     locations[home_coords] = "Home"
     print(locations)
 
-def demo01():
-    for key in [3, "x", (1, 2), (1, [2])]:
-        try:
-            print(key, hash(key))
-        except TypeError:
-            print(key, "不可哈希")
 
 if __name__ == "__main__":
     main()
-    print("-" * 30)
-    demo01()
