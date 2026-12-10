@@ -19,9 +19,11 @@ def main():
     # 顺时针旋转后原列自下向上成为新行，所以先反转行顺序再转置；只转置不是旋转。
     img=np.array([[50,60,70,80,90],[55,65,75,85,95],[60,70,80,90,100],[65,75,85,95,105],[70,80,90,100,110]])
     center=img[1:4,1:4]
-    rot90=center[::-1,:].T
-    # rot90=center.T
+    print(center)
+    rot90=center[::-1,:]
     print(rot90)
+    # rot90=center.T
+    print(rot90.T)
 
 
 if __name__ == "__main__":
